@@ -3,7 +3,7 @@
 //   dial colour from the digit after the dash (-1 black, -2 blue, -5 brown, -7 white)
 //   case finish from the letters before it (B/TB/BJ black IP, G/PG gold accents, else titanium)
 const DIALS = { 1: ['#1b1f27', '#3a414d'], 2: ['#0d3b8c', '#2d6fd6'], 5: ['#4a2f1d', '#7a5236'], 7: ['#e9ecef', '#ffffff'] };
-const LINE_ACCENT = { classic: '#2d6fd6', manta: '#4fb3ff', gps: '#e0a526', cachalot: '#1aa39a', ladies: '#c77dab' };
+const LINE_ACCENT = { early: '#6b7f99', classic: '#2d6fd6', manta: '#4fb3ff', gps: '#e0a526', cachalot: '#1aa39a', ladies: '#c77dab' };
 
 function parseCode(code = '') {
   const c = code.toUpperCase();

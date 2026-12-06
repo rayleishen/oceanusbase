@@ -1,7 +1,7 @@
 :root {
   --bg: #f5f7fa; --panel: #fff; --ink: #14202e; --muted: #64748b; --line: #e2e8f0;
   --blue: #0b4fb3; --navy: #0a1f3c;
-  --classic: #2d6fd6; --manta: #3aa0e8; --gps: #d4971c; --cachalot: #14968d; --ladies: #b86b9c;
+  --early: #6b7f99; --classic: #2d6fd6; --manta: #3aa0e8; --gps: #d4971c; --cachalot: #14968d; --ladies: #b86b9c;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color: var(--ink); background: var(--bg);
 }
@@ -11,7 +11,7 @@ a { color: var(--blue); text-decoration: none; }
 .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em; }
 .meta { color: var(--muted); font-size: .88rem; }
 .small { font-size: .8rem; }
-.line-classic { --accent: var(--classic); } .line-manta { --accent: var(--manta); } .line-gps { --accent: var(--gps); }
+.line-early { --accent: var(--early); } .line-classic { --accent: var(--classic); } .line-manta { --accent: var(--manta); } .line-gps { --accent: var(--gps); }
 .line-cachalot { --accent: var(--cachalot); } .line-ladies { --accent: var(--ladies); }
 .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--accent, var(--blue)); margin-right: .5em; vertical-align: .08em; }
 
