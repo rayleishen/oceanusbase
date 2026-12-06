@@ -1,11 +1,11 @@
 Model: OCW-S350
-Year: 2018
+Year: October 2018
 Module: 5600
 
 ## References
 
-- OCW-S350-1A (2018)
-- OCW-S350F-7A (2018)
+- OCW-S350-1A (October 2018)
+- OCW-S350F-7A (October 2018)
 
 ## Notes
 
