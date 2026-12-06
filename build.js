@@ -8,6 +8,7 @@ const path = require('node:path');
 const ROOT = __dirname;
 const WATCHES = path.join(ROOT, 'content', 'watches');
 const PHOTOS = path.join(ROOT, 'content', 'photos');
+const REFDOCS = path.join(ROOT, 'content', 'references');
 const OUT = path.join(ROOT, 'public');
 const REPO = process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
   ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}` : 'rayleishen/oceanusbase';
@@ -57,6 +58,16 @@ if (fs.existsSync(PHOTOS)) {
   }
 }
 const used = new Set();
+// Optional description for one reference: content/references/<CODE>.md (plain text).
+const refDocs = {};
+if (fs.existsSync(REFDOCS)) {
+  for (const f of fs.readdirSync(REFDOCS)) {
+    if (!f.endsWith('.md')) continue;
+    refDocs[f.replace(/\.md$/, '').toUpperCase()] = { file: `content/references/${f}`,
+      text: fs.readFileSync(path.join(REFDOCS, f), 'utf8').replace(/\r\n/g, '\n').trim() };
+  }
+}
+const docFor = code => refDocs[code.toUpperCase()] || null;
 const photoFor = key => { const f = photos[key.toUpperCase()]; if (f) used.add(f); return f || null; };
 
 const lines = [];
@@ -77,7 +88,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const { fields, block } = parse(file);
     if (!fields.model) { errors.push(`${rel(file)}: the first line must be "Model: ..." (for example "Model: OCW-S7000")`); continue; }
     const name = f.replace(/\.md$/, '');
-    const refs = parseRefs(block('references').split('\n'), file).map(r => ({ ...r, image: photoFor(r.code) }));
+    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, image: photoFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,

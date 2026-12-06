@@ -66,6 +66,24 @@ Or on GitHub:
 Watches are listed by year automatically, so it doesn't matter what order
 the files are in.
 
+## Add a description to one reference
+
+Every reference has its own page on the website (click it on the watch page).
+To write a description for it:
+
+1. Open that reference's page on the website and click
+   **"Add a description on GitHub"**. GitHub opens a new file already named
+   after the reference, for example `content/references/OCW-500TDJ-1A.md`.
+2. Type the description. Plain text is fine, and blank lines make paragraphs.
+3. Click **Commit changes**.
+
+Once a description exists, the same link says **"Edit this description on
+GitHub"**. The file name must match the reference code exactly as it is
+written in the watch file.
+
+The year shown on a reference page is the number in brackets after the code
+in the watch file, for example `- OCW-500TDJ-1A (2005)`.
+
 ## Add a photo
 
 The website finds a photo by its **file name**, so name the photo after the

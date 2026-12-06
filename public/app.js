@@ -2,6 +2,7 @@
 // (built from content/ by build.js).
 //   #/            browse (list or tiles)
 //   #/watch/<line>/<file>   watch page
+//   #/ref/<line>/<file>/<code>   one reference
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const state = {
@@ -23,7 +24,7 @@ const lineName = slug => state.lines.find(l => l.slug === slug)?.name || slug;
 function filtered() {
   const q = state.q.trim().toLowerCase();
   return state.models.filter(m => (state.line === 'all' || m.line === state.line) &&
-    (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note)].join(' ').toLowerCase().includes(q)));
+    (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' ').toLowerCase().includes(q)));
 }
 
 function refChips(refs, max) {
@@ -110,18 +111,52 @@ function renderModel(id) {
     <h2 class="section">References</h2>
     <div class="ref-grid">
       ${m.refs.map(r => `
-        <div class="ref-card">
+        <a class="ref-card" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
           ${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}
-        </div>`).join('') || '<p class="meta">No references recorded yet.</p>'}
+        </a>`).join('') || '<p class="meta">No references recorded yet.</p>'}
     </div>`;
+}
+
+// ---------- reference page ----------
+function renderRef(id, code) {
+  const m = state.models.find(m => m.id === id);
+  const r = m && m.refs.find(r => r.code === code);
+  if (!r) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That reference isn\'t in the archive.</p>'; return; }
+  const year = (r.note.match(/^\d{4}/) || [''])[0];
+  const extra = r.note.replace(/^\d{4}\s*,?\s*/, '');
+  const gh = `https://github.com/${state.data.repo}`;
+  const editUrl = r.doc_file
+    ? `${gh}/edit/${state.data.branch}/${r.doc_file}`
+    : `${gh}/new/${state.data.branch}/content/references?filename=${encodeURIComponent(r.code)}.md`;
+  const i = m.refs.indexOf(r), prev = m.refs[i - 1], next = m.refs[i + 1];
+  const link = x => `#/ref/${m.id}/${encodeURIComponent(x.code)}`;
+  $('#app').innerHTML = `
+    <a href="#/watch/${m.id}" class="back">← ${esc(m.base_model)}</a>
+    <article class="model-page line-${m.line}">
+      <div class="hero">${img(r.image, r.code, m.line, 'big')}</div>
+      <div class="facts">
+        <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
+        <h1 class="mono">${esc(r.code)}</h1>
+        <dl>
+          <dt>Year</dt><dd>${esc(year) || '—'}</dd>
+          ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
+          <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(m.base_model)}</a></dd>
+          <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
+        </dl>
+        <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
+        <p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">${r.doc_file ? 'Edit this description on GitHub' : 'Add a description on GitHub'}</a></p>
+        <p class="meta small ref-nav">${prev ? `<a href="${link(prev)}">← ${esc(prev.code)}</a>` : ''} ${next ? `<a href="${link(next)}">${esc(next.code)} →</a>` : ''}</p>
+      </div>
+    </article>`;
 }
 
 // ---------- boot ----------
 function route() {
-  const [, page, line, name] = location.hash.split('/').map(decodeURIComponent);
+  const [, page, line, name, code] = location.hash.split('/').map(decodeURIComponent);
   window.scrollTo(0, 0);
+  if (page === 'ref') return renderRef(`${line}/${name}`, code);
   if (page === 'watch') return renderModel(`${line}/${name}`);
   renderBrowse();
 }
