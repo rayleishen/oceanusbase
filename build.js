@@ -1,0 +1,117 @@
+// Turns the files in content/ into the data the website reads.
+//   node build.js   -> public/data/catalog.json and public/photos/
+// Vercel runs this on every push. If a watch file can't be read, the build
+// stops with a message saying which file and why, and the old site stays up.
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = __dirname;
+const WATCHES = path.join(ROOT, 'content', 'watches');
+const PHOTOS = path.join(ROOT, 'content', 'photos');
+const OUT = path.join(ROOT, 'public');
+const REPO = process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
+  ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}` : 'rayleishen/oceanusbase';
+const BRANCH = process.env.VERCEL_GIT_COMMIT_REF || 'main';
+const IMAGE = /\.(jpe?g|png|webp)$/i;
+
+const errors = [];
+const warnings = [];
+const rel = f => path.relative(ROOT, f);
+
+// "Key: value" lines at the top, then "## Section" blocks.
+function parse(file) {
+  const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const fields = {};
+  const sections = {};
+  let current = null;
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd();
+    const heading = line.match(/^#{1,6}\s*(.+?)\s*$/);
+    if (heading) { current = heading[1].toLowerCase(); sections[current] = []; continue; }
+    if (current) { sections[current].push(line); continue; }
+    const kv = line.match(/^([A-Za-z ]+):\s*(.*)$/);
+    if (kv) fields[kv[1].trim().toLowerCase()] = kv[2].trim();
+    else if (line.trim()) (sections._intro ||= []).push(line);
+  }
+  const block = name => (sections[name] || []).join('\n').trim();
+  return { fields, block, sections };
+}
+
+// "- OCW-S4000C-1AJF (Edo Kiriko)" -> { code, note }
+function parseRefs(lines, file) {
+  return lines.map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^[-*]\s*(\S+)\s*(.*)$/);
+    if (!m) { warnings.push(`${rel(file)}: ignored a line under References that doesn't start with "-": ${l}`); return null; }
+    return { code: m[1].replace(/[,;]$/, ''), note: m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim() };
+  }).filter(Boolean);
+}
+
+const firstYear = y => Number((String(y).match(/\d{4}/) || [9999])[0]);
+
+// Photos: named after a reference code (OCW-S7000-1AJF.jpg) or a watch file (OCW-S7000-S400.jpg).
+const photos = {};
+if (fs.existsSync(PHOTOS)) {
+  for (const f of fs.readdirSync(PHOTOS)) {
+    if (!IMAGE.test(f)) continue;
+    photos[f.replace(IMAGE, '').toUpperCase()] = f;
+  }
+}
+const used = new Set();
+const photoFor = key => { const f = photos[key.toUpperCase()]; if (f) used.add(f); return f || null; };
+
+const lines = [];
+const models = [];
+for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d.isDirectory())) {
+  const lineDir = path.join(WATCHES, dir.name);
+  const aboutFile = path.join(lineDir, '_line.md');
+  let line = { slug: dir.name, name: dir.name, full_name: dir.name, era: '', description: '', order: 99 };
+  if (fs.existsSync(aboutFile)) {
+    const { fields, sections } = parse(aboutFile);
+    line = { slug: dir.name, name: fields.name || dir.name, full_name: fields['full name'] || fields.name || dir.name,
+      era: fields.era || '', description: (sections._intro || []).join(' ').trim(), order: Number(fields.order) || 99 };
+  }
+  lines.push(line);
+
+  for (const f of fs.readdirSync(lineDir).filter(f => f.endsWith('.md') && !f.startsWith('_')).sort()) {
+    const file = path.join(lineDir, f);
+    const { fields, block } = parse(file);
+    if (!fields.model) { errors.push(`${rel(file)}: the first line must be "Model: ..." (for example "Model: OCW-S7000")`); continue; }
+    const name = f.replace(/\.md$/, '');
+    const refs = parseRefs(block('references').split('\n'), file).map(r => ({ ...r, image: photoFor(r.code) }));
+    models.push({
+      id: `${dir.name}/${name}`,
+      line: dir.name,
+      base_model: fields.model,
+      year: fields.year || '',
+      module: fields.module || '',
+      notes: block('notes'),
+      image: photoFor(name),
+      refs,
+      file: rel(file).split(path.sep).join('/'),
+    });
+  }
+}
+
+lines.sort((a, b) => a.order - b.order);
+models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.base_model.localeCompare(b.base_model));
+
+const codes = {};
+for (const m of models) for (const r of m.refs) (codes[r.code] ||= []).push(m.file);
+for (const [code, files] of Object.entries(codes)) if (files.length > 1) warnings.push(`Reference ${code} is listed more than once: ${files.join(', ')}`);
+for (const f of Object.values(photos)) if (!used.has(f)) warnings.push(`content/photos/${f} doesn't match any reference code or watch file name, so it isn't shown`);
+
+for (const w of warnings) console.warn('Note: ' + w);
+if (errors.length) {
+  for (const e of errors) console.error('Problem: ' + e);
+  console.error(`\nThe site was not updated because of ${errors.length} problem(s) above.`);
+  process.exit(1);
+}
+
+fs.rmSync(path.join(OUT, 'photos'), { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'photos'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
+for (const f of used) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
+fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
+  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models,
+}));
+console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.refs.length, 0)} references, ${used.size} photos.`);

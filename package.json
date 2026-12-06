@@ -1,16 +1,11 @@
 {
-  "name": "oceanus-wiki",
-  "version": "0.2.0",
+  "name": "oceanus-archive",
+  "version": "1.0.0",
   "private": true,
-  "description": "An editable archive of Casio Oceanus models",
-  "main": "server.js",
+  "description": "A read-only archive of Casio Oceanus watches, built from the files in content/",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "build": "node build.js",
+    "start": "node server.js"
   },
-  "engines": { "node": ">=22.5" },
-  "dependencies": {
-    "pg": "^8.23.1",
-    "@vercel/blob": "^2.9.0"
-  }
+  "engines": { "node": ">=22" }
 }

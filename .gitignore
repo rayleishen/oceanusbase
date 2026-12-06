@@ -1,5 +1,7 @@
-data/
+# made by build.js
+public/data/
+public/photos/
 node_modules/
-.DS_Store
 .vercel
 .env*
+.DS_Store

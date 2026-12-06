@@ -1,0 +1,102 @@
+# How to add or change a watch
+
+Everything on the website comes from the files in this GitHub repository.
+When you save a change on GitHub, the website updates by itself about a
+minute later. You only need a web browser and your GitHub account.
+
+If you ever make a mistake, nothing is lost. GitHub keeps every earlier
+version, and Raymond can undo any change.
+
+## Where things are
+
+- **`content/watches/`** has one folder for each line: `classic`, `manta`,
+  `gps`, `cachalot` and `ladies`.
+- Inside each folder there is **one file per watch family**, for example
+  `content/watches/manta/OCW-S4000.md`.
+- **`content/photos/`** holds the pictures.
+
+A watch file looks like this:
+
+```
+Model: OCW-S4000
+Year: 2018
+Module: 5542
+
+## References
+
+- OCW-S4000-1AJF
+- OCW-S4000C-1AJF (Edo Kiriko)
+- OCW-S4000S-1AJR
+
+## Notes
+
+First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
+```
+
+- The first lines are **Model**, **Year** and **Module**. Keep the word, the
+  colon, then the value. Model is the only one that must be filled in.
+- Under **References**, put one reference per line, each starting with `- `.
+  You can add a short note in brackets after the code.
+- Under **Notes**, write anything you like. Blank lines are fine.
+
+## Change an existing watch
+
+The quickest way: open the watch on the website and click
+**"Edit this page on GitHub"** at the bottom of its description.
+
+Or on GitHub:
+
+1. Go to `content/watches/`, open the line's folder, then click the watch file.
+2. Click the **pencil icon** (top right of the file).
+3. Make your changes.
+4. Click **Commit changes…** (green button). In the box, write a few words
+   about what you changed, for example "Added S4000 Edo Kiriko note".
+   Leave "Commit directly to the main branch" selected, then click
+   **Commit changes**.
+
+## Add a new watch
+
+1. Go to the line's folder, for example `content/watches/manta/`.
+2. Click **Add file → Create new file**.
+3. Name the file after the model, ending in `.md`, for example
+   `OCW-S8000.md`. Use letters, numbers and dashes, no spaces or slashes.
+4. Copy the example above into the box and fill it in.
+5. Click **Commit changes…**, then **Commit changes**.
+
+Watches are listed by year automatically, so it doesn't matter what order
+the files are in.
+
+## Add a photo
+
+The website finds a photo by its **file name**, so name the photo after the
+reference code it shows:
+
+- `OCW-S4000C-1AJF.jpg` appears on reference OCW-S4000C-1AJF, and is
+  used as the main picture for that watch family if it has none of its own.
+- To set the main picture of a family, name the photo like the watch file:
+  `OCW-S4000.jpg` for `OCW-S4000.md`.
+
+Photos can be `.jpg`, `.png` or `.webp`. Smaller is better: under 1 MB is
+ideal. Phone photos are usually fine.
+
+To upload:
+
+1. Rename the photo on your computer, for example to `OCW-S4000C-1AJF.jpg`.
+2. On GitHub, open the `content/photos/` folder.
+3. Click **Add file → Upload files**, drag the photo in, then click
+   **Commit changes**.
+
+To replace a photo, upload a new one with the same name. To remove one,
+open it in `content/photos/`, click the **…** menu, then **Delete file**.
+
+## Delete a watch
+
+Open its file, click the **…** menu (top right), then **Delete file**, and
+commit.
+
+## If the website doesn't update
+
+Wait two minutes and refresh. If it still hasn't changed, the most likely
+cause is a watch file whose first line isn't `Model: ...`. The website
+keeps showing the previous version until that is fixed, so nothing breaks.
+Raymond can see the exact message in Vercel.
