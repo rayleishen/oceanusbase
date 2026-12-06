@@ -69,6 +69,8 @@ if (fs.existsSync(REFDOCS)) {
 }
 const docFor = code => refDocs[code.toUpperCase()] || null;
 const photoFor = key => { const f = photos[key.toUpperCase()]; if (f) used.add(f); return f || null; };
+// Extra photos of a reference: <CODE>-2, <CODE>-3, ... (shown on its detail page only).
+const extrasFor = code => { const out = []; for (let n = 2; n <= 20; n++) { const f = photos[`${code}-${n}`.toUpperCase()]; if (f) { used.add(f); out.push(f); } } return out; };
 
 const lines = [];
 const models = [];
@@ -88,7 +90,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const { fields, block } = parse(file);
     if (!fields.model) { errors.push(`${rel(file)}: the first line must be "Model: ..." (for example "Model: OCW-S7000")`); continue; }
     const name = f.replace(/\.md$/, '');
-    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, image: photoFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
+    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,

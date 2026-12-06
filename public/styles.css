@@ -119,3 +119,4 @@ dialog h2 { margin: 0; }
   .list-row { grid-template-columns: 1fr; gap: .35rem; }
   .model-page, .grid2 { grid-template-columns: 1fr; }
 }
+.hero .extra { margin-top: .8rem; display: block; }

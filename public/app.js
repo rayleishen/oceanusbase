@@ -141,7 +141,7 @@ function renderRef(id, code) {
   $('#app').innerHTML = `
     <a href="#/watch/${m.id}" class="back">← ${esc(family(m))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(r.image, r.code, m.line, 'big')}</div>
+      <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(f))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1 class="mono">${esc(r.code)}</h1>

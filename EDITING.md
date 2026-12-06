@@ -118,6 +118,10 @@ To upload:
 3. Click **Add file → Upload files**, drag the photo in, then click
    **Commit changes**.
 
+To add more photos of a reference (for example the caseback), upload them as
+`<REF>-2.jpg`, `<REF>-3.jpg`… such as `OCW-511LJ-1A-2.jpg`. They show below the
+main photo on that reference's page only, in number order.
+
 To replace a photo, upload a new one with the same name. To remove one,
 open it in `content/photos/`, click the **…** menu, then **Delete file**.
 
