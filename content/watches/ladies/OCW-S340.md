@@ -1,11 +1,11 @@
 Model: OCW-S340
-Year: 2016
+Year: June 2016
 Module: 5496
 
 ## References
 
-- OCW-S340-1A (2016)
-- OCW-S340-7A (2016)
+- OCW-S340-1A (June 2016)
+- OCW-S340-7A (June 2016)
 - OCW-S340H-7A (2016, Worldwide Limited 500 pieces)
 
 ## Notes

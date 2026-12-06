@@ -163,13 +163,21 @@ function renderModel(id) {
         <a class="ref-card" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
-          ${refLines(r)}
+          ${refLines(m.line === 'pair' ? pairRef(r) : r)}
         </a>`).join('') || '<p class="meta">No references recorded yet.</p>'}
     </div>`;
 }
 
 // "(2018, Edo Kiriko)" or "(June 2009, ...)" -> date line, then the rest as a third line.
 const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { year: d, extra: note.slice(d.length).replace(/^\s*,?\s*/, '') }; };
+// On a Pair page each watch shows the full date from its own Series (e.g. "May 2025"), keeping the pair's note ("Ladies").
+function pairRef(r) {
+  const home = state.models.find(x => x.line !== 'pair' && x.refs.some(y => y.code === r.code));
+  const date = home && splitNote(home.refs.find(y => y.code === r.code).note).year;
+  if (!date) return r;
+  const { extra } = splitNote(r.note);
+  return { ...r, note: extra ? `${date}, ${extra}` : date };
+}
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);
