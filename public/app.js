@@ -97,7 +97,7 @@ function renderBrowse(section = null) {
   if (section && !sec) { $('#app').innerHTML = '<a href="#/" class="back">← All sections</a><p class="empty">There is no such section.</p>'; return; }
   const models = filtered(sec ? sec.slug : 'all');
   const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
-  const photoCount = state.models.filter(cover).length;
+  const photoCount = models.filter(cover).length;
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   $('#app').innerHTML = `
     <div class="toolbar">
