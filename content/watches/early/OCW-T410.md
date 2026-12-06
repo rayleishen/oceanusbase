@@ -1,7 +1,6 @@
 Model: OCW-T410
 Year: 2010
 Module: 5129
-After: OCW-T400
 
 ## References
 
