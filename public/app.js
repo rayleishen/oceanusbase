@@ -193,7 +193,7 @@ function allRefs() {
     seen.add(r.code);
     const own = splitNote(r.note).year, d = own || (String(m.year).match(new RegExp(`^(?:${MONTH}\\s+)?\\d{4}`, 'i')) || [''])[0];
     const y = (d.match(/\d{4}/) || [])[0];
-    out.push({ m, r, d: own, year: y ? Number(y) : null, month: MONTH_NUM(d) || 13 });
+    out.push({ m, r, d, year: y ? Number(y) : null, month: MONTH_NUM(d) || 13 });
   }
   return out;
 }
