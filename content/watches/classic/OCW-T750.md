@@ -4,9 +4,9 @@ Module: 5075
 
 ## References
 
-- OCW-T750TDB-1A
-- OCW-T750TDC-7A
-- OCW-T750TDE-1A
+- OCW-T750TDB-1A (2009)
+- OCW-T750TDC-7A (2009)
+- OCW-T750TDE-1A (2009)
 
 ## Notes
 
