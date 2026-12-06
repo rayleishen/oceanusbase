@@ -1,12 +1,12 @@
-Model: OCW-300 / M800
+Model: OCW-M800
 Year: 2007
 Module: 4749 / 5032
 
 ## References
 
-- OCW-300TDJ
-- OCW-M800TBJ
-- OCW-M800TDJ
+- OCW-M800TBA-1A
+- OCW-M800TBJ-1A
+- OCW-M800TGJ-7A
 
 ## Notes
 
