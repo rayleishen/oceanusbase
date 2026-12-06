@@ -1,12 +1,12 @@
 Model: OCW-P500
-Year: 2008
-Module: 5007?
+Year: June 2008
+Module: 5007
 
 ## References
 
-- OCW-P500TDA-1A1 (2008)
-- OCW-P500TDJ-1A1 (2008)
-- OCW-P500TDJ-1A2 (2008)
+- OCW-P500TDA-1A1 (June 2008)
+- OCW-P500TDJ-1A1 (June 2008)
+- OCW-P500TDJ-1A2 (June 2008)
 
 ## Notes
 
