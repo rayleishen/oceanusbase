@@ -10,7 +10,8 @@ version, and Raymond can undo any change.
 ## Where things are
 
 - **`content/watches/`** has one folder for each line: `early`, `classic`, `manta`,
-  `gps`, `cachalot` and `ladies`.
+  `gps`, `cachalot`, `ladies` and `pair` (Pair Models: matching sets, with each
+  watch also kept in its own line).
 - Inside each folder there is **one file per watch family**, for example
   `content/watches/manta/OCW-S4000.md`.
 - **`content/photos/`** holds the pictures.
