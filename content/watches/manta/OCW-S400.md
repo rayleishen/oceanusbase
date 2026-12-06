@@ -1,6 +1,6 @@
 Model: OCW-S400
 Year: 2023–26
-Module: 5701 (S7000)
+Module: 5728
 
 ## References
 
