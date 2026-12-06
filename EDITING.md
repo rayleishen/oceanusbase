@@ -66,6 +66,12 @@ Or on GitHub:
 Watches are listed by year automatically, so it doesn't matter what order
 the files are in.
 
+## Change the order of watches
+
+Watches in a line are shown oldest first, by their Year. When two watches
+have the same year, you can add a line such as `Sort: 1` under `Module:`.
+Lower numbers come first; watches without it count as 50.
+
 ## Add a description to one reference
 
 Every reference has its own page on the website (click it on the watch page).

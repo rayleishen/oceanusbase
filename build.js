@@ -95,6 +95,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       base_model: fields.model,
       year: fields.year || '',
       module: fields.module || '',
+      sort: Number(fields.sort) || 50,
       notes: block('notes'),
       image: photoFor(name),
       refs,
@@ -104,9 +105,9 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
 }
 
 lines.sort((a, b) => a.order - b.order);
-// Oldest first by the model's year; ties by the earliest reference year, then by name (numbers in order).
+// Oldest first by the model's year; ties by the optional "Sort:" number (lower first, default 50), then by the earliest reference year, then by name (numbers in order).
 const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));
-models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || refYear(a) - refYear(b)
+models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
   || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
 
 const codes = {};
