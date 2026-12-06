@@ -1,12 +1,9 @@
-Model: OCW-P500 / P600
-Year: 2005–06
-Module: 4329 / 4749
+Model: OCW-P600
+Year: 2010
+Module: 4749
 
 ## References
 
-- OCW-P500TDA-1A1 (2008)
-- OCW-P500TDJ-1A1 (2008)
-- OCW-P500TDJ-1A2 (2008)
 - OCW-P600TB-1A (2010)
 - OCW-P600TD-1A (2010)
 
