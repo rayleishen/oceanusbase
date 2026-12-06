@@ -1,12 +1,12 @@
 Model: OCW-P600
-Year: 2010
-Module: 5131?
+Year: June 2010
+Module: 5131
 Sort: 1
 
 ## References
 
-- OCW-P600TB-1A (2010)
-- OCW-P600TD-1A (2010)
+- OCW-P600TB-1A (June 2010)
+- OCW-P600TD-1A (June 2010)
 
 ## Notes
 
