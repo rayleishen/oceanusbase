@@ -120,7 +120,7 @@ function renderModel(id) {
 }
 
 // "(2018, Edo Kiriko)" -> year line, then the rest as a third line.
-const splitNote = note => ({ year: (note.match(/^\d{4}/) || [''])[0], extra: note.replace(/^\d{4}\s*,?\s*/, '') });
+const splitNote = note => ({ year: (note.match(/^\d{4}\??/) || [''])[0], extra: note.replace(/^\d{4}\??\s*,?\s*/, '') });
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);

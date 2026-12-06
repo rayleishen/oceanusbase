@@ -1,6 +1,6 @@
 Model: OCW-S40
-Year: 2005–2018
-Module: Various
+Year: 2025
+Module: 5739
 
 ## References
 
