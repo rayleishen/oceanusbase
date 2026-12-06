@@ -182,7 +182,7 @@ function renderModule(num) {
     if (seen.has(r.code)) continue;
     seen.add(r.code);
     const d = splitNote(r.note).year, y = (d.match(/\d{4}/) || [])[0];
-    items.push({ m, r, d, key: y ? Number(y) * 100 + MONTH_NUM(d) : Infinity });
+    items.push({ m, r, d, key: y ? Number(y) * 100 + (MONTH_NUM(d) || 13) : Infinity });
   }
   items.sort((a, b) => a.key - b.key || a.r.code.localeCompare(b.r.code, undefined, { numeric: true }));
   $('#app').innerHTML = `
