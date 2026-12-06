@@ -1,0 +1,85 @@
+{
+  "source": "Google Sheet 'Casio Oceanus Lineup (2004–2026)', tab 'Master Lineup', exported 2026-12-05. Read-only snapshot.",
+  "lines": [
+    {
+      "slug": "classic",
+      "name": "Classic Line",
+      "full_name": "Early Era & Classic Line",
+      "era": "2004–Present",
+      "description": "Focused on everyday elegance, Multi-Band atomic reception, and core analog chronographs or three-handers.",
+      "models": [
+        ["2004", "OCW-500", "3731", "OCW-500TDJ-1AJF, OCW-500TDA-1A, OCW-500DE, OCW-500LJ", "Inaugural full-metal ana-digi radio-solar chronograph. TD = Titanium, D = Stainless Steel, L = Leather strap; J = Japan JJY sync, A = US WWVB + Japan sync."],
+        ["2005–06", "OCW-600 / 650", "4329", "OCW-600TDJ, OCW-650TDJ", "Transition to full-analog chronograph layouts without an LCD window. Titanium cases with early blue dial accents."],
+        ["2006", "OCW-M700 / M7000", "4749", "OCW-M700TDJ, OCW-M7000J", "Introduced 5-motor drive architecture and tide graph functionality; M7000 added sapphire crystal upgrades."],
+        ["2007", "OCW-300 / M800", "4749 / 5032", "OCW-300TDJ, OCW-M800TBJ, OCW-M800TDJ", "Early black ion-plated (TB) titanium variants alongside standard silver titanium (TD)."],
+        ["2008", "OCW-T600 / T601", "5031", "OCW-T600TD-1AJF, OCW-T600TDB-1A, OCW-T600TDC-5A/7A, OCW-T601TLB-1A", "First Classic model with Tough Movement (auto hand-position correction + hybrid mount). TLB = black IP titanium with leather strap."],
+        ["2009", "OCW-T100 / T400 / T410", "5063 (T100)", "OCW-T100TD-1AJF/7AJF, OCW-T100TB-1A, OCW-T400TD/TB/TG, OCW-T410TD/TB", "T100 established the clean 3-hand titanium archetype (black/white/blue dials + black IP TB). T400/T410 offered ana-digi world-time layouts."],
+        ["2009", "OCW-T750", "5075", "OCW-T750TDB-1A, OCW-T750TDC-7A, OCW-T750TDE-1A", "Multi-hand chronograph with retro-style sub-dial registers and titanium carbide surface hardening."],
+        ["2010–11", "OCW-T1000 / T1010", "5141", "OCW-T1000-1A/7A, OCW-T1000B-1A, OCW-T1000E-2A, OCW-T1000F-2A, OCW-T1010-1A", "First Oceanus with Smart Access electronic crown. B = Black DLC/IP; E/F = Oceanus Blue accent editions."],
+        ["2012–13", "OCW-S100 / T150", "5235 (S100)", "OCW-S100-1AJF/7A, OCW-S100B-1AJF, OCW-S100F-2A, OCW-T150-1AJF/2AJF", "S100 introduced Zaratsu polishing and dual-curved AR sapphire to the 3-hand tier. T150 added a tool-free slide-adjust clasp."],
+        ["2012–13", "OCW-T2000 / T2500", "5285 / 5347", "OCW-T2000-1AJF, OCW-T2500-1AJF/7AJF, OCW-T2500B-1AJF", "Slimmer Smart Access chronographs; T2500 adopted 6-motor drive for fast dual-time city swapping."],
+        ["2015–17", "OCW-T2600 / T2610", "5453", "OCW-T2600-1AJF/2A, OCW-T2600B-1AJF, OCW-T2600G-1AJF, OCW-T2610-1AJF, OCW-T2610BR-1AJR", "Long-running 10.7mm dual-dial world-timer with Zaratsu polishing. T2610 added rose-gold/black IP bezel treatments (BR)."],
+        ["2018–19", "OCW-T3000 / T200", "5542 / 5596", "OCW-T3000-1AJF/2AJF, OCW-T3000A-1AJF, OCW-T200S-1AJF/2AJF/7AJF, OCW-T200SB-1AJF", "Added Bluetooth Smartphone Link. T200 is the rare stainless-steel 3-hander with blue vapor-deposition dial options."],
+        ["2020–24", "OCW-T4000 / T5000 / T6000", "5603 / 5665", "OCW-T4000-1AJF, OCW-T4000A-1AJF, OCW-T5000-1AJF (angular case), OCW-T6000-1AJF/2AJF", "Modern angular bezel geometry with wider flat facets; T5000 introduced a square/octagonal bezel profile."]
+      ]
+    },
+    {
+      "slug": "manta",
+      "name": "Manta",
+      "full_name": "Manta Flagship Line",
+      "era": "2007–Present",
+      "description": "Positioned as the ultra-thin, highest-finishing tier utilizing Zaratsu polishing, sputtering, Mother-of-Pearl (MOP), and Edo Kiriko cut glass.",
+      "models": [
+        ["2007", "OCW-S1000 / S1050", "4766", "OCW-S1000J-1AJF, OCW-S1000BJ-1AJF, OCW-S1050J-1AJF", "Inaugural Manta; 10.2mm ultra-thin radio-solar chronograph. BJ = black IP finish."],
+        ["2008", "OCW-S1200 / S1250 / S1300", "5031", "OCW-S1200-1AJF, OCW-S1200G-1AJF, OCW-S1250TC-1A/TT-1A, OCW-S1300-1AJF", "First Manta with Tough Movement. S1200G added gold IP accents; S1250 featured a 12-sided faceted bezel."],
+        ["2009–10", "OCW-S1400 / S1350", "5075", "OCW-S1400-1A, OCW-S1400B-1A, OCW-S1400D-2A, OCW-S1400PW-7A, OCW-S1350PS-1AJF", "New motor layout enabling a 3D multi-layered dial. PW/PS = White/Black Mother-of-Pearl (Pearl) dials."],
+        ["2011", "OCW-S2000 / S2050", "5219", "OCW-S2000-1A, OCW-S2000B-1A, OCW-S2000P-2A, OCW-S2000PW-7A, OCW-S2050-1A", "Added Smart Access crown and 99% clarity dual-curved AR sapphire; P-2A introduced blue-tinted MOP dials."],
+        ["2012", "OCW-S2400 / S2450", "5285", "OCW-S2400-1AJF, OCW-S2400B-1AJF, OCW-S2400PG-7AJF, OCW-S2400E-1AJF", "First use of blue sputtering on dial rings for vibrant \"Oceanus Blue\"; PG = pink-gold bezel with white MOP."],
+        ["2013–14", "OCW-S3000 / S3001 / S3051", "5347", "OCW-S3000-1AJF, OCW-S3000B-1AJF, OCW-S3000P-2AJF, OCW-S3001-1AJF, OCW-S3051-1AJF", "Debut of 6-motor drive with dual-coil motor for high-speed hand movement. S3001 added refined bezel chamfers."],
+        ["2015–17", "OCW-S3400 / S340 / S350", "5453 (S3400)", "OCW-S3400-1AJF, OCW-S3400B-1AJF, OCW-S3400D-2AJF, OCW-S3400E-1AJF, OCW-S340/S350 (Ladies)", "Enlarged sub-dial at 3 o'clock for legibility; S340/S350 launched as compact 29–30mm Ladies Manta editions."],
+        ["2018", "OCW-S4000", "5542", "OCW-S4000-1AJF, OCW-S4000C-1AJF (Edo Kiriko), OCW-S4000D-1AJF, OCW-S4000E-2AJF, OCW-S4000S-1AJR", "First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels (crafted by artisan Toru Horiguchi)."],
+        ["2019–20", "OCW-S5000", "5603", "OCW-S5000-1AJF, OCW-S5000B-1AJF, OCW-S5000E-1AJF, OCW-S5000C-1AJF, OCW-S5000AP-2AJF, OCW-S5000ME-1AJF", "Achieved 9.5mm ultra-thin profile via single-sided high-density circuit mounting. AP = Awa Ai natural indigo dye; ME = Makie lacquer & platinum dust."],
+        ["2021–22", "OCW-S6000", "5665", "OCW-S6000-1AJF, OCW-S6000B-1AJF, OCW-S6000SW-2AJR, OCW-S6000PB-7AJR", "9.5mm case topped with a 24-facet / 60-cut sapphire crystal bezel featuring blue/platinum vapor deposition."],
+        ["2023–26", "OCW-S7000 / S400", "5701 (S7000)", "OCW-S7000-1AJF/1A2JF, OCW-S7000A-2AJF, OCW-S7000B-2AJF, OCW-S7000D-7AJF, OCW-S7000RA-2AJF, OCW-S7000SG-1AJR, OCW-S400-1AJF/2AJF, OCW-S400RA-2AJF", "S7000 introduces a tachymeter-style sapphire bezel ring and 9.5mm profile; SG-1AJR is the 2024 20th Anniversary edition. S400 (9.2mm) brings Manta finishing + sapphire bezel to a 3-hander."]
+      ]
+    },
+    {
+      "slug": "gps",
+      "name": "GPS Hybrid",
+      "full_name": "GPS Hybrid Wave Ceptor Line (OCW-G Series)",
+      "era": "2014–2018",
+      "description": "Flagship global timekeepers combining GPS satellite reception, Multi-Band 6 terrestrial radio, and (on the G2000) Bluetooth.",
+      "models": [
+        ["2014–15", "OCW-G1000", "5412", "OCW-G1000-1AJF/1A2JF, OCW-G1000B-1A/1A2, OCW-G1000DB-1A, OCW-G1000E-1A, OCW-G1000S-1A", "World's first full-metal GPS Hybrid radio-solar watch. Features dual-coil motor, sapphire crystal with blue ceramic/titanium bezel, and S-1A 18k gold/sapphire crown limited edition."],
+        ["2015–16", "OCW-G1100", "5454", "OCW-G1100-1AJF, OCW-G1100B-1AJF, OCW-G1100C-2AJF, OCW-G1100E-1AJF, OCW-G1100TG-1AJF", "Added two-tone blue/black sapphire bezel (C-2AJF) and recrystallized titanium/blue IP accents (TG)."],
+        ["2016–17", "OCW-G1200", "5481", "OCW-G1200-1AJF, OCW-G1200-2AJF, OCW-G1200B-1AJF, OCW-G1200C-2AJF, OCW-G1200D-1AJF", "Introduced a hybrid ceramic + titanium bezel with blue vapor deposition and a redesigned 24-hour world-time sub-dial."],
+        ["2017–18", "OCW-G2000", "5501", "OCW-G2000-1AJF, OCW-G2000-2AJF, OCW-G2000C-1AJF, OCW-G2000E-1AJF, OCW-G2000G-1AJF, OCW-G2000H-7AJF, OCW-G2000RA-1AJF, OCW-G2000S-1AJR, OCW-G2000SB-2AJR", "World's first 3-way time sync (GPS + Multi-Band 6 + Bluetooth). C/S/SB feature faceted sapphire bezels; H-7AJF uses white ceramic/titanium; RA uses black/blue recrystallized titanium."]
+      ]
+    },
+    {
+      "slug": "cachalot",
+      "name": "Cachalot",
+      "full_name": "Cachalot Sport & Marine Line (OCW-P Series)",
+      "era": "2005–Present",
+      "description": "Named after the sperm whale; features compass bezels, tide graphs, yacht timers, or ISO-style 200m dive ratings.",
+      "models": [
+        ["2005–06", "OCW-P500 / P600", "4329 / 4749", "OCW-P500TDJ-1AJF, OCW-P600TD-1A, OCW-P600TB-1A", "Early marine chronographs with bidirectional compass/yacht-timer bezels and tide indicators."],
+        ["2010", "OCW-P100", "5063", "OCW-P100TD-1AJF, OCW-P100TD-7AJF", "Clean 3-hand titanium field/marine model with an internal/external compass scale in black (1A) and white (7A) dials."],
+        ["2014–16", "OCW-P1000", "5394", "OCW-P1000-1AJF, OCW-P1000-7AJF, OCW-P1000B-1AJF", "Equipped with a digital magnetic compass driven by the second hand, bearing memory ring, and Smart Access crown."],
+        ["2020–22", "OCW-P2000", "5624", "OCW-P2000-1AJF, OCW-P2000B-1AJF, OCW-P2000C-2AJF, OCW-P2000D-2AJF", "200m Diver's watch with unidirectional sapphire/aluminum bezel, titanium carbide case, and Bluetooth dive-log / tide-graph app integration."],
+        ["2026", "OCW-P3000", "", "", ""]
+      ]
+    },
+    {
+      "slug": "ladies",
+      "name": "Ladies & Dress",
+      "full_name": "Ladies & Dress Compact Line",
+      "era": "2005–2018",
+      "description": "Smaller-diameter titanium and stainless-steel solar-radio models designed for women's wrists.",
+      "models": [
+        ["2005–2018", "OCW-40, OCW-50, OCW-60, OCW-70, OCW-100, OCW-110, OCW-120, OCW-130, OCW-S40", "Various", "OCW-70PJ / 70J, OCW-100TDJ, OCW-S40-1AJF/2AJF", "Lightweight titanium cases (26–30mm), Mother-of-Pearl dials (PJ), Roman/baton indices, and Multi-Band 6."],
+        ["", "OCW-S340, OCW-S350", "", "", ""]
+      ]
+    }
+  ]
+}
