@@ -104,7 +104,7 @@ function renderModel(id) {
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1>${esc(family(m))}</h1>
         <dl>
-          <dt>Year</dt><dd>${esc(m.year) || '—'}</dd>
+          <dt>Release</dt><dd>${esc(m.year) || '—'}</dd>
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
