@@ -1,6 +1,6 @@
 Model: OCW-M800
 Year: October 2007
-Module: 5008?
+Module: 5008
 
 ## References
 
