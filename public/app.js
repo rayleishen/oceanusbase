@@ -4,6 +4,7 @@
 //   #/watch/<line>/<file>   watch page
 //   #/ref/<line>/<file>/<code>   one reference
 //   #/module/<number>   every reference that uses that module
+//   #/year/<yyyy>   every reference released that year
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
@@ -25,9 +26,17 @@ const fullMonths = s => String(s || '').replace(new RegExp(`\\b${MONTH}(?=\\s+\\
 // "4766 / 5012", "5054?" -> ["4766", "5012"], ["5054"]
 const modules = v => String(v || '').split(/[\/,]/).map(x => x.replace(/\?/g, '').trim()).filter(x => /\d/.test(x));
 // Module numbers as links. Inside a tile or list row (itself a link) they are spans handled by a click listener.
-const modLinks = (v, nested = false) => modules(v).map(n => nested
-  ? `<span class="mod-link" role="link" tabindex="0" data-mod="${esc(n)}">${esc(n)}</span>`
-  : `<a class="mod-link" href="#/module/${encodeURIComponent(n)}">${esc(n)}</a>`).join(' / ');
+// A link; inside a tile, list row or card (itself a link) it is a span handled by the click listener below.
+const go = (href, text, nested) => nested
+  ? `<span class="mod-link" role="link" tabindex="0" data-go="${esc(href)}">${esc(text)}</span>`
+  : `<a class="mod-link" href="${esc(href)}">${esc(text)}</a>`;
+const modLinks = (v, nested = false) => modules(v).map(n => go(`#/module/${encodeURIComponent(n)}`, n, nested)).join(' / ');
+// Every 4-digit year links to its year page. In a range like 2012–14 both ends link (14 -> 2014); words stay plain.
+const yearLinks = (text, nested = false) => esc(text).replace(/\b(\d{4})(\s*[–-]\s*)(\d{2,4})\b|\b(\d{4})\b/g, (all, a, sep, b, single) => {
+  if (single) return go(`#/year/${single}`, single, nested);
+  const end = b.length === 4 ? b : a.slice(0, 4 - b.length) + b;
+  return go(`#/year/${a}`, a, nested) + sep + go(`#/year/${end}`, b, nested);
+});
 const MONTH_NUM = d => { const m = d.match(new RegExp(`^${MONTH}`, 'i')); return m ? FULL.findIndex(f => f.toLowerCase().startsWith(m[0].replace('.', '').toLowerCase().slice(0, 3))) + 1 : 0; };
 const photoUrl = f => '/photos/' + encodeURIComponent(f);
 const img = (file, code, line, cls = '') => file
@@ -59,7 +68,7 @@ function tiles(models) {
       ${cover(m) ? '' : '<span class="no-photo">No photo yet</span>'}
       <div class="tile-body">
         <div class="tile-title">${esc(family(m))}</div>
-        <div class="meta">${esc(yearOnly(m.year))}${m.module ? ` · Mod. ${modLinks(m.module, true)}` : ''}</div>
+        <div class="meta">${yearLinks(yearOnly(m.year), true)}${m.module ? ` · Mod. ${modLinks(m.module, true)}` : ''}</div>
         <div class="meta">${m.refs.length} reference${m.refs.length === 1 ? '' : 's'}</div>
       </div>
     </a>`).join('')}</div>`;
@@ -70,7 +79,7 @@ function list(models) {
     <div class="list-head"><span>Year</span><span>Model</span><span>References</span><span>Notes</span></div>
     ${models.map(m => `
     <a class="list-row line-${m.line}" href="#/watch/${m.id}">
-      <span class="year">${esc(yearOnly(m.year)) || '—'}</span>
+      <span class="year">${yearLinks(yearOnly(m.year), true) || '—'}</span>
       <span class="model">
         ${cover(m) ? `<img class="thumb" src="${esc(photoUrl(cover(m)))}" alt="">` : ''}
         <span><strong>${esc(family(m))}</strong><br><span class="meta">${m.module ? `Module ${modLinks(m.module, true)}` : ''}</span></span>
@@ -119,7 +128,7 @@ function renderModel(id) {
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1>${esc(family(m))}</h1>
         <dl>
-          <dt>Release</dt><dd>${esc(fullMonths(m.year)) || '—'}</dd>
+          <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
@@ -142,7 +151,7 @@ const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { ye
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);
-  return `<div class="meta">${esc(fullMonths(year)) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
+  return `<div class="meta">${yearLinks(fullMonths(year), true) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
 }
 
 // ---------- reference page ----------
@@ -161,7 +170,7 @@ function renderRef(id, code) {
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1 class="mono">${esc(r.code)}</h1>
         <dl>
-          <dt>Year</dt><dd>${esc(fullMonths(year)) || '—'}</dd>
+          <dt>Year</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
           ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
@@ -173,43 +182,58 @@ function renderRef(id, code) {
     </article>`;
 }
 
-// ---------- module page ----------
-function renderModule(num) {
-  const seen = new Set(), items = [];
-  // Home series first, so a watch that also appears in a Pair entry is shown once, under its own series.
+// ---------- module and year pages ----------
+// Every reference once: home series first, so a watch that is also in 3 Hands or a Pair entry shows under its own series.
+// Each gets its date: its own, or the family's when it has none.
+function allRefs() {
+  const seen = new Set(), out = [];
   const ms = [...state.models.filter(m => m.line !== 'pair'), ...state.models.filter(m => m.line === 'pair')];
-  for (const m of ms) if (modules(m.module).includes(num)) for (const r of m.refs) {
+  for (const m of ms) for (const r of m.refs) {
     if (seen.has(r.code)) continue;
     seen.add(r.code);
-    const d = splitNote(r.note).year, y = (d.match(/\d{4}/) || [])[0];
-    items.push({ m, r, d, key: y ? Number(y) * 100 + (MONTH_NUM(d) || 13) : Infinity });
+    const own = splitNote(r.note).year, d = own || (String(m.year).match(new RegExp(`^(?:${MONTH}\\s+)?\\d{4}`, 'i')) || [''])[0];
+    const y = (d.match(/\d{4}/) || [])[0];
+    out.push({ m, r, d: own, year: y ? Number(y) : null, month: MONTH_NUM(d) || 13 });
   }
-  items.sort((a, b) => a.key - b.key || a.r.code.localeCompare(b.r.code, undefined, { numeric: true }));
+  return out;
+}
+function refList(title, summary, items, empty) {
   $('#app').innerHTML = `
     <a href="#/" class="back">← All models</a>
-    <h1>Module ${esc(num)}</h1>
-    <p class="meta summary">${items.length} reference${items.length === 1 ? '' : 's'}, oldest first</p>
+    <h1>${esc(title)}</h1>
+    <p class="meta summary">${esc(summary)}</p>
     <div class="ref-grid">
       ${items.map(({ m, r, d }) => `
         <a class="ref-card line-${m.line}" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
           <div class="meta">${esc(family(m))} · ${esc(lineName(m.line))}</div>
-          <div class="meta">${esc(fullMonths(d)) || '—'}</div>
-        </a>`).join('') || '<p class="meta">No references use this module.</p>'}
+          <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
+        </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
 }
+const byCode = (a, b) => a.r.code.localeCompare(b.r.code, undefined, { numeric: true });
+const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
+function renderModule(num) {
+  const items = allRefs().filter(x => modules(x.m.module).includes(num))
+    .sort((a, b) => (a.year ?? 1e4) - (b.year ?? 1e4) || a.month - b.month || byCode(a, b));
+  refList(`Module ${num}`, `${refCount(items.length)}, oldest first`, items, 'No references use this module.');
+}
+function renderYear(y) {
+  const items = allRefs().filter(x => x.year === Number(y)).sort((a, b) => a.month - b.month || byCode(a, b));
+  refList(`Released in ${y}`, `${refCount(items.length)}, by month`, items, 'No references recorded for this year.');
+}
 
-// Module numbers inside tiles and list rows: open the module page, not the tile.
+// Module and year links inside tiles, list rows and cards: open their page, not the tile.
 document.addEventListener('click', e => {
-  const t = e.target.closest('.mod-link[data-mod]');
+  const t = e.target.closest('[data-go]');
   if (!t) return;
   e.preventDefault(); e.stopPropagation();
-  location.hash = `#/module/${encodeURIComponent(t.dataset.mod)}`;
+  location.hash = t.dataset.go;
 }, true);
 document.addEventListener('keydown', e => {
-  const t = e.target.closest && e.target.closest('.mod-link[data-mod]');
-  if (t && e.key === 'Enter') { e.preventDefault(); location.hash = `#/module/${encodeURIComponent(t.dataset.mod)}`; }
+  const t = e.target.closest && e.target.closest('[data-go]');
+  if (t && e.key === 'Enter') { e.preventDefault(); location.hash = t.dataset.go; }
 });
 
 // ---------- boot ----------
@@ -219,6 +243,7 @@ function route() {
   if (page === 'ref') return renderRef(`${line}/${name}`, code);
   if (page === 'watch') return renderModel(`${line}/${name}`);
   if (page === 'module') return renderModule(line);
+  if (page === 'year') return renderYear(line);
   renderBrowse();
 }
 $('#search').addEventListener('input', e => { state.q = e.target.value; if (location.hash.length > 2) location.hash = '#/'; else renderBrowse(); });

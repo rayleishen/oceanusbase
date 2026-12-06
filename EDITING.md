@@ -44,6 +44,8 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - Module numbers on the website are links: clicking one lists every reference
   with that module, oldest first. For a watch with two modules write
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
+- Years are links too: clicking one lists every reference released that year,
+  by month. A reference without its own year counts under its watch's year.
 - Under **References**, put one reference per line, each starting with `- `.
   You can add a short note in brackets after the code.
 - Under **Notes**, write anything you like. Blank lines are fine.
