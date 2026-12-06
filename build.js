@@ -104,7 +104,10 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
 }
 
 lines.sort((a, b) => a.order - b.order);
-models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.base_model.localeCompare(b.base_model));
+// Oldest first by the model's year; ties by the earliest reference year, then by name (numbers in order).
+const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));
+models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || refYear(a) - refYear(b)
+  || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
 
 const codes = {};
 for (const m of models) for (const r of m.refs) (codes[r.code] ||= []).push(m.file);
