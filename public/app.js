@@ -5,6 +5,7 @@
 //   #/ref/<line>/<file>/<code>   one reference
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
 const state = {
   data: null, lines: [], models: [],
   // ?view=tiles or ?view=list in the URL wins, so both layouts can be linked side by side.
@@ -42,7 +43,7 @@ function tiles(models) {
       ${img(cover(m), m.refs[0]?.code || m.base_model, m.line)}
       ${cover(m) ? '' : '<span class="no-photo">No photo yet</span>'}
       <div class="tile-body">
-        <div class="tile-title">${esc(m.base_model)}</div>
+        <div class="tile-title">${esc(family(m))}</div>
         <div class="meta">${esc(m.year)}${m.module ? ` · Mod. ${esc(m.module)}` : ''}</div>
         <div class="meta">${m.refs.length} reference${m.refs.length === 1 ? '' : 's'}</div>
       </div>
@@ -57,7 +58,7 @@ function list(models) {
       <span class="year">${esc(m.year) || '—'}</span>
       <span class="model">
         ${cover(m) ? `<img class="thumb" src="${esc(photoUrl(cover(m)))}" alt="">` : ''}
-        <span><strong>${esc(m.base_model)}</strong><br><span class="meta">${m.module ? `Module ${esc(m.module)}` : ''}</span></span>
+        <span><strong>${esc(family(m))}</strong><br><span class="meta">${m.module ? `Module ${esc(m.module)}` : ''}</span></span>
       </span>
       <span class="refs">${refChips(m.refs, 4) || '<span class="meta">None recorded</span>'}</span>
       <span class="notes">${esc(m.notes) || '<span class="meta">No notes yet</span>'}</span>
@@ -101,7 +102,7 @@ function renderModel(id) {
       <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
-        <h1>${esc(m.base_model)}</h1>
+        <h1>${esc(family(m))}</h1>
         <dl>
           <dt>Year</dt><dd>${esc(m.year) || '—'}</dd>
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
@@ -138,7 +139,7 @@ function renderRef(id, code) {
   const gh = `https://github.com/${state.data.repo}`;
   const editUrl = `${gh}/edit/${state.data.branch}/${r.doc_file}`;
   $('#app').innerHTML = `
-    <a href="#/watch/${m.id}" class="back">← ${esc(m.base_model)}</a>
+    <a href="#/watch/${m.id}" class="back">← ${esc(family(m))}</a>
     <article class="model-page line-${m.line}">
       <div class="hero">${img(r.image, r.code, m.line, 'big')}</div>
       <div class="facts">
@@ -147,12 +148,12 @@ function renderRef(id, code) {
         <dl>
           <dt>Year</dt><dd>${esc(year) || '—'}</dd>
           ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
-          <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(m.base_model)}</a></dd>
+          <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
-        <p class="meta small ref-nav"><a href="#/watch/${m.id}">← Back to ${esc(m.base_model)}</a></p>
+        <p class="meta small ref-nav"><a href="#/watch/${m.id}">← Back to ${esc(family(m))}</a></p>
       </div>
     </article>`;
 }
