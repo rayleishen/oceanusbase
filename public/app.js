@@ -18,6 +18,9 @@ const state = {
 const MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?';
 const DATE = new RegExp(`^(?:${MONTH}\\s+)?\\d{4}\\??`, 'i');
 const yearOnly = s => String(s || '').replace(new RegExp(`\\b${MONTH}\\s+(?=\\d{4})`, 'gi'), '');
+// Months are always shown spelled out in full ("Feb" / "Feb." / "Sept" -> "February", "September").
+const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fullMonths = s => String(s || '').replace(new RegExp(`\\b${MONTH}(?=\\s+\\d{4})`, 'gi'), m => FULL.find(f => f.toLowerCase().startsWith(m.replace('.', '').toLowerCase().slice(0, 3))));
 const photoUrl = f => '/photos/' + encodeURIComponent(f);
 const img = (file, code, line, cls = '') => file
   ? `<img class="photo ${cls}" src="${esc(photoUrl(file))}" alt="${esc(code)}" loading="lazy">`
@@ -108,7 +111,7 @@ function renderModel(id) {
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1>${esc(family(m))}</h1>
         <dl>
-          <dt>Release</dt><dd>${esc(m.year) || '—'}</dd>
+          <dt>Release</dt><dd>${esc(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
@@ -131,7 +134,7 @@ const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { ye
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);
-  return `<div class="meta">${esc(year) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
+  return `<div class="meta">${esc(fullMonths(year)) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
 }
 
 // ---------- reference page ----------
@@ -150,7 +153,7 @@ function renderRef(id, code) {
         <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
         <h1 class="mono">${esc(r.code)}</h1>
         <dl>
-          <dt>Year</dt><dd>${esc(year) || '—'}</dd>
+          <dt>Year</dt><dd>${esc(fullMonths(year)) || '—'}</dd>
           ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>

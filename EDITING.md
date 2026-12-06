@@ -39,6 +39,8 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - When you know the month, write it in front of the year, for example
   `Year: June 2009` or `- OCW-S1300-1A (June 2009)`. The front page shows only
   the year (2009); the watch and reference pages show the month too.
+  Spell the month out in full (February, not Feb); the website also shows
+  any short form in full.
 - Under **References**, put one reference per line, each starting with `- `.
   You can add a short note in brackets after the code.
 - Under **Notes**, write anything you like. Blank lines are fine.
