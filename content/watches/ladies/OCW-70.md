@@ -4,8 +4,9 @@ Module: Various
 
 ## References
 
-- OCW-70PJ
-- OCW-70J
+- OCW-70J-1A (2012)
+- OCW-70PJ-7A (2012)
+- OCW-70PJ-7A2 (2014)
 
 ## Notes
 
