@@ -1,5 +1,5 @@
-Name: 3-Hands
-Full name: 3-Hands
+Name: 3 Hands
+Full name: 3 Hands
 Era: 
 Order: 1.5
 
