@@ -1,4 +1,4 @@
-Model: OCW-40, OCW-50, OCW-60, OCW-70, OCW-100, OCW-110, OCW-120, OCW-130, OCW-S40
+Model: OCW-40, OCW-50, OCW-60, OCW-70, OCW-110, OCW-120, OCW-130, OCW-S40
 Year: 2005–2018
 Module: Various
 
@@ -20,7 +20,6 @@ Module: Various
 - OCW-S40-5A (2025)
 - OCW-70PJ
 - OCW-70J
-- OCW-100TDJ
 
 ## Notes
 
