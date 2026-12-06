@@ -1,5 +1,5 @@
 Model: OCW-M700
-Year: 2006
+Year: October 2006
 Module: 4749
 
 ## References
