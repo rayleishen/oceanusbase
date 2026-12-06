@@ -14,6 +14,10 @@ const state = {
   q: '',
 };
 
+// Dates may carry a month ("June 2009"). The front page shows only the year; detail pages show it all.
+const MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?';
+const DATE = new RegExp(`^(?:${MONTH}\\s+)?\\d{4}\\??`, 'i');
+const yearOnly = s => String(s || '').replace(new RegExp(`\\b${MONTH}\\s+(?=\\d{4})`, 'gi'), '');
 const photoUrl = f => '/photos/' + encodeURIComponent(f);
 const img = (file, code, line, cls = '') => file
   ? `<img class="photo ${cls}" src="${esc(photoUrl(file))}" alt="${esc(code)}" loading="lazy">`
@@ -44,7 +48,7 @@ function tiles(models) {
       ${cover(m) ? '' : '<span class="no-photo">No photo yet</span>'}
       <div class="tile-body">
         <div class="tile-title">${esc(family(m))}</div>
-        <div class="meta">${esc(m.year)}${m.module ? ` · Mod. ${esc(m.module)}` : ''}</div>
+        <div class="meta">${esc(yearOnly(m.year))}${m.module ? ` · Mod. ${esc(m.module)}` : ''}</div>
         <div class="meta">${m.refs.length} reference${m.refs.length === 1 ? '' : 's'}</div>
       </div>
     </a>`).join('')}</div>`;
@@ -55,7 +59,7 @@ function list(models) {
     <div class="list-head"><span>Year</span><span>Model</span><span>References</span><span>Notes</span></div>
     ${models.map(m => `
     <a class="list-row line-${m.line}" href="#/watch/${m.id}">
-      <span class="year">${esc(m.year) || '—'}</span>
+      <span class="year">${esc(yearOnly(m.year)) || '—'}</span>
       <span class="model">
         ${cover(m) ? `<img class="thumb" src="${esc(photoUrl(cover(m)))}" alt="">` : ''}
         <span><strong>${esc(family(m))}</strong><br><span class="meta">${m.module ? `Module ${esc(m.module)}` : ''}</span></span>
@@ -122,8 +126,8 @@ function renderModel(id) {
     </div>`;
 }
 
-// "(2018, Edo Kiriko)" -> year line, then the rest as a third line.
-const splitNote = note => ({ year: (note.match(/^\d{4}\??/) || [''])[0], extra: note.replace(/^\d{4}\??\s*,?\s*/, '') });
+// "(2018, Edo Kiriko)" or "(June 2009, ...)" -> date line, then the rest as a third line.
+const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { year: d, extra: note.slice(d.length).replace(/^\s*,?\s*/, '') }; };
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);

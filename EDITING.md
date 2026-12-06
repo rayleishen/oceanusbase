@@ -36,6 +36,9 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 
 - The first lines are **Model**, **Year** and **Module**. Keep the word, the
   colon, then the value. Model is the only one that must be filled in.
+- When you know the month, write it in front of the year, for example
+  `Year: June 2009` or `- OCW-S1300-1A (June 2009)`. The front page shows only
+  the year (2009); the watch and reference pages show the month too.
 - Under **References**, put one reference per line, each starting with `- `.
   You can add a short note in brackets after the code.
 - Under **Notes**, write anything you like. Blank lines are fine.
