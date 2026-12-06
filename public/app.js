@@ -23,7 +23,7 @@ const yearOnly = s => String(s || '').replace(new RegExp(`\\b${MONTH}\\s+(?=\\d{
 const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fullMonths = s => String(s || '').replace(new RegExp(`\\b${MONTH}(?=\\s+\\d{4})`, 'gi'), m => FULL.find(f => f.toLowerCase().startsWith(m.replace('.', '').toLowerCase().slice(0, 3))));
 // "4766 / 5012", "5054?" -> ["4766", "5012"], ["5054"]
-const modules = v => String(v || '').split(/[\/,]/).map(x => x.replace(/\?/g, '').trim()).filter(Boolean);
+const modules = v => String(v || '').split(/[\/,]/).map(x => x.replace(/\?/g, '').trim()).filter(x => /\d/.test(x));
 // Module numbers as links. Inside a tile or list row (itself a link) they are spans handled by a click listener.
 const modLinks = (v, nested = false) => modules(v).map(n => nested
   ? `<span class="mod-link" role="link" tabindex="0" data-mod="${esc(n)}">${esc(n)}</span>`
