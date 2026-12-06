@@ -96,6 +96,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       year: fields.year || '',
       module: fields.module || '',
       sort: Number(fields.sort) || 50,
+      // Optional "Also in: three-hands": the watch is also listed under that line.
+      also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
       notes: block('notes'),
       image: photoFor(name),
       refs,
@@ -114,6 +116,9 @@ const codes = {};
 for (const m of models) for (const r of m.refs) (codes[r.code] ||= []).push(m.file);
 for (const [code, files] of Object.entries(codes)) if (files.length > 1) warnings.push(`Reference ${code} is listed more than once: ${files.join(', ')}`);
 for (const f of Object.values(photos)) if (!used.has(f)) warnings.push(`content/photos/${f} doesn't match any reference code or watch file name, so it isn't shown`);
+
+const slugs = new Set(lines.map(l => l.slug));
+for (const m of models) for (const a of m.also) if (!slugs.has(a)) warnings.push(`${m.file}: "Also in: ${a}" doesn't match a line folder`);
 
 for (const w of warnings) console.warn('Note: ' + w);
 if (errors.length) {

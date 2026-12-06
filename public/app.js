@@ -18,12 +18,14 @@ const img = (file, code, line, cls = '') => file
   ? `<img class="photo ${cls}" src="${esc(photoUrl(file))}" alt="${esc(code)}" loading="lazy">`
   : `<div class="ph-wrap ${cls}">${watchPlaceholder(code, line)}</div>`;
 const cover = m => m.image || m.refs.find(r => r.image)?.image || null;
+// A watch belongs to its own line and to any listed under "Also in:".
+const inLine = (m, slug) => m.line === slug || (m.also || []).includes(slug);
 const lineName = slug => state.lines.find(l => l.slug === slug)?.name || slug;
 
 // ---------- browse ----------
 function filtered() {
   const q = state.q.trim().toLowerCase();
-  return state.models.filter(m => (state.line === 'all' || m.line === state.line) &&
+  return state.models.filter(m => (state.line === 'all' || inLine(m, state.line)) &&
     (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' ').toLowerCase().includes(q)));
 }
 
@@ -62,9 +64,9 @@ function list(models) {
 
 function renderBrowse() {
   const models = filtered();
-  const groups = state.lines.map(l => ({ l, ms: models.filter(m => m.line === l.slug) })).filter(g => g.ms.length);
+  const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)) })).filter(g => g.ms.length);
   const photoCount = state.models.filter(cover).length;
-  const count = slug => state.models.filter(m => m.line === slug).length;
+  const count = slug => state.models.filter(m => inLine(m, slug)).length;
   $('#app').innerHTML = `
     <div class="toolbar">
       <div class="chips">

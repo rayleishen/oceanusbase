@@ -1,4 +1,5 @@
 Model: OCW-S400
+Also in: three-hands
 Year: 2023–26
 Module: 5728
 
