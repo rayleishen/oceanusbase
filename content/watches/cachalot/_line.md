@@ -1,5 +1,5 @@
-Name: Cachalot
-Full name: Cachalot Sport & Marine Line (OCW-P Series)
+Name: Cachalot (P-Series)
+Full name: Cachalot (P-Series)
 Era: 2005–Present
 Order: 5
 

@@ -1,5 +1,5 @@
-Name: GPS Hybrid
-Full name: GPS Hybrid Wave Ceptor Line (OCW-G Series)
+Name: GPS Hybrid (G-Series)
+Full name: GPS Hybrid (G-Series)
 Era: 2014–2018
 Order: 4
 

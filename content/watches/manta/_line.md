@@ -1,5 +1,5 @@
-Name: Manta
-Full name: Manta Flagship Line
+Name: Manta (S-Series)
+Full name: Manta (S-Series)
 Era: 2007–Present
 Order: 3
 

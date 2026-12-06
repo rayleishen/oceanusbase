@@ -1,5 +1,5 @@
-Name: Classic Line
-Full name: Classic Line
+Name: Classic (T-Series)
+Full name: Classic (T-Series)
 Era: 2010–Present
 Order: 2
 

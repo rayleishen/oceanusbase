@@ -1,5 +1,5 @@
 Name: Early Era
-Full name: Early Era Line
+Full name: Early Era
 Era: 2004–2009
 Order: 1
 
