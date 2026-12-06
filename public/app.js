@@ -5,6 +5,7 @@
 //   #/ref/<line>/<file>/<code>   one reference
 //   #/module/<number>   every reference that uses that module
 //   #/year/<yyyy>   every reference released that year
+//   #/section/<line>   one section (Early Era, Manta, 3 Hands...) on its own page
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
@@ -48,11 +49,12 @@ const inLine = (m, slug) => m.line === slug || (m.also || []).includes(slug);
 // A negative "Sort:" puts a watch at the top of its own line (not of lines it is "Also in").
 const pin = (m, slug) => (m.line === slug && m.sort < 0 ? m.sort : 0);
 const lineName = slug => state.lines.find(l => l.slug === slug)?.name || slug;
+const sectionLink = (slug, nested = false) => go(`#/section/${encodeURIComponent(slug)}`, lineName(slug), nested);
 
 // ---------- browse ----------
-function filtered() {
+function filtered(line = 'all') {
   const q = state.q.trim().toLowerCase();
-  return state.models.filter(m => (state.line === 'all' || inLine(m, state.line)) &&
+  return state.models.filter(m => (line === 'all' || inLine(m, line)) &&
     (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' ').toLowerCase().includes(q)));
 }
 
@@ -89,31 +91,34 @@ function list(models) {
     </a>`).join('')}</div>`;
 }
 
-function renderBrowse() {
-  const models = filtered();
+// The home page shows every section; a section page (#/section/<line>) shows just one.
+function renderBrowse(section = null) {
+  const sec = section && state.lines.find(l => l.slug === section);
+  if (section && !sec) { $('#app').innerHTML = '<a href="#/" class="back">← All sections</a><p class="empty">There is no such section.</p>'; return; }
+  const models = filtered(sec ? sec.slug : 'all');
   const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
   const photoCount = state.models.filter(cover).length;
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   $('#app').innerHTML = `
     <div class="toolbar">
       <div class="chips">
-        <button class="filter ${state.line === 'all' ? 'on' : ''}" data-line="all">All <span>${state.models.length}</span></button>
-        ${state.lines.map(l => `<button class="filter line-${l.slug} ${state.line === l.slug ? 'on' : ''}" data-line="${l.slug}">${esc(l.name)} <span>${count(l.slug)}</span></button>`).join('')}
+        <a class="filter ${sec ? '' : 'on'}" href="#/">All <span>${state.models.length}</span></a>
+        ${state.lines.map(l => `<a class="filter line-${l.slug} ${sec === l ? 'on' : ''}" href="#/section/${l.slug}">${esc(l.name)} <span>${count(l.slug)}</span></a>`).join('')}
       </div>
       <div class="toggle" role="group" aria-label="Layout">
         <button data-layout="list" class="${state.layout === 'list' ? 'on' : ''}">☰ List</button>
         <button data-layout="tiles" class="${state.layout === 'tiles' ? 'on' : ''}">▦ Tiles</button>
       </div>
     </div>
+    ${sec ? '<a href="#/" class="back">← All sections</a>' : ''}
     <p class="meta summary">${models.length} model families · ${models.reduce((n, m) => n + m.refs.length, 0)} references · ${photoCount} with photos</p>
     ${groups.map(({ l, ms }) => `
       <section class="group">
-        <h2 class="line-${l.slug}"><span class="dot"></span>${esc(l.full_name)} <small>${esc(l.era)}</small></h2>
+        <h2 class="line-${l.slug}"><span class="dot"></span>${sec ? esc(l.full_name) : `<a href="#/section/${l.slug}">${esc(l.full_name)}</a>`} <small>${esc(l.era)}</small></h2>
         <p class="meta">${esc(l.description)}</p>
         ${state.layout === 'tiles' ? tiles(ms) : list(ms)}
       </section>`).join('') || '<p class="empty">Nothing matches that search.</p>'}`;
-  $('#app').querySelectorAll('[data-line]').forEach(b => b.onclick = () => { state.line = b.dataset.line; localStorage.setItem('line', state.line); renderBrowse(); });
-  $('#app').querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { state.layout = b.dataset.layout; localStorage.setItem('layout', state.layout); renderBrowse(); });
+  $('#app').querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { state.layout = b.dataset.layout; localStorage.setItem('layout', state.layout); renderBrowse(section); });
 }
 
 // ---------- model page ----------
@@ -121,11 +126,11 @@ function renderModel(id) {
   const m = state.models.find(m => m.id === id);
   if (!m) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That watch isn\'t in the archive.</p>'; return; }
   $('#app').innerHTML = `
-    <a href="#/" class="back">← All models</a>
+    <a href="#/section/${m.line}" class="back">← ${esc(lineName(m.line))}</a>
     <article class="model-page line-${m.line}">
       <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}</div>
       <div class="facts">
-        <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
+        <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1>${esc(family(m))}</h1>
         <dl>
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
@@ -167,7 +172,7 @@ function renderRef(id, code) {
     <article class="model-page line-${m.line}">
       <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(f))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
       <div class="facts">
-        <p class="eyebrow"><span class="dot"></span>${esc(lineName(m.line))}</p>
+        <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1 class="mono">${esc(r.code)}</h1>
         <dl>
           <dt>Year</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
@@ -207,7 +212,7 @@ function refList(title, summary, items, empty) {
         <a class="ref-card line-${m.line}" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
-          <div class="meta">${esc(family(m))} · ${esc(lineName(m.line))}</div>
+          <div class="meta">${esc(family(m))} · ${sectionLink(m.line, true)}</div>
           <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
         </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
@@ -244,6 +249,7 @@ function route() {
   if (page === 'watch') return renderModel(`${line}/${name}`);
   if (page === 'module') return renderModule(line);
   if (page === 'year') return renderYear(line);
+  if (page === 'section') return renderBrowse(line);
   renderBrowse();
 }
 $('#search').addEventListener('input', e => { state.q = e.target.value; if (location.hash.length > 2) location.hash = '#/'; else renderBrowse(); });

@@ -46,6 +46,8 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
 - Years are links too: clicking one lists every reference released that year,
   by month. A reference without its own year counts under its watch's year.
+- Section names (Early Era, Manta, 3 Hands …) are links too: each section has
+  its own page at `#/section/<folder name>`, for example `#/section/early`.
 - Under **References**, put one reference per line, each starting with `- `.
   You can add a short note in brackets after the code.
 - Under **Notes**, write anything you like. Blank lines are fine.
