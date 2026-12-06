@@ -1,6 +1,7 @@
 Model: OCW-S400
 Also in: three-hands
-Year: 2023–26
+Year: 2024
+After: OCW-S7000
 Module: 5728
 
 ## References
