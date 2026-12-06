@@ -1,10 +1,9 @@
-Model: OCW-S340 / S350
+Model: OCW-S350
 Year: 2015–17
 Module: 
 
 ## References
 
-- OCW-S340
 - OCW-S350
 
 ## Notes
