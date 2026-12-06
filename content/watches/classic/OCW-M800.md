@@ -4,9 +4,9 @@ Module: 4749 / 5032
 
 ## References
 
-- OCW-M800TBA-1A
-- OCW-M800TBJ-1A
-- OCW-M800TGJ-7A
+- OCW-M800TBA-1A (2008)
+- OCW-M800TBJ-1A (2008)
+- OCW-M800TGJ-7A (2008)
 
 ## Notes
 
