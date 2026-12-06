@@ -136,11 +136,7 @@ function renderRef(id, code) {
   if (!r) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That reference isn\'t in the archive.</p>'; return; }
   const { year, extra } = splitNote(r.note);
   const gh = `https://github.com/${state.data.repo}`;
-  const editUrl = r.doc_file
-    ? `${gh}/edit/${state.data.branch}/${r.doc_file}`
-    : `${gh}/new/${state.data.branch}/content/references?filename=${encodeURIComponent(r.code)}.md`;
-  const i = m.refs.indexOf(r), prev = m.refs[i - 1], next = m.refs[i + 1];
-  const link = x => `#/ref/${m.id}/${encodeURIComponent(x.code)}`;
+  const editUrl = `${gh}/edit/${state.data.branch}/${r.doc_file}`;
   $('#app').innerHTML = `
     <a href="#/watch/${m.id}" class="back">← ${esc(m.base_model)}</a>
     <article class="model-page line-${m.line}">
@@ -156,7 +152,7 @@ function renderRef(id, code) {
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
-        <p class="meta small ref-nav">${prev ? `<a href="${link(prev)}">← ${esc(prev.code)}</a>` : ''} ${next ? `<a href="${link(next)}">${esc(next.code)} →</a>` : ''}</p>
+        <p class="meta small ref-nav"><a href="#/watch/${m.id}">← Back to ${esc(m.base_model)}</a></p>
       </div>
     </article>`;
 }

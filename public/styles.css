@@ -90,7 +90,7 @@ dt { color: var(--muted); } dd { margin: 0; }
 .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
 a.ref-card { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
 a.ref-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-.ref-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; }
+.ref-nav { margin-top: 1.2rem; }
 .ref-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .6rem; }
 .ref-card .photo, .ref-card .ph-wrap { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; margin-bottom: .4rem; }
 .upload { color: var(--blue); cursor: pointer; }
