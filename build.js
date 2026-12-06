@@ -115,9 +115,10 @@ lines.sort((a, b) => a.order - b.order);
 const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));
 models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
   || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
-for (const m of models.filter(m => m.after)) {
+// Repeated a few times so chains (A after B, B after C) settle whatever order they are read in.
+for (let pass = 0; pass < 5; pass++) for (const m of models.filter(m => m.after)) {
   const target = models.find(t => t.id === `${m.line}/${m.after}` || t.base_model === m.after);
-  if (!target) { warnings.push(`${m.file}: "After: ${m.after}" doesn't match a watch file in the same line, so it was ignored`); continue; }
+  if (!target) { if (pass === 0) warnings.push(`${m.file}: "After: ${m.after}" doesn't match a watch file in the same line, so it was ignored`); continue; }
   models.splice(models.indexOf(m), 1);
   models.splice(models.indexOf(target) + 1, 0, m);
 }
