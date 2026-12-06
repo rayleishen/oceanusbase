@@ -4,7 +4,8 @@ Module:
 
 ## References
 
-- OCW-S350
+- OCW-S350-1A
+- OCW-S350F-7A
 
 ## Notes
 
