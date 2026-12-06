@@ -155,7 +155,7 @@ function renderRef(id, code) {
           <dt>Module</dt><dd>${esc(m.module) || '—'}</dd>
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
-        <p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">${r.doc_file ? 'Edit this description on GitHub' : 'Add a description on GitHub'}</a></p>
+        ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
         <p class="meta small ref-nav">${prev ? `<a href="${link(prev)}">← ${esc(prev.code)}</a>` : ''} ${next ? `<a href="${link(next)}">${esc(next.code)} →</a>` : ''}</p>
       </div>
     </article>`;

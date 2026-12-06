@@ -82,9 +82,9 @@ line such as `Also in: three-hands` under `Model:`. The watch stays in its own l
 Every reference has its own page on the website (click it on the watch page).
 To write a description for it:
 
-1. Open that reference's page on the website and click
-   **"Add a description on GitHub"**. GitHub opens a new file already named
-   after the reference, for example `content/references/OCW-500TDJ-1A.md`.
+1. On GitHub, open the `content/references` folder, click **Add file →
+   Create new file** and name it after the reference, for example
+   `OCW-500TDJ-1A.md`.
 2. Type the description. Plain text is fine, and blank lines make paragraphs.
 3. Click **Commit changes**.
 
