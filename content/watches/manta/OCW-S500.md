@@ -1,10 +1,10 @@
 Model: OCW-S500
-Year: 2009
+Year: October 2009
 Module: 5076
 
 ## References
 
-- OCW-S500-1A (2009)
+- OCW-S500-1A (October 2009)
 
 ## Notes
 
