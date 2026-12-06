@@ -1,13 +1,13 @@
 Model: OCW-P100
 Also in: three-hands
-Year: 2010
-Module: 5063
+Year: June 2010
+Module: 5030
 Sort: -1
 
 ## References
 
-- OCW-P100TD-1A (2010)
-- OCW-P100TD-7A (2010)
+- OCW-P100TD-1A (June 2010)
+- OCW-P100TD-7A (June 2010)
 
 ## Notes
 
