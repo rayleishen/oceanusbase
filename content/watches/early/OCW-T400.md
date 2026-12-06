@@ -1,6 +1,6 @@
 Model: OCW-T400
 Year: 2008
-Module: 5054?
+Module: 5054
 After: OCW-T100
 
 ## References
