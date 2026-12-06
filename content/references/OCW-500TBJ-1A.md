@@ -1,1 +1,1 @@
-2006 FIFA World Cup Limited edition. Worldwide Limited 2026 pieces.
+2006 FIFA World Cup Limited edition. Worldwide Limited 2006 pieces.
