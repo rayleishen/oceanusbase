@@ -1,5 +1,5 @@
-Name: Ladies & Dress
-Full name: Ladies & Dress Compact Line
+Name: Ladies
+Full name: Ladies
 Era: 2005–2018
 Order: 6
 
