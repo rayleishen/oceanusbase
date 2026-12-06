@@ -221,8 +221,8 @@ const byCode = (a, b) => a.r.code.localeCompare(b.r.code, undefined, { numeric: 
 const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
 function renderModule(num) {
   const items = allRefs().filter(x => modules(x.m.module).includes(num))
-    .sort((a, b) => (a.year ?? 1e4) - (b.year ?? 1e4) || a.month - b.month || byCode(a, b));
-  refList(`Module ${num}`, `${refCount(items.length)}, oldest first`, items, 'No references use this module.');
+    .sort((a, b) => a.m.base_model.localeCompare(b.m.base_model, undefined, { numeric: true }) || (a.year ?? 1e4) - (b.year ?? 1e4) || a.month - b.month || byCode(a, b));
+  refList(`Module ${num}`, `${refCount(items.length)}, by model, then release date`, items, 'No references use this module.');
 }
 function renderYear(y) {
   const items = allRefs().filter(x => x.year === Number(y)).sort((a, b) => a.month - b.month || byCode(a, b));
