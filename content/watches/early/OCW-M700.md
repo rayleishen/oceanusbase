@@ -10,7 +10,7 @@ Module: 4749
 - OCW-M700TDA-1A (October 2006)
 - OCW-M700TDE-1A (October 2006)
 - OCW-M700TDJ-1A (October 2006)
-- OCW-M7000J-1A (2008)
+- OCW-M7000J-1A (November 2006)
 
 ## Notes
 
