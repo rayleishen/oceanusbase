@@ -1,4 +1,4 @@
-Model: OCW-S100 / T150
+Model: OCW-S100
 Year: 2012–13
 Module: 5235 (S100)
 
@@ -10,9 +10,6 @@ Module: 5235 (S100)
 - OCW-S100B-1A (2021)
 - OCW-S100F-2A (2012)
 - OCW-S100P-2A (2012)
-- OCW-T150-1A
-- OCW-T150-2A
-- OCW-T150-7A
 
 ## Notes
 

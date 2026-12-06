@@ -1,0 +1,17 @@
+Model: OCW-S400
+Year: 2023–26
+Module: 5701 (S7000)
+
+## References
+
+- OCW-S400-1A (2024)
+- OCW-S400-2A (2024)
+- OCW-S400-3A (2024)
+- OCW-S400A-5A (2025)
+- OCW-S400RA-2A (2025)
+- OCW-S400RA-3A (2025)
+- OCW-S400SG-2A (2024)
+
+## Notes
+
+S7000 introduces a tachymeter-style sapphire bezel ring and 9.5mm profile; SG-1AJR is the 2024 20th Anniversary edition. S400 (9.2mm) brings Manta finishing + sapphire bezel to a 3-hander.
