@@ -120,3 +120,5 @@ dialog h2 { margin: 0; }
   .model-page, .grid2 { grid-template-columns: 1fr; }
 }
 .hero .extra { margin-top: .8rem; display: block; }
+.mod-link { color: var(--blue); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; }
+.mod-link:hover { text-decoration-color: currentColor; }
