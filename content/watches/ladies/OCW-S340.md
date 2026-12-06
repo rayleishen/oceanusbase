@@ -6,8 +6,8 @@ Module: 5496
 
 - OCW-S340-1A (2016)
 - OCW-S340-7A (2016)
-- OCW-S340H-1A (2016, Worldwide Limited 500 pieces)
 - OCW-S340H-7A (2016?, Worldwide Limited 500 pieces)
+- OCW-S340H-1A (2016?, Worldwide Limited 500 pieces)
 
 ## Notes
 
