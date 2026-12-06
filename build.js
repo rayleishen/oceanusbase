@@ -43,7 +43,11 @@ function parseRefs(lines, file) {
   return lines.map(l => l.trim()).filter(Boolean).map(l => {
     const m = l.match(/^[-*]\s*(\S+)\s*(.*)$/);
     if (!m) { warnings.push(`${rel(file)}: ignored a line under References that doesn't start with "-": ${l}`); return null; }
-    return { code: m[1].replace(/[,;]$/, ''), note: m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim() };
+    let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '';
+    // Optional own module inside the brackets: "(2004, Mod. 3731)" -> module 3731, note "2004".
+    note = note.replace(/(^|,)\s*Mod(?:ule)?\.?\s*([\d?]+(?:\s*\/\s*[\d?]+)*)\s*(?=,|$)/i, (all, lead, num) => { module = num.replace(/\s+/g, ' '); return lead; })
+      .replace(/^\s*,\s*|\s*,\s*$/g, '').replace(/,\s*,/g, ',').trim();
+    return { code: m[1].replace(/[,;]$/, ''), note, module };
   }).filter(Boolean);
 }
 

@@ -44,6 +44,10 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - Module numbers on the website are links: clicking one lists every reference
   with that module, grouped by model number, then by release date. For a watch with two modules write
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
+- A reference can have its own module when it differs within a series: add
+  `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
+  Its own module is shown on its page and decides which module page lists it.
+  List all the series' modules on the `Module:` line, e.g. `Module: 3731 / 3732`.
 - Years are links too: clicking one lists every reference released that year,
   by month. A reference without its own year isn't listed on any year page.
 - References are always listed in this order: model number first (the plain

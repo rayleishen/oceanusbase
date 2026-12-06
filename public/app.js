@@ -203,7 +203,7 @@ function renderRef(id, code) {
           <dt>Year</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
           ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
-          <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
+          <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
@@ -244,7 +244,7 @@ function refList(title, summary, items, empty) {
 const byCode = (a, b) => refOrder(a.r, b.r);
 const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
 function renderModule(num) {
-  const items = allRefs().filter(x => modules(x.m.module).includes(num))
+  const items = allRefs().filter(x => modules(x.r.module || x.m.module).includes(num))
     .sort((a, b) => cmp(a.m.base_model, b.m.base_model) || byCode(a, b));
   refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.');
 }
