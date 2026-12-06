@@ -45,7 +45,11 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   with that module, grouped by model number, then by release date. For a watch with two modules write
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
 - Years are links too: clicking one lists every reference released that year,
-  by month. A reference without its own year counts under its watch's year.
+  by month. A reference without its own year isn't listed on any year page.
+- References are always listed in this order: model number first (the plain
+  number before ones with letters), then the letters A–Z, then the colour code
+  by its digit 1–9 (-1A, -1A2, -2A, -7A). The order in the file doesn't matter,
+  except in Pair entries, which keep the order you write.
 - Section names (Early Era, Manta, 3 Hands …) are links too: each section has
   its own page at `#/section/<folder name>`, for example `#/section/early`.
 - Under **References**, put one reference per line, each starting with `- `.

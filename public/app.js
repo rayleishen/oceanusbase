@@ -58,6 +58,23 @@ function filtered(line = 'all') {
     (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' ').toLowerCase().includes(q)));
 }
 
+// Reference order: 1) model number (plain number first), 2) letters after it A–Z (P before PW),
+// 3) colour code by its digit 1–9, then letter, then any trailing number (-1A, -1A2, -2A, -7A).
+// OCW-S1400PW-7A2 -> base S1400, letters PW, colour 7 / A / 2.
+const refKey = code => {
+  const m = String(code).match(/^(?:OCW-)?([A-Z]*\d+)([A-Z]*)(?:-(\d)([A-Z]*)(\d*))?(.*)$/i);
+  return m ? { base: m[1], suf: m[2], d: Number(m[3] || 0), l: m[4] || '', n: Number(m[5] || 0), rest: m[6] || '' } : null;
+};
+const cmp = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+const refOrder = (a, b) => {
+  const x = refKey(a.code), y = refKey(b.code);
+  if (!x || !y) return cmp(a.code, b.code);
+  return cmp(x.base, y.base) || (x.suf === '' ? 0 : 1) - (y.suf === '' ? 0 : 1) || cmp(x.suf, y.suf)
+    || x.d - y.d || cmp(x.l, y.l) || x.n - y.n || cmp(x.rest, y.rest) || cmp(a.code, b.code);
+};
+// Pair entries keep their file order (the men's watch, then the ladies').
+const sortedRefs = m => m.line === 'pair' ? m.refs : [...m.refs].sort(refOrder);
+
 function refChips(refs, max) {
   const shown = refs.slice(0, max).map(r => `<span class="chip mono">${esc(r.code)}</span>`).join('');
   return shown + (refs.length > max ? `<span class="chip more">+${refs.length - max}</span>` : '');
@@ -86,7 +103,7 @@ function list(models) {
         ${cover(m) ? `<img class="thumb" src="${esc(photoUrl(cover(m)))}" alt="">` : ''}
         <span><strong>${esc(family(m))}</strong><br><span class="meta">${m.module ? `Module ${modLinks(m.module, true)}` : ''}</span></span>
       </span>
-      <span class="refs">${refChips(m.refs, 4) || '<span class="meta">None recorded</span>'}</span>
+      <span class="refs">${refChips(sortedRefs(m), 4) || '<span class="meta">None recorded</span>'}</span>
       <span class="notes">${esc(m.notes) || '<span class="meta">No notes yet</span>'}</span>
     </a>`).join('')}</div>`;
 }
@@ -142,7 +159,7 @@ function renderModel(id) {
     </article>
     <h2 class="section">References</h2>
     <div class="ref-grid">
-      ${m.refs.map(r => `
+      ${sortedRefs(m).map(r => `
         <a class="ref-card" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
@@ -189,15 +206,14 @@ function renderRef(id, code) {
 
 // ---------- module and year pages ----------
 // Every reference once: home series first, so a watch that is also in 3 Hands or a Pair entry shows under its own series.
-// Each gets its date: its own, or the family's when it has none.
 function allRefs() {
   const seen = new Set(), out = [];
   const ms = [...state.models.filter(m => m.line !== 'pair'), ...state.models.filter(m => m.line === 'pair')];
   for (const m of ms) for (const r of m.refs) {
     if (seen.has(r.code)) continue;
     seen.add(r.code);
-    const own = splitNote(r.note).year, d = own || (String(m.year).match(new RegExp(`^(?:${MONTH}\\s+)?\\d{4}`, 'i')) || [''])[0];
-    const y = (d.match(/\d{4}/) || [])[0];
+    // Only the reference's own date counts; an undated reference shows "—" and isn't listed under any year.
+    const d = splitNote(r.note).year, y = (d.match(/\d{4}/) || [])[0];
     out.push({ m, r, d, year: y ? Number(y) : null, month: MONTH_NUM(d) || 13 });
   }
   return out;
@@ -217,12 +233,12 @@ function refList(title, summary, items, empty) {
         </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
 }
-const byCode = (a, b) => a.r.code.localeCompare(b.r.code, undefined, { numeric: true });
+const byCode = (a, b) => refOrder(a.r, b.r);
 const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
 function renderModule(num) {
   const items = allRefs().filter(x => modules(x.m.module).includes(num))
-    .sort((a, b) => a.m.base_model.localeCompare(b.m.base_model, undefined, { numeric: true }) || (a.year ?? 1e4) - (b.year ?? 1e4) || a.month - b.month || byCode(a, b));
-  refList(`Module ${num}`, `${refCount(items.length)}, by model, then release date`, items, 'No references use this module.');
+    .sort((a, b) => cmp(a.m.base_model, b.m.base_model) || byCode(a, b));
+  refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.');
 }
 function renderYear(y) {
   const items = allRefs().filter(x => x.year === Number(y)).sort((a, b) => a.month - b.month || byCode(a, b));
