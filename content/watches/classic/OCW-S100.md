@@ -1,6 +1,6 @@
 Model: OCW-S100
 Year: 2012–13
-Module: 5235 (S100)
+Module: 5235
 
 ## References
 

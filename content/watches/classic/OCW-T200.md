@@ -1,6 +1,6 @@
 Model: OCW-T200
 Year: 2018–19
-Module: 5542 / 5596
+Module: 5596
 
 ## References
 
