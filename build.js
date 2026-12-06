@@ -98,6 +98,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       year: fields.year || '',
       module: fields.module || '',
       sort: Number(fields.sort) || 50,
+      // Optional "After: <watch file name>": list this watch right after that one in its line, whatever the years.
+      after: fields.after || '',
       // Optional "Also in: three-hands": the watch is also listed under that line.
       also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
       notes: block('notes'),
@@ -113,6 +115,12 @@ lines.sort((a, b) => a.order - b.order);
 const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));
 models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
   || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
+for (const m of models.filter(m => m.after)) {
+  const target = models.find(t => t.id === `${m.line}/${m.after}` || t.base_model === m.after);
+  if (!target) { warnings.push(`${m.file}: "After: ${m.after}" doesn't match a watch file in the same line, so it was ignored`); continue; }
+  models.splice(models.indexOf(m), 1);
+  models.splice(models.indexOf(target) + 1, 0, m);
+}
 
 const codes = {};
 for (const m of models) for (const r of m.refs) (codes[r.code] ||= []).push(m.file);
