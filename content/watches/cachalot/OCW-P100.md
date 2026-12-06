@@ -4,8 +4,8 @@ Module: 5063
 
 ## References
 
-- OCW-P100TD-1AJF
-- OCW-P100TD-7AJF
+- OCW-P100TD-1A (2010)
+- OCW-P100TD-7A (2010)
 
 ## Notes
 
