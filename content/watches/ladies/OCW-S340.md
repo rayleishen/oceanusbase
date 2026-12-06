@@ -5,6 +5,7 @@ Module:
 ## References
 
 - OCW-S340-1A
+- OCW-S340-7A
 - OCW-S340H-7A
 
 ## Notes
