@@ -93,7 +93,6 @@ function renderBrowse() {
 function renderModel(id) {
   const m = state.models.find(m => m.id === id);
   if (!m) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That watch isn\'t in the archive.</p>'; return; }
-  const editUrl = `https://github.com/${state.data.repo}/edit/${state.data.branch}/${m.file}`;
   $('#app').innerHTML = `
     <a href="#/" class="back">← All models</a>
     <article class="model-page line-${m.line}">
@@ -107,7 +106,6 @@ function renderModel(id) {
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
-        <p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this page on GitHub</a> · <span class="mono">${esc(m.file)}</span></p>
       </div>
     </article>
     <h2 class="section">References</h2>
