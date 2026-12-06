@@ -1,0 +1,13 @@
+Model: OCW-SG1000
+Year: 2024
+Module: 5731
+
+## References
+
+- OCW-SG1000ZE-1A (2024, Worldwide Limited 350 pieces)
+- OCW-SG1000CN-1A (2025, Worldwide Limited 600 pieces)
+- OCW-SG1000MC-1A (2026, Worldwide Limited 300 pieces)
+
+## Notes
+
+Manta with Gallium Tough Solar. The ZE-1A marked Casio Watch's 50th anniversary.
