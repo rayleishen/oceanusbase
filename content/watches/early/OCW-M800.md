@@ -1,12 +1,12 @@
 Model: OCW-M800
-Year: 2007
+Year: October 2007
 Module: 5008?
 
 ## References
 
-- OCW-M800TBA-1A (2008)
-- OCW-M800TBJ-1A (2008)
-- OCW-M800TGJ-7A (2008)
+- OCW-M800TBA-1A (October 2007)
+- OCW-M800TBJ-1A (October 2007)
+- OCW-M800TGJ-7A (October 2007)
 
 ## Notes
 
