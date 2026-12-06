@@ -6,7 +6,7 @@ Module:
 
 - OCW-S340-1A
 - OCW-S340-7A
-- OCW-S340H-1A
+- OCW-S340H-1A (Worldwide Limited 500 pieces)
 - OCW-S340H-7A
 
 ## Notes

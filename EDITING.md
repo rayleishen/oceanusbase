@@ -89,6 +89,9 @@ written in the watch file.
 
 The year shown on a reference page is the number in brackets after the code
 in the watch file, for example `- OCW-500TDJ-1A (2005)`.
+Anything after the year, separated by a comma, appears as an extra line under
+it, for example `- OCW-S340H-1A (2019, Worldwide Limited 500 pieces)`. If
+there is no year, just write the note: `- OCW-S340H-1A (Worldwide Limited 500 pieces)`.
 
 ## Add a photo
 

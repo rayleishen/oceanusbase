@@ -114,9 +114,17 @@ function renderModel(id) {
         <a class="ref-card" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
-          ${r.note ? `<div class="meta">${esc(r.note)}</div>` : ''}
+          ${refLines(r)}
         </a>`).join('') || '<p class="meta">No references recorded yet.</p>'}
     </div>`;
+}
+
+// "(2018, Edo Kiriko)" -> year line, then the rest as a third line.
+const splitNote = note => ({ year: (note.match(/^\d{4}/) || [''])[0], extra: note.replace(/^\d{4}\s*,?\s*/, '') });
+function refLines(r) {
+  if (!r.note) return '';
+  const { year, extra } = splitNote(r.note);
+  return `<div class="meta">${esc(year) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
 }
 
 // ---------- reference page ----------
@@ -124,8 +132,7 @@ function renderRef(id, code) {
   const m = state.models.find(m => m.id === id);
   const r = m && m.refs.find(r => r.code === code);
   if (!r) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That reference isn\'t in the archive.</p>'; return; }
-  const year = (r.note.match(/^\d{4}/) || [''])[0];
-  const extra = r.note.replace(/^\d{4}\s*,?\s*/, '');
+  const { year, extra } = splitNote(r.note);
   const gh = `https://github.com/${state.data.repo}`;
   const editUrl = r.doc_file
     ? `${gh}/edit/${state.data.branch}/${r.doc_file}`
