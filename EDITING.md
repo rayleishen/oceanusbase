@@ -70,7 +70,8 @@ the files are in.
 
 Watches in a line are shown oldest first, by their Year. When two watches
 have the same year, you can add a line such as `Sort: 1` under `Module:`.
-Lower numbers come first; watches without it count as 50.
+Lower numbers come first; watches without it count as 50. To put a watch at the very top of its line
+whatever its year, use a negative number such as `Sort: -1`.
 
 To show a watch in a second line as well (for example the 3 Hands section), add a
 line such as `Also in: three-hands` under `Model:`. The watch stays in its own line too.

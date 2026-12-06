@@ -20,6 +20,8 @@ const img = (file, code, line, cls = '') => file
 const cover = m => m.image || m.refs.find(r => r.image)?.image || null;
 // A watch belongs to its own line and to any listed under "Also in:".
 const inLine = (m, slug) => m.line === slug || (m.also || []).includes(slug);
+// A negative "Sort:" puts a watch at the top of its own line (not of lines it is "Also in").
+const pin = (m, slug) => (m.line === slug && m.sort < 0 ? m.sort : 0);
 const lineName = slug => state.lines.find(l => l.slug === slug)?.name || slug;
 
 // ---------- browse ----------
@@ -64,7 +66,7 @@ function list(models) {
 
 function renderBrowse() {
   const models = filtered();
-  const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)) })).filter(g => g.ms.length);
+  const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
   const photoCount = state.models.filter(cover).length;
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   $('#app').innerHTML = `
