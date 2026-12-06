@@ -2,7 +2,6 @@ Model: OCW-S100
 Also in: three-hands
 Year: 2012–13
 Module: 5235
-Sort: 60
 
 ## References
 
