@@ -1,0 +1,1 @@
+Featuring platinum-coated IP with a high resistance to discoloration and high rarity, the watch uses platinum-coated IP on the case and band, achieving beautiful coloration. Using platinum, which symbolizes eternal love, and natural diamonds for the index, it shines even more on the white-colored dial applied through the sublimation technique.
