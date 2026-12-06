@@ -1,12 +1,12 @@
 Model: OCW-T400
-Year: 2009
+Year: 2008
 Module: 5054?
-Sort: 2
+After: OCW-T100
 
 ## References
 
 - OCW-T400TB-1A (2008)
-- OCW-T400TBB-1A
+- OCW-T400TBB-1A (2008)
 - OCW-T400TD-1A (2008)
 - OCW-T400TG-1A (2008)
 
