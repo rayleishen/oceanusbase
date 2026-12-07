@@ -44,6 +44,9 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - Module numbers on the website are links: clicking one lists every reference
   with that module, grouped by model number, then by release date. For a watch with two modules write
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
+- Every watch page also shows a **Manual** row under Module, linking to Casio's
+  English manual for each module number. It is made from the Module line, so
+  there is nothing to add.
 - A reference can have its own module when it differs within a series: add
   `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
   Its own module is shown on its page and decides which module page lists it.

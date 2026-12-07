@@ -32,6 +32,10 @@ const go = (href, text, nested) => nested
   ? `<span class="mod-link" role="link" tabindex="0" data-go="${esc(href)}">${esc(text)}</span>`
   : `<a class="mod-link" href="${esc(href)}">${esc(text)}</a>`;
 const modLinks = (v, nested = false) => modules(v).map(n => go(`#/module/${encodeURIComponent(n)}`, n, nested)).join(' / ');
+// Casio's English manual for each module, opened in a new tab: "English", or "3731 English · 3732 English" for several.
+const manualLinks = v => { const ns = [...new Set(modules(v))];
+  const a = n => `<a class="mod-link" href="https://www.casio.com/intl/support/watches/manual/?module=${encodeURIComponent(n)}" target="_blank" rel="noopener">English</a>`;
+  return ns.length === 1 ? a(ns[0]) : ns.map(n => `${esc(n)} ${a(n)}`).join(' · '); };
 // Every 4-digit year links to its year page. In a range like 2012–14 both ends link (14 -> 2014); words stay plain.
 const yearLinks = (text, nested = false) => esc(text).replace(/\b(\d{4})(\s*[–-]\s*)(\d{2,4})\b|\b(\d{4})\b/g, (all, a, sep, b, single) => {
   if (single) return go(`#/year/${single}`, single, nested);
@@ -152,6 +156,7 @@ function renderModel(id) {
         <dl>
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
+          ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
