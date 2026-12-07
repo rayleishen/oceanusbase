@@ -117,7 +117,8 @@ function renderBrowse(section = null) {
   const sec = section && state.lines.find(l => l.slug === section);
   if (section && !sec) { $('#app').innerHTML = '<a href="#/" class="back">← All sections</a><p class="empty">There is no such section.</p>'; return; }
   const models = filtered(sec ? sec.slug : 'all');
-  const groups = state.lines.map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
+  // A section page shows only its own group (a watch that is "Also in" another line isn't repeated under that line there).
+  const groups = state.lines.filter(l => !sec || l.slug === sec.slug).map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
   const photoCount = models.filter(cover).length;
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   $('#app').innerHTML = `
