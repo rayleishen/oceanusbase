@@ -2,7 +2,6 @@ Model: OCW-P100
 Also in: three-hands
 Year: June 2010
 Module: 5030
-Sort: -1
 
 ## References
 
