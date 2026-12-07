@@ -1,18 +1,18 @@
 Model: OCW-S400
 Also in: three-hands
-Year: 2024
+Year: March 2024
 After: OCW-S7000
 Module: 5728
 
 ## References
 
-- OCW-S400-1A (2024)
-- OCW-S400-2A (2024)
-- OCW-S400-3A (2024)
+- OCW-S400-1A (March 2024)
+- OCW-S400-2A (March 2024)
+- OCW-S400-3A (March 2024)
 - OCW-S400A-5A (2025)
 - OCW-S400RA-2A (2025)
 - OCW-S400RA-3A (2025)
-- OCW-S400SG-2A (2024)
+- OCW-S400SG-2A (March 2024)
 
 ## Notes
 
