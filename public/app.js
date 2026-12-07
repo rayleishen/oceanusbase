@@ -34,8 +34,12 @@ const go = (href, text, nested) => nested
 const modLinks = (v, nested = false) => modules(v).map(n => go(`#/module/${encodeURIComponent(n)}`, n, nested)).join(' / ');
 // Casio's manuals for each module, opened in a new tab: "English · 日本語 · 中文"; with several modules, one line each ("3731 English · 日本語 · 中文").
 const manualLinks = v => { const ns = [...new Set(modules(v))];
-  const a = (n, site, label) => `<a class="mod-link" href="https://www.casio.com/${site}/support/watches/manual/?module=${encodeURIComponent(n)}" target="_blank" rel="noopener">${label}</a>`;
-  const both = n => `${a(n, 'intl', 'English')} · ${a(n, 'jp', '日本語')} · ${a(n, 'tw', '中文')}`;
+  // A language Casio has no manual for (content/manuals.md) shows grey and isn't a link.
+  const missing = (n, lang) => ((state.data && state.data.manuals_missing) || {})[lang]?.includes(n);
+  const a = (n, site, lang, label) => missing(n, lang)
+    ? `<span class="manual-missing" title="Casio has no ${esc(label)} manual for module ${esc(n)}">${label}</span>`
+    : `<a class="mod-link" href="https://www.casio.com/${site}/support/watches/manual/?module=${encodeURIComponent(n)}" target="_blank" rel="noopener">${label}</a>`;
+  const both = n => `${a(n, 'intl', 'en', 'English')} · ${a(n, 'jp', 'ja', '日本語')} · ${a(n, 'tw', 'zh', '中文')}`;
   return ns.length === 1 ? both(ns[0]) : ns.map(n => `${esc(n)} ${both(n)}`).join('<br>'); };
 // Every 4-digit year links to its year page. In a range like 2012–14 both ends link (14 -> 2014); words stay plain.
 const yearLinks = (text, nested = false) => esc(text).replace(/\b(\d{4})(\s*[–-]\s*)(\d{2,4})\b|\b(\d{4})\b/g, (all, a, sep, b, single) => {

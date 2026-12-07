@@ -9,6 +9,7 @@ const ROOT = __dirname;
 const WATCHES = path.join(ROOT, 'content', 'watches');
 const PHOTOS = path.join(ROOT, 'content', 'photos');
 const REFDOCS = path.join(ROOT, 'content', 'references');
+const MANUALS = path.join(ROOT, 'content', 'manuals.md');
 const OUT = path.join(ROOT, 'public');
 const REPO = process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
   ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}` : 'rayleishen/oceanusbase';
@@ -170,11 +171,22 @@ if (errors.length) {
   process.exit(1);
 }
 
+// Modules with no manual on a Casio site (content/manuals.md): "English: 4740, 5701" etc.
+const manualsMissing = { en: [], ja: [], zh: [] };
+if (fs.existsSync(MANUALS)) {
+  const keys = { english: 'en', '日本語': 'ja', japanese: 'ja', '中文': 'zh', chinese: 'zh' };
+  for (const l of fs.readFileSync(MANUALS, 'utf8').split(/\r?\n/)) {
+    const m = l.match(/^\s*([^:#]+?)\s*:\s*(.*)$/);
+    const k = m && keys[m[1].toLowerCase()];
+    if (k) manualsMissing[k].push(...(m[2].match(/\d+/g) || []));
+  }
+}
+
 fs.rmSync(path.join(OUT, 'photos'), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'photos'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of used) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
 fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
-  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models,
+  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing,
 }));
 console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.refs.length, 0)} references, ${used.size} photos.`);

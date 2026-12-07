@@ -122,3 +122,4 @@ dialog h2 { margin: 0; }
 .hero .extra { margin-top: .8rem; display: block; }
 .mod-link { color: var(--blue); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; }
 .mod-link:hover { text-decoration-color: currentColor; }
+.manual-missing { color: #9aa1a9; cursor: default; }
