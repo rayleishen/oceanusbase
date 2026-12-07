@@ -48,7 +48,7 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   both from the two watches' own pages. Same year: one date (the more exact
   one); different years: both, men's first ("March 2014 / March 2012").
 - Every watch page also shows a **Manual** row under Module, linking to Casio's
-  English and Japanese (日本語) manuals for each module number. It is made from the Module line, so
+  English, Japanese (日本語) and Chinese (中文) manuals for each module number. It is made from the Module line, so
   there is nothing to add.
 - A reference can have its own module when it differs within a series: add
   `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
