@@ -1,12 +1,12 @@
 Model: OCW-T750
-Year: 2009
+Year: September 2009
 Module: 5083?
 
 ## References
 
-- OCW-T750TDB-1A (2009)
-- OCW-T750TDC-7A (2009)
-- OCW-T750TDE-1A (2009)
+- OCW-T750TDB-1A (September 2009)
+- OCW-T750TDC-7A (September 2009)
+- OCW-T750TDE-1A (September 2009)
 
 ## Notes
 

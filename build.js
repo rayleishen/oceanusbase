@@ -115,9 +115,12 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
 }
 
 lines.sort((a, b) => a.order - b.order);
-// Oldest first by the model's year; ties by the optional "Sort:" number (lower first, default 50), then by the earliest reference year, then by name (numbers in order).
+// Oldest first by the model's release date (month counts when given, a year alone comes before the months of that year); ties by the optional "Sort:" number (lower first, default 50), then by the earliest reference year, then by name (numbers in order).
 const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));
-models.sort((a, b) => firstYear(a.year) - firstYear(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
+const MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+const dateKey = y => { const n = firstYear(y), m = String(y).match(/([A-Za-z]+)\.?\s+(\d{4})/);
+  return n * 100 + (m && Number(m[2]) === n ? MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1 : 0); };
+models.sort((a, b) => dateKey(a.year) - dateKey(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
   || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
 // Repeated a few times so chains (A after B, B after C) settle whatever order they are read in.
 for (let pass = 0; pass < 5; pass++) for (const m of models.filter(m => m.after)) {

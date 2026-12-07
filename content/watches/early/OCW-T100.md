@@ -1,14 +1,14 @@
 Model: OCW-T100
 Also in: three-hands
-Year: 2009
+Year: February 2009
 Module: 5063
 Sort: 1
 
 ## References
 
 - OCW-T100TB-1A (2011)
-- OCW-T100TD-1A (2009)
-- OCW-T100TD-7A (2009)
+- OCW-T100TD-1A (February 2009)
+- OCW-T100TD-7A (February 2009)
 - OCW-T100TE-2A (2011)
 
 ## Notes

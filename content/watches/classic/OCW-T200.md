@@ -1,7 +1,6 @@
 Model: OCW-T200
 Also in: three-hands
-Year: 2019
-After: OCW-T150
+Year: April 2019
 Module: 5596
 
 ## References

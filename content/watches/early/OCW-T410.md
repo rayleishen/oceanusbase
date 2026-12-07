@@ -1,12 +1,12 @@
 Model: OCW-T410
-Year: 2010
+Year: April 2010
 Module: 5129
 
 ## References
 
-- OCW-T410TB-1A (2010)
-- OCW-T410TD-1A (2010)
-- OCW-T410TD-3A (2010)
+- OCW-T410TB-1A (April 2010)
+- OCW-T410TD-1A (April 2010)
+- OCW-T410TD-3A (April 2010)
 
 ## Notes
 

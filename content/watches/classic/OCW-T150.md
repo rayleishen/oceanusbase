@@ -1,14 +1,13 @@
 Model: OCW-T150
 Also in: three-hands
-Year: 2014
+Year: March 2014
 Module: 5414
-After: OCW-T2600-T2610
 
 ## References
 
-- OCW-T150-1A
-- OCW-T150-2A
-- OCW-T150-7A
+- OCW-T150-1A (March 2014)
+- OCW-T150-2A (March 2014)
+- OCW-T150-7A (March 2014)
 
 ## Notes
 
