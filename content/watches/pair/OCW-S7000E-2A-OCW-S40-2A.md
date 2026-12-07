@@ -1,6 +1,4 @@
 Model: OCW-S7000E / OCW-S40
-Year: 2025
-Module: 5701 / 5739
 
 ## References
 

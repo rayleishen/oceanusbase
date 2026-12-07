@@ -114,6 +114,31 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
   }
 }
 
+// Pair entries: Release and Module come from each watch's own page, so they never drift.
+// Release: one date when both watches came out the same year (the later/more exact one), otherwise both ("March 2014 / March 2012").
+// Module: each watch's module, men's first, a shared module shown once.
+{
+  const NOTE_DATE = /^\s*((?:[A-Za-z]+\.?\s+)?\d{4}\??)(?=\s*(,|$))/;
+  const MONS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  const key = d => { const m = String(d).match(/(?:([A-Za-z]+)\.?\s+)?(\d{4})/); return m ? Number(m[2]) * 100 + (m[1] ? MONS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1 : 0) - (/\?/.test(d) ? 0.5 : 0) : 0; };
+  for (const p of models.filter(m => m.line === 'pair')) {
+    const parts = p.refs.map(r => {
+      const home = models.find(h => h.line !== 'pair' && h.refs.some(x => x.code === r.code));
+      const hr = home && home.refs.find(x => x.code === r.code);
+      const date = ((hr && hr.note.match(NOTE_DATE)) || [])[1] || (home && home.year) || ((r.note.match(NOTE_DATE)) || [])[1] || '';
+      if (!home) warnings.push(`${p.file}: ${r.code} isn't listed in any other line, so its date and module come from the pair file`);
+      return { date, module: (hr && hr.module) || (home && home.module) || '' };
+    });
+    const dates = parts.map(x => x.date).filter(Boolean);
+    if (dates.length) {
+      const years = new Set(dates.map(d => d.match(/\d{4}/)[0]));
+      p.year = years.size === 1 ? dates.reduce((a, b) => key(b) > key(a) ? b : a) : [...new Set(dates)].join(' / ');
+    }
+    const mods = [...new Set(parts.flatMap(x => x.module.split(/\s*[\/,]\s*/)).map(x => x.trim()).filter(Boolean))];
+    if (mods.length) p.module = mods.join(' / ');
+  }
+}
+
 lines.sort((a, b) => a.order - b.order);
 // Oldest first by the model's release date (month counts when given, a year alone comes before the months of that year); ties by the optional "Sort:" number (lower first, default 50), then by the earliest reference year, then by name (numbers in order).
 const refYear = m => Math.min(9999, ...m.refs.map(r => firstYear(r.note)));

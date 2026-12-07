@@ -1,6 +1,4 @@
 Model: OCW-S400A / OCW-S40
-Year: 2025
-Module: 5728 / 5739
 
 ## References
 

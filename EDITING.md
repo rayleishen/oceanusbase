@@ -44,6 +44,9 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - Module numbers on the website are links: clicking one lists every reference
   with that module, grouped by model number, then by release date. For a watch with two modules write
   `Module: 4766 / 5012`; a `?` after a number is ignored for the link.
+- **Pair** entries (in `pair/`) need no Year or Module line: the website takes
+  both from the two watches' own pages. Same year: one date (the more exact
+  one); different years: both, men's first ("March 2014 / March 2012").
 - Every watch page also shows a **Manual** row under Module, linking to Casio's
   English manual for each module number. It is made from the Module line, so
   there is nothing to add.

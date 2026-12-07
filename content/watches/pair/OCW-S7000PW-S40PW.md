@@ -1,6 +1,4 @@
 Model: OCW-S7000PW / OCW-S40PW
-Year: 2026
-Module:
 
 ## References
 

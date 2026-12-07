@@ -1,5 +1,4 @@
 Model: OCW-T150 / OCW-70J
-Year: 2012–13
 
 ## References
 

@@ -6,7 +6,7 @@ Module: 5739
 
 - OCW-S40-2A (May 2025)
 - OCW-S40-5A (May 2025)
-- OCW-S40PW-7A (2026, white mother-of-pearl, pair with OCW-S7000PW)
+- OCW-S40PW-7A (November 2026, white mother-of-pearl, pair with OCW-S7000PW)
 
 ## Notes
 

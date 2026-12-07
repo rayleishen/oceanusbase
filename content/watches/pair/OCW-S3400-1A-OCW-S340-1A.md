@@ -1,6 +1,4 @@
 Model: OCW-S3400 / OCW-S340
-Year: 2016–17
-Module: 5453 / 5496
 
 ## References
 
