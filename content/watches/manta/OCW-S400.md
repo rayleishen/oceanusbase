@@ -13,6 +13,7 @@ Module: 5728
 - OCW-S400RA-2A (2025)
 - OCW-S400RA-3A (2025)
 - OCW-S400SG-2A (March 2024)
+- OCW-S400RL-8A (August 2026, RETRO TONE COLLECTION. Japan Limited 300 pieces)
 
 ## Notes
 
