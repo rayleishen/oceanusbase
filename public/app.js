@@ -484,7 +484,7 @@ function renderLimited() {
 // ---------- compare ----------
 function renderCompare(...codes) {
   const refs = allRefs();
-  const find = c => c && refs.find(x => x.r.code.toLowerCase() === c.toLowerCase());
+  const find = c => (c && refs.find(x => x.r.code.toLowerCase() === c.toLowerCase())) || null;
   codes = codes.slice(0, 3).map(c => c || '');
   const picks = codes.map(find);
   const col = x => x ? `
