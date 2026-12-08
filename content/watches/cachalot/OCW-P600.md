@@ -2,6 +2,8 @@ Model: OCW-P600
 Year: June 2010
 Module: 5131
 Sort: 60
+Size: 48.9 × 44.8 × 11.4 mm
+Weight: 102.5 g
 
 ## References
 

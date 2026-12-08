@@ -1,6 +1,8 @@
 Model: OCW-70
 Year: March 2012
 Module: 5251
+Size: 30.3 × 26 × 8.6 mm
+Weight: 31 g
 
 ## References
 

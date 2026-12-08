@@ -2,6 +2,8 @@ Model: OCW-P100
 Also in: three-hands
 Year: June 2010
 Module: 5030
+Size: 46.4 × 42.7 × 10.8 mm
+Weight: 97.3 g
 
 ## References
 

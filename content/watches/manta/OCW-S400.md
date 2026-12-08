@@ -3,6 +3,8 @@ Also in: three-hands
 Year: March 2024
 After: OCW-S7000
 Module: 5728
+Size: 46.5 × 41.3 × 9.2 mm
+Weight: 79 g
 
 ## References
 
@@ -13,7 +15,7 @@ Module: 5728
 - OCW-S400RA-2A (2025)
 - OCW-S400RA-3A (2025)
 - OCW-S400SG-2A (March 2024)
-- OCW-S400RL-8A (August 2026, RETRO TONE COLLECTION. Japan Limited 300 pieces)
+- OCW-S400RL-8A (August 2026, RETRO TONE COLLECTION. Japan Limited 300 pieces, Weight 38 g)
 
 ## Notes
 

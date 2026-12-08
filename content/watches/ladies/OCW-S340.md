@@ -1,6 +1,8 @@
 Model: OCW-S340
 Year: June 2016
 Module: 5496
+Size: 33.8 × 29.7 × 9 mm
+Weight: 45 g
 
 ## References
 

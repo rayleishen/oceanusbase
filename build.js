@@ -39,16 +39,28 @@ function parse(file) {
   return { fields, block, sections };
 }
 
+// Sizes are shown in cm (height × width × thickness); Casio lists them in mm, so "47.5 × 42.8 × 9.5 mm" -> "4.75 × 4.28 × 0.95 cm".
+function fmtSize(v) {
+  const m = String(v || '').match(/([\d.]+)\s*[×xX*]\s*([\d.]+)\s*[×xX*]\s*([\d.]+)\s*(mm|cm)?/);
+  if (!m) return '';
+  const k = (m[4] || 'mm').toLowerCase() === 'mm' ? 10 : 1;
+  return [m[1], m[2], m[3]].map(n => String(Number((Number(n) / k).toFixed(3)))).join(' × ') + ' cm';
+}
+const fmtWeight = v => { const m = String(v || '').match(/([\d.]+)\s*g/i); return m ? `${Number(m[1])} g` : ''; };
+
 // "- OCW-S4000C-1AJF (Edo Kiriko)" -> { code, note }
 function parseRefs(lines, file) {
   return lines.map(l => l.trim()).filter(Boolean).map(l => {
     const m = l.match(/^[-*]\s*(\S+)\s*(.*)$/);
     if (!m) { warnings.push(`${rel(file)}: ignored a line under References that doesn't start with "-": ${l}`); return null; }
-    let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '';
+    let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '', size = '', weight = '';
+    // Optional own size / weight (e.g. a leather-band version): "(2024, Size 47.5 × 42.8 × 9.5 mm, Weight 62 g)".
+    note = note.replace(/(^|,)\s*Size:?\s*([\d.]+\s*[×xX*]\s*[\d.]+\s*[×xX*]\s*[\d.]+\s*(?:mm|cm))\s*(?=,|$)/i, (all, lead, v) => { size = fmtSize(v); return lead; })
+      .replace(/(^|,)\s*Weight:?\s*([\d.]+\s*g)\s*(?=,|$)/i, (all, lead, v) => { weight = fmtWeight(v); return lead; });
     // Optional own module inside the brackets: "(2004, Mod. 3731)" -> module 3731, note "2004".
     note = note.replace(/(^|,)\s*Mod(?:ule)?\.?\s*([\d?]+(?:\s*\/\s*[\d?]+)*)\s*(?=,|$)/i, (all, lead, num) => { module = num.replace(/\s+/g, ' '); return lead; })
-      .replace(/^\s*,\s*|\s*,\s*$/g, '').replace(/,\s*,/g, ',').trim();
-    return { code: m[1].replace(/[,;]$/, ''), note, module };
+      .replace(/(,\s*)+,/g, ',').replace(/^\s*,\s*|\s*,\s*$/g, '').trim();
+    return { code: m[1].replace(/[,;]$/, ''), note, module, size, weight };
   }).filter(Boolean);
 }
 
@@ -95,7 +107,9 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const { fields, block } = parse(file);
     if (!fields.model) { errors.push(`${rel(file)}: the first line must be "Model: ..." (for example "Model: OCW-S7000")`); continue; }
     const name = f.replace(/\.md$/, '');
-    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
+    // "Size:" and "Weight:" at the top apply to every reference of the watch unless a reference has its own.
+    const mSize = fmtSize(fields.size), mWeight = fmtWeight(fields.weight);
+    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, size: r.size || mSize, weight: r.weight || mWeight, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,
@@ -113,6 +127,12 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       file: rel(file).split(path.sep).join('/'),
     });
   }
+}
+
+// Pair entries (and "Also in" copies) take each watch's size and weight from its own page.
+for (const p of models.filter(m => m.line === 'pair')) for (const r of p.refs) {
+  const hr = models.filter(h => h.line !== 'pair').flatMap(h => h.refs).find(x => x.code === r.code);
+  if (hr) { r.size = r.size || hr.size; r.weight = r.weight || hr.weight; }
 }
 
 // Pair entries: Release and Module come from each watch's own page, so they never drift.

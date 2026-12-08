@@ -152,6 +152,13 @@ function renderBrowse(section = null) {
   $('#app').querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { state.layout = b.dataset.layout; localStorage.setItem('layout', state.layout); renderBrowse(section); });
 }
 
+// Size / Weight on a series page: one value when every reference agrees, otherwise the range ("see each reference").
+const sameOr = (refs, k, label) => {
+  const vs = [...new Set(refs.map(r => r[k]).filter(Boolean))];
+  if (!vs.length) return '';
+  return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : vs.map(esc).join(' / ') + ' <span class="meta">(see each reference)</span>'}</dd>`;
+};
+
 // ---------- model page ----------
 function renderModel(id) {
   const m = state.models.find(m => m.id === id);
@@ -167,6 +174,7 @@ function renderModel(id) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
+          ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Size') + sameOr(m.refs, 'weight', 'Weight') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
@@ -220,6 +228,8 @@ function renderRef(id, code) {
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
+          <dt>Size</dt><dd>${esc(r.size) || '—'}</dd>
+          <dt>Weight</dt><dd>${esc(r.weight) || '—'}</dd>
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}

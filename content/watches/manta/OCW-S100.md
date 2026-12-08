@@ -3,6 +3,8 @@ Also in: three-hands
 Year: February 2012
 After: OCW-S2050
 Module: 5235
+Size: 45.7 × 41.5 × 10.5 mm
+Weight: 90 g
 
 ## References
 

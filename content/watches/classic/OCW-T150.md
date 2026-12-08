@@ -2,6 +2,8 @@ Model: OCW-T150
 Also in: three-hands
 Year: March 2014
 Module: 5414
+Size: 45.8 × 41.3 × 10 mm
+Weight: 88 g
 
 ## References
 

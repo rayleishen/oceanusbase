@@ -55,6 +55,13 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
   Its own module is shown on its page and decides which module page lists it.
   List all the series' modules on the `Module:` line, e.g. `Module: 3731 / 3732`.
+- **Size and Weight** show as two rows under Manual. Put them in the header,
+  under Module, in Casio's own units: `Size: 47.5 × 42.8 × 9.5 mm` and
+  `Weight: 83 g` (the website shows the size in cm; writing cm works too). Every reference in the
+  series uses these. A reference that differs (a leather band is lighter, a
+  limited edition can be thicker) gets its own inside its brackets, for example
+  `- OCW-T2600L-1A (2023, Size 48.2 × 42.8 × 10.7 mm, Weight 56 g)`.
+  Leave a line out when you do not know it: the page shows "—".
 - Years are links too: clicking one lists every reference released that year,
   by month. A reference without its own year isn't listed on any year page.
 - References are always listed in this order: model number first (the plain

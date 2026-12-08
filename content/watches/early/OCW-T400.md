@@ -2,6 +2,8 @@ Model: OCW-T400
 Year: December 2008
 Module: 5054
 After: OCW-T100
+Size: 48 × 43.6 × 12.7 mm
+Weight: 104 g
 
 ## References
 

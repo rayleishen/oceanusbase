@@ -1,6 +1,8 @@
 Model: OCW-S40
 Year: May 2025
 Module: 5739
+Size: 33.8 × 29.7 × 8.7 mm
+Weight: 44 g
 
 ## References
 
