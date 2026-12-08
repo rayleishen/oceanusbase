@@ -513,7 +513,7 @@ function renderAbout() {
   $('#app').innerHTML = `
     <article class="about">
       <h1 class="page-title">About</h1>
-      <p class="lead dark">Oceanus Base is an independent reference archive of Casio Oceanus watches. It records every model since the line began in 2004, kept by a long-time Oceanus collector.</p>
+      <p class="lead dark">Oceanus Base is an independent reference archive of Casio Oceanus watches. It records every model since the line began in 2004, kept by a long-time Oceanus collector based in British Columbia, Canada.</p>
       <p>Oceanus is a niche line, and many models were sold only in Japan, so the details are spread across catalogues, shops and old pages. Oceanus Base brings them together in one place: each series and reference, its release date, the module (movement) inside it, photos, and links to the Casio manuals.</p>
       <h2 class="section">What you can do here</h2>
       <ul class="about-list">
