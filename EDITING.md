@@ -79,6 +79,13 @@ watch files, so there is nothing extra to keep up to date:
   swap one. Each big picture opens its own section. A series card not listed
   there uses the photo of the newest watch in that series. "Latest releases"
   are the newest dated references that have a photo.
+- **Banner cut-outs:** the big banner watches sit straight on the blue
+  background, without their white photo background. For that, each one needs
+  a cut-out copy: a PNG with a see-through background, named after the
+  reference (`OCW-G2000S-1A.png`) and uploaded to `content/photos/home/`.
+  On a Mac, open the photo in Preview, choose Tools > Remove Background, then
+  File > Export as PNG. Without a cut-out, the banner shows the normal photo
+  on a white card.
 - **Wording on the site:** no apostrophes (write "Casio Oceanus", "is not",
   "the Casio manuals").
 - **Limited Edition:** any reference whose note contains the word "Limited",

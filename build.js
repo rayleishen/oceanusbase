@@ -184,13 +184,16 @@ if (fs.existsSync(MANUALS)) {
 
 // Home page photos (content/home.md): "Banner: CODE, CODE, CODE" and "- <section folder>: PHOTO NAME".
 const HOME = path.join(ROOT, 'content', 'home.md');
-const home = { banner: [], covers: {} };
+const home = { banner: [], covers: {} }, homeCuts = new Set();
 if (fs.existsSync(HOME)) {
   for (const l of fs.readFileSync(HOME, 'utf8').split(/\r?\n/)) {
     const b = l.match(/^\s*banner\s*:\s*(.*)$/i), c = l.match(/^\s*-\s*([a-z-]+)\s*:\s*(\S+)/i);
     if (b) for (const code of b[1].split(/[,\s]+/).filter(Boolean)) {
       const image = photoFor(code);
-      if (image) home.banner.push({ code: code.toUpperCase(), image }); else console.warn(`content/home.md: no photo named ${code}`);
+      // A cut-out with a see-through background (content/photos/home/<CODE>.png) is used for the banner if there is one.
+      const cut = fs.existsSync(path.join(PHOTOS, 'home', `${code}.png`)) ? `home/${code}.png` : null;
+      if (cut) homeCuts.add(cut);
+      if (image) home.banner.push({ code: code.toUpperCase(), image: cut || image, cutout: !!cut }); else console.warn(`content/home.md: no photo named ${code}`);
     }
     if (c) { const image = photoFor(c[2]); if (image) home.covers[c[1].toLowerCase()] = image; else console.warn(`content/home.md: no photo named ${c[2]}`); }
   }
@@ -200,6 +203,8 @@ fs.rmSync(path.join(OUT, 'photos'), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'photos'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of used) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
+if (homeCuts.size) fs.mkdirSync(path.join(OUT, 'photos', 'home'), { recursive: true });
+for (const f of homeCuts) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
 fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
   repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, home,
 }));

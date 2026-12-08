@@ -50,7 +50,7 @@ const yearLinks = (text, nested = false) => esc(text).replace(/\b(\d{4})(\s*[–
   return go(`#/year/${a}`, a, nested) + sep + go(`#/year/${end}`, b, nested);
 });
 const MONTH_NUM = d => { const m = d.match(new RegExp(`^${MONTH}`, 'i')); return m ? FULL.findIndex(f => f.toLowerCase().startsWith(m[0].replace('.', '').toLowerCase().slice(0, 3))) + 1 : 0; };
-const photoUrl = f => '/photos/' + encodeURIComponent(f);
+const photoUrl = f => '/photos/' + String(f).split('/').map(encodeURIComponent).join('/');
 const img = (file, code, line, cls = '') => file
   ? `<img class="photo ${cls}" src="${esc(photoUrl(file))}" alt="${esc(code)}" loading="lazy">`
   : `<div class="ph-wrap ${cls}">${watchPlaceholder(code, line)}</div>`;
@@ -324,7 +324,7 @@ function renderHome() {
   // Without that file, the newest watch from three different series.
   const conf = state.data.home || { banner: [], covers: {} };
   let hero = conf.banner.map(b => ({ ...b, x: refs.find(x => x.r.code.toUpperCase() === b.code) })).filter(b => b.x)
-    .map(b => ({ code: b.x.r.code, image: b.image, href: `#/section/${b.x.m.line}`, title: lineName(b.x.m.line) }));
+    .map(b => ({ code: b.x.r.code, image: b.image, cutout: b.cutout, href: `#/section/${b.x.m.line}`, title: lineName(b.x.m.line) }));
   if (!hero.length) {
     const seen = new Set();
     for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push({ code: x.r.code, image: x.r.image, href: `#/section/${x.m.line}`, title: lineName(x.m.line) }); if (hero.length === 4) break; }
@@ -342,7 +342,7 @@ function renderHome() {
           <p class="cta"><a class="btn-light" href="#/series">Explore the series</a> <a class="btn-line" href="#/releases">Release history</a></p>
         </div>
         <div class="hero-pics n${hero.length}">${hero.map((h, i) => `
-          <a class="hero-pic p${i}" href="${h.href}" title="${esc(h.title)}">
+          <a class="hero-pic p${i}${h.cutout ? ' cutout' : ''}" href="${h.href}" title="${esc(h.title)}">
             <img src="${esc(photoUrl(h.image))}" alt="${esc(h.code)}">
             <span class="hero-sec">${esc(h.title.replace(/\s*\(.*\)\s*$/, ''))}</span>
           </a>`).join('')}</div>
