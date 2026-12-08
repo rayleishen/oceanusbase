@@ -503,19 +503,16 @@ function renderCompare(...codes) {
       </dl>
       <p class="notes-full">${esc(x.r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
     </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';
+  const ph = ['First reference, e.g. OCW-S7000-1A', 'Second reference', 'Third reference (optional)'];
   $('#app').innerHTML = `
     <h1 class="page-title">Compare</h1>
-    <form class="cmp-form" id="cmp">
-      <input name="a" list="codes" placeholder="First reference, e.g. OCW-S7000-1A" value="${esc(picks[0]?.r.code || codes[0])}" autocomplete="off">
-      <span class="vs">vs</span>
-      <input name="b" list="codes" placeholder="Second reference" value="${esc(picks[1]?.r.code || codes[1])}" autocomplete="off">
-      <span class="vs">vs</span>
-      <input name="c" list="codes" placeholder="Third reference (optional)" value="${esc(picks[2]?.r.code || codes[2])}" autocomplete="off">
-      <button class="primary" type="submit">Compare</button>
-      <datalist id="codes">${[...refs].sort(byCode).map(x => `<option value="${esc(x.r.code)}">`).join('')}</datalist>
-    </form>
     ${codes.some((c, i) => c && !picks[i]) ? '<p class="error">A reference above is not in the archive. Pick one from the list.</p>' : ''}
-    <div class="cmp${picks[2] ? ' three' : ''}">${col(picks[0])}${col(picks[1])}${picks[2] ? col(picks[2]) : ''}</div>`;
+    <form class="cmp-grid" id="cmp">
+      ${['a', 'b', 'c'].map((n, i) => `<input class="cmp-in cmp-in-${i}" name="${n}" list="codes" placeholder="${ph[i]}" value="${esc(picks[i]?.r.code || codes[i])}" autocomplete="off">`).join('')}
+      <div class="cmp-go"><button class="primary" type="submit">Compare</button></div>
+      ${picks.map((x, i) => `<div class="cmp-slot cmp-slot-${i}">${col(x)}</div>`).join('')}
+      <datalist id="codes">${[...refs].sort(byCode).map(x => `<option value="${esc(x.r.code)}">`).join('')}</datalist>
+    </form>`;
   $('#cmp').onsubmit = e => {
     e.preventDefault();
     const f = new FormData(e.target), v = k => encodeURIComponent(String(f.get(k) || '').trim());

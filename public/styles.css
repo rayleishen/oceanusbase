@@ -220,12 +220,14 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .year-head b { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; color: var(--navy); }
 .year-pics { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
 .year-pics img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
-.cmp-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0; }
-.cmp-form input { flex: 1 1 260px; }
 .vs { color: var(--muted); font-family: var(--serif); font-size: 1.3rem; }
-.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.cmp.three { grid-template-columns: repeat(3, 1fr); }
-.cmp.three { gap: 1rem; } .cmp.three .cmp-col { padding: 1rem; }
+.cmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; align-items: start; }
+.cmp-in { width: 100%; box-sizing: border-box; }
+.cmp-go { grid-column: 1 / -1; display: flex; justify-content: center; margin: .4rem 0 .6rem; }
+.cmp-go .primary { font-size: 1.1rem; padding: .8rem 3.2rem; border-radius: 999px; background: var(--navy); border-color: var(--navy); box-shadow: 0 6px 18px #0a1f3a33; letter-spacing: .04em; }
+.cmp-go .primary:hover { filter: brightness(1.15); }
+.cmp-slot .cmp-col { padding: 1rem; height: 100%; box-sizing: border-box; }
+.cmp-slot .empty-col { min-height: 220px; display: flex; align-items: center; justify-content: center; }
 .cmp-col { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent, var(--line)); border-radius: 14px; padding: 1.4rem; }
 .cmp-col .big { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; }
 .cmp-col h2 { font-size: 1.3rem; margin: 1rem 0; }
@@ -261,7 +263,10 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .series-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
   .series-body { padding: .7rem .8rem .9rem; } .series-body h3 { font-size: 1.15rem; }
   .tools { grid-template-columns: 1fr 1fr; }
-  .cmp, .cmp.three { grid-template-columns: 1fr; }
+  .cmp-grid { grid-template-columns: 1fr; }
+  .cmp-in-0 { order: 1; } .cmp-slot-0 { order: 2; } .cmp-in-1 { order: 3; } .cmp-slot-1 { order: 4; } .cmp-in-2 { order: 5; } .cmp-slot-2 { order: 6; }
+  .cmp-go { order: 7; position: sticky; bottom: .8rem; } .cmp-go .primary { width: 100%; }
+  .cmp-slot .empty-col { min-height: 90px; }
   .manuals .nowrap { white-space: normal; } .manuals th, .manuals td { padding: .5rem .6rem; }
   .page-title { font-size: 1.9rem; }
   .topbar .brand { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.1; }
