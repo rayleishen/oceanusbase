@@ -516,6 +516,8 @@ function renderAbout() {
       <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to the Casio manuals, and photos.</p>
       <p>Dates are the month and year a reference was released where known; a reference with no known date shows "—". Corrections are welcome.</p>
       ${gh ? `<p>The catalogue is plain text files, so it can be corrected by anyone with access: <a href="${esc(gh)}" target="_blank" rel="noopener">the archive on GitHub</a> (see EDITING.md there).</p>` : ''}
+      <h2 class="section">Contact us</h2>
+      <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
       <div class="disclaimer">
         <p><b>Unofficial fan site, not affiliated with CASIO.</b> Oceanus is a trademark of CASIO COMPUTER CO., LTD. Photos and information are shared for reference.</p>
         <p>For current models, prices and support, see the <a href="https://www.casio.com/jp/watches/oceanus/" target="_blank" rel="noopener">official Oceanus site ↗</a>.</p>

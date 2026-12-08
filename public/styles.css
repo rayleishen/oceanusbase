@@ -264,3 +264,4 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .brand-word { font-size: 1.2rem; letter-spacing: .22em; } .topbar .brand-mark { font-size: .6rem; letter-spacing: .3em; }
 }
 .title-manual { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: .95rem; letter-spacing: 0; color: var(--muted); margin-left: 1rem; vertical-align: middle; white-space: nowrap; }
+.footer .copyright { border-top: 1px solid #ffffff1f; padding-top: 1rem; color: #8fa6bd; }
