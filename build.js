@@ -39,12 +39,12 @@ function parse(file) {
   return { fields, block, sections };
 }
 
-// Sizes are shown in cm (height × width × thickness); Casio lists them in mm, so "47.5 × 42.8 × 9.5 mm" -> "4.75 × 4.28 × 0.95 cm".
+// Sizes are shown in mm (height × width × thickness), as Casio lists them; a size written in cm is turned into mm.
 function fmtSize(v) {
   const m = String(v || '').match(/([\d.]+)\s*[×xX*]\s*([\d.]+)\s*[×xX*]\s*([\d.]+)\s*(mm|cm)?/);
   if (!m) return '';
-  const k = (m[4] || 'mm').toLowerCase() === 'mm' ? 10 : 1;
-  return [m[1], m[2], m[3]].map(n => String(Number((Number(n) / k).toFixed(3)))).join(' × ') + ' cm';
+  const k = (m[4] || 'mm').toLowerCase() === 'cm' ? 10 : 1;
+  return [m[1], m[2], m[3]].map(n => String(Number((Number(n) * k).toFixed(2)))).join(' × ') + ' mm';
 }
 const fmtWeight = v => { const m = String(v || '').match(/([\d.]+)\s*g/i); return m ? `${Number(m[1])} g` : ''; };
 
