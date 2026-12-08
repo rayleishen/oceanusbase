@@ -534,7 +534,7 @@ function renderAbout() {
         <li><a href="#/releases">Release</a>: follow the line year by year.</li>
         <li><a href="#/limited">Limited Edition</a>: find the numbered and regional limited models.</li>
         <li><a href="#/compare">Compare</a>: put up to three references side by side.</li>
-        <li><a href="#/manuals">Manual</a>: open the Casio manual for each module in English, 日本語 or 中文.</li>
+        <li><a href="#/manuals">Manual</a>: open the Casio manual for each module.</li>
       </ul>
       <h2 class="section">Contact us</h2>
       <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
