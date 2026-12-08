@@ -1,0 +1,1 @@
+Indigo Ocean, a CASIO WATCH Partner Shop model. The dial carries a wave pattern, and the three subdials are white mother-of-pearl tinted in three shades of blue made with natural Awa indigo from Tokushima. Spiral-cut sapphire bezel ring, blue IP titanium case and solid titanium band. Worldwide Limited 700 pieces, each with a serial number engraved on the case back.
