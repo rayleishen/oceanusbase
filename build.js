@@ -230,3 +230,13 @@ fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
   repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, home,
 }));
 console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.refs.length, 0)} references, ${used.size} photos.`);
+
+// Cache-busting: index.html asks for app.js and styles.css with a "?v=" made from their contents,
+// so a returning visitor always gets the matching new files after a change.
+{
+  const hash = f => require('node:crypto').createHash('md5').update(fs.readFileSync(path.join(OUT, f))).digest('hex').slice(0, 10);
+  const idx = path.join(OUT, 'index.html');
+  let html = fs.readFileSync(idx, 'utf8');
+  for (const f of ['app.js', 'styles.css']) html = html.replace(new RegExp(`/${f.replace('.', '\\.')}(\\?v=[^"]*)?"`), `/${f}?v=${hash(f)}"`);
+  fs.writeFileSync(idx, html);
+}
