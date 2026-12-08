@@ -2,7 +2,7 @@
 // (built from content/ by build.js).
 //   #/            home page
 //   #/series      browse (list or tiles); #/search, #/modules, #/manuals, #/releases, #/limited,
-//   #/compare/<code>/<code>, #/about   pages behind the top menu
+//   #/compare/<code>/<code>[/<code>], #/about   pages behind the top menu
 //   #/watch/<line>/<file>   watch page
 //   #/ref/<line>/<file>/<code>   one reference
 //   #/module/<number>   every reference that uses that module
@@ -407,7 +407,7 @@ function renderHome() {
       <div class="tools">
         <a href="#/modules"><b>Module</b><span>Every movement and the watches that use it.</span></a>
         <a href="#/manuals"><b>Manual</b><span>Casio manuals in English, 日本語 and 中文.</span></a>
-        <a href="#/compare"><b>Compare</b><span>Two references side by side.</span></a>
+        <a href="#/compare"><b>Compare</b><span>Up to three references side by side.</span></a>
         <a href="#/search"><b>Search</b><span>Find a reference, module or note.</span></a>
       </div>
     </section>`;
@@ -482,10 +482,11 @@ function renderLimited() {
 }
 
 // ---------- compare ----------
-function renderCompare(a, b) {
+function renderCompare(...codes) {
   const refs = allRefs();
   const find = c => c && refs.find(x => x.r.code.toLowerCase() === c.toLowerCase());
-  const picks = [find(a), find(b)];
+  codes = codes.slice(0, 3).map(c => c || '');
+  const picks = codes.map(find);
   const col = x => x ? `
     <div class="cmp-col line-${x.m.line}">
       <a href="${refHref(x)}">${img(x.r.image, x.r.code, x.m.line, 'big')}</a>
@@ -505,18 +506,20 @@ function renderCompare(a, b) {
   $('#app').innerHTML = `
     <h1 class="page-title">Compare</h1>
     <form class="cmp-form" id="cmp">
-      <input name="a" list="codes" placeholder="First reference, e.g. OCW-S7000-1A" value="${esc(picks[0]?.r.code || a || '')}" autocomplete="off">
+      <input name="a" list="codes" placeholder="First reference, e.g. OCW-S7000-1A" value="${esc(picks[0]?.r.code || codes[0])}" autocomplete="off">
       <span class="vs">vs</span>
-      <input name="b" list="codes" placeholder="Second reference" value="${esc(picks[1]?.r.code || b || '')}" autocomplete="off">
+      <input name="b" list="codes" placeholder="Second reference" value="${esc(picks[1]?.r.code || codes[1])}" autocomplete="off">
+      <span class="vs">vs</span>
+      <input name="c" list="codes" placeholder="Third reference (optional)" value="${esc(picks[2]?.r.code || codes[2])}" autocomplete="off">
       <button class="primary" type="submit">Compare</button>
       <datalist id="codes">${[...refs].sort(byCode).map(x => `<option value="${esc(x.r.code)}">`).join('')}</datalist>
     </form>
-    ${(a && !picks[0]) || (b && !picks[1]) ? '<p class="error">A reference above is not in the archive. Pick one from the list.</p>' : ''}
-    <div class="cmp">${col(picks[0])}${col(picks[1])}</div>`;
+    ${codes.some((c, i) => c && !picks[i]) ? '<p class="error">A reference above is not in the archive. Pick one from the list.</p>' : ''}
+    <div class="cmp${picks[2] ? ' three' : ''}">${col(picks[0])}${col(picks[1])}${picks[2] ? col(picks[2]) : ''}</div>`;
   $('#cmp').onsubmit = e => {
     e.preventDefault();
     const f = new FormData(e.target), v = k => encodeURIComponent(String(f.get(k) || '').trim());
-    location.hash = `#/compare/${v('a')}/${v('b')}`;
+    location.hash = `#/compare/${v('a')}/${v('b')}` + (v('c') ? `/${v('c')}` : '');
   };
 }
 
@@ -533,7 +536,7 @@ function renderAbout() {
         <li><a href="#/modules">Module</a>: see every watch that uses the same movement.</li>
         <li><a href="#/releases">Release</a>: follow the line year by year.</li>
         <li><a href="#/limited">Limited Edition</a>: find the numbered and regional limited models.</li>
-        <li><a href="#/compare">Compare</a>: put two references side by side.</li>
+        <li><a href="#/compare">Compare</a>: put up to three references side by side.</li>
         <li><a href="#/manuals">Manual</a>: open the Casio manual for each module in English, 日本語 or 中文.</li>
       </ul>
       <h2 class="section">Contact us</h2>
@@ -569,7 +572,7 @@ function route() {
   if (page === 'manuals') return renderManuals();
   if (page === 'releases') return renderReleases();
   if (page === 'limited') return renderLimited();
-  if (page === 'compare') return renderCompare(line, name);
+  if (page === 'compare') return renderCompare(line, name, code);
   if (page === 'about') return renderAbout();
   if (page === 'ref') return renderRef(`${line}/${name}`, code);
   if (page === 'watch') return renderModel(`${line}/${name}`);
