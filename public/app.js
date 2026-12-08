@@ -219,10 +219,10 @@ function renderRef(id, code) {
           ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
+          ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
-        <p class="meta small ref-nav"><a href="#/watch/${m.id}">← Back to ${esc(family(m))}</a></p>
       </div>
     </article>`;
 }
@@ -245,7 +245,7 @@ function refList(title, summary, items, empty, back = ['#/series', '← All seri
   const extra = back[2];
   $('#app').innerHTML = `
     <a href="${back[0]}" class="back">${esc(back[1])}</a>
-    <h1 class="page-title">${esc(title)}</h1>
+    <h1 class="page-title">${esc(title)}${back[3] ? ` <span class="title-manual">Manual: ${back[3]}</span>` : ''}</h1>
     <p class="meta summary">${esc(summary)}</p>
     <div class="ref-grid">
       ${items.map(({ m, r, d }) => `
@@ -263,7 +263,7 @@ const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
 function renderModule(num) {
   const items = allRefs().filter(x => modules(x.r.module || x.m.module).includes(num))
     .sort((a, b) => cmp(a.m.base_model, b.m.base_model) || byCode(a, b));
-  refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.', ['#/modules', '← All modules']);
+  refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.', ['#/modules', '← All modules', false, manualLinks(num)]);
 }
 function renderYear(y) {
   const items = allRefs().filter(x => x.year === Number(y)).sort((a, b) => a.month - b.month || byCode(a, b));
