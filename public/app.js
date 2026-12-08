@@ -497,6 +497,8 @@ function renderCompare(a, b) {
         <dt>Note</dt><dd>${esc(splitNote(x.r.note).extra) || '—'}</dd>
         <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
+        <dt>Size</dt><dd>${esc(x.r.size) || '—'}</dd>
+        <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
       </dl>
       <p class="notes-full">${esc(x.r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
     </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';
