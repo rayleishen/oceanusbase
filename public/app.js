@@ -522,7 +522,6 @@ function renderAbout() {
         <li><a href="#/compare">Compare</a>: put two references side by side.</li>
         <li><a href="#/manuals">Manual</a>: open the Casio manual for each module in English, 日本語 or 中文.</li>
       </ul>
-      <p>Release dates show the month and year where known; a reference with no confirmed date shows "—". Every detail is checked carefully, but if you spot a mistake or know something we do not, please let us know.</p>
       <h2 class="section">Contact us</h2>
       <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
       <div class="disclaimer">
