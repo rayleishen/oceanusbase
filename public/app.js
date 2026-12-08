@@ -329,7 +329,9 @@ function renderHome() {
     const seen = new Set();
     for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push({ code: x.r.code, image: x.r.image, href: `#/section/${x.m.line}`, title: lineName(x.m.line) }); if (hero.length === 4) break; }
   }
-  const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug)));
+  // Section cards follow the order of the lines in content/home.md; sections not listed there come last.
+  const conf0 = state.data.home || {}, rank = s => { const i = (conf0.order || []).indexOf(s); return i < 0 ? 99 : i; };
+  const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug))).sort((a, b) => rank(a.slug) - rank(b.slug));
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   const first = Math.min(...refs.map(x => x.year).filter(Boolean));
   $('#app').innerHTML = `
