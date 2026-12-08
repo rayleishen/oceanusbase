@@ -7,7 +7,7 @@ follows in about a minute.
 The big watches at the top (up to four). Each one opens its own section
 (Early Era, Manta, GPS ...):
 
-Banner: OCW-G2000C-1A, OCW-500TDJ-2A, OCW-SG1000ZE-1A
+Banner: OCW-G2000S-1A, OCW-500TDJ-2A, OCW-SG1000ZE-1A
 
 The picture on each section card, by section folder name. A section not
 listed here shows the photo of its newest watch.
