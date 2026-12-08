@@ -327,7 +327,7 @@ function renderHome() {
     .map(b => ({ code: b.x.r.code, image: b.image, href: `#/section/${b.x.m.line}`, title: lineName(b.x.m.line) }));
   if (!hero.length) {
     const seen = new Set();
-    for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push({ code: x.r.code, image: x.r.image, href: `#/section/${x.m.line}`, title: lineName(x.m.line) }); if (hero.length === 3) break; }
+    for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push({ code: x.r.code, image: x.r.image, href: `#/section/${x.m.line}`, title: lineName(x.m.line) }); if (hero.length === 4) break; }
   }
   const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug)));
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
@@ -341,10 +341,10 @@ function renderHome() {
           <p class="lead">An unofficial archive of Casio Oceanus watches: every series, reference, module and limited edition, from the first models to the newest, kept by a long-time collector.</p>
           <p class="cta"><a class="btn-light" href="#/series">Explore the series</a> <a class="btn-line" href="#/releases">Release history</a></p>
         </div>
-        <div class="hero-pics">${hero.map((h, i) => `
+        <div class="hero-pics n${hero.length}">${hero.map((h, i) => `
           <a class="hero-pic p${i}" href="${h.href}" title="${esc(h.title)}">
             <img src="${esc(photoUrl(h.image))}" alt="${esc(h.code)}">
-            <span class="mono">${esc(h.code)}</span><span class="hero-sec">${esc(h.title)}</span>
+            <span class="hero-sec">${esc(h.title.replace(/\s*\(.*\)\s*$/, ''))}</span>
           </a>`).join('')}</div>
       </div>
     </section>

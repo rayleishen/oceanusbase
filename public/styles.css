@@ -156,10 +156,12 @@ dialog h2 { margin: 0; }
 .btn-line { border: 1px solid #ffffff88; color: #fff; }
 .btn-light:hover { background: #dcecff; } .btn-line:hover { background: #ffffff18; }
 .hero-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: center; }
+.hero-pics.n4 { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.hero-in:has(.n4) { grid-template-columns: 1fr 1.5fr; }
+.hero-pics.n4 .hero-pic.p3 { transform: translateY(-1.8rem); } .hero-pics.n4 .hero-pic.p3:hover { transform: translateY(-2.2rem); }
 .hero-pic { display: block; background: #fff; border-radius: 14px; overflow: hidden; color: var(--muted); box-shadow: 0 24px 60px #0007; transition: transform .25s; text-align: center; }
 .hero-pic img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #fff; }
-.hero-pic span { display: block; padding: .5rem .5rem 0; font-size: .72rem; }
-.hero-pic .hero-sec { padding: .1rem .5rem .6rem; font-family: var(--serif); font-size: .95rem; color: var(--navy); }
+.hero-pic .hero-sec { display: block; padding: .55rem .5rem .65rem; font-family: var(--serif); font-size: .95rem; color: var(--navy); }
 .hero-pic.p1 { transform: translateY(-1.8rem); }
 .hero-pic:hover { transform: translateY(-.4rem); } .hero-pic.p1:hover { transform: translateY(-2.2rem); }
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -2rem; position: relative; padding: 0; max-width: calc(1600px - 4rem); width: calc(100% - 4rem); }
@@ -243,8 +245,11 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 @media (max-width: 860px) {
   .topbar { padding: 0 1rem; height: 56px; }
   main { padding: 1rem 1rem 3rem; } .wrap { padding: 0 1rem; }
-  .hero-in { grid-template-columns: 1fr; min-height: 0; padding-top: 2.2rem; }
-  .hero-pics { gap: .6rem; } .hero-pic.p1 { transform: none; }
+  .hero-in, .hero-in:has(.n4) { grid-template-columns: 1fr; min-height: 0; padding-top: 2.2rem; }
+  .hero-pics { gap: .6rem; } .hero-pics .hero-pic.p1, .hero-pics .hero-pic.p3 { transform: none; }
+  .hero-pics.n4 { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .hero-pics.n4 .hero-pic.p3, .hero-pics.n4 .hero-pic:hover { transform: none; }
+  .hero-pics.n4 .hero-pic img { aspect-ratio: 4 / 5; }
   .stats { grid-template-columns: repeat(3, 1fr); width: calc(100% - 2rem); margin-top: 1rem; }
   .stats a:nth-child(n+4) { grid-column: span 1; }
   .stats b { font-size: 1.7rem; }

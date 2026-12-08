@@ -74,7 +74,7 @@ list of every watch), Module, Manual, Release (by year), Limited Edition,
 Compare (two references side by side) and About. They are all built from the
 watch files, so there is nothing extra to keep up to date:
 
-- **Home page:** the three big pictures at the top and the photos on the
+- **Home page:** the big pictures at the top (up to four) and the photos on the
   series cards are chosen in `content/home.md`; change a photo name there to
   swap one. Each big picture opens its own section. A series card not listed
   there uses the photo of the newest watch in that series. "Latest releases"
