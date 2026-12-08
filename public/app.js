@@ -340,7 +340,7 @@ function renderHome() {
         <div class="hero-text">
           <p class="kicker">Casio Oceanus · Since ${first}</p>
           <h1 class="display">Every Oceanus,<br>in one place.</h1>
-          <p class="lead">An unofficial archive of Casio Oceanus watches: every series, reference, module and limited edition, from the first models to the newest, kept by a long-time collector.</p>
+          <p class="lead">An unofficial archive of Casio Oceanus watches: every series, reference, module and limited edition, from the first models to the newest.</p>
           <p class="cta"><a class="btn-light" href="#/series">Explore the series</a> <a class="btn-line" href="#/releases">Release history</a></p>
         </div>
         <div class="hero-pics n${hero.length}">${hero.map((h, i) => `
