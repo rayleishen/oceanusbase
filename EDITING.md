@@ -74,9 +74,13 @@ list of every watch), Module, Manual, Release (by year), Limited Edition,
 Compare (two references side by side) and About. They are all built from the
 watch files, so there is nothing extra to keep up to date:
 
-- **Home page:** the three big pictures and "Latest releases" are the newest
-  dated references that have a photo; each series card uses the photo of the
-  newest watch in that series.
+- **Home page:** the three big pictures at the top and the photos on the
+  series cards are chosen in `content/home.md`; change a photo name there to
+  swap one. Each big picture opens its own section. A series card not listed
+  there uses the photo of the newest watch in that series. "Latest releases"
+  are the newest dated references that have a photo.
+- **Wording on the site:** no apostrophes (write "Casio Oceanus", "is not",
+  "the Casio manuals").
 - **Limited Edition:** any reference whose note contains the word "Limited",
   e.g. `- OCW-S5000C-1A (2021, Worldwide Limited 1,500 pieces)`.
 

@@ -1,4 +1,4 @@
-// Drawn stand-in for watches without a photo. It reads Casio's reference
+// Drawn stand-in for watches without a photo. It reads the Casio reference
 // code so the placeholder still says something true about the watch:
 //   dial colour from the digit after the dash (-1 black, -2 blue, -5 brown, -7 white)
 //   case finish from the letters before it (B/TB/BJ black IP, G/PG gold accents, else titanium)

@@ -34,7 +34,7 @@ const go = (href, text, nested) => nested
   ? `<span class="mod-link" role="link" tabindex="0" data-go="${esc(href)}">${esc(text)}</span>`
   : `<a class="mod-link" href="${esc(href)}">${esc(text)}</a>`;
 const modLinks = (v, nested = false) => modules(v).map(n => go(`#/module/${encodeURIComponent(n)}`, n, nested)).join(' / ');
-// Casio's manuals for each module, opened in a new tab: "English · 日本語 · 中文"; with several modules, one line each ("3731 English · 日本語 · 中文").
+// Casio manuals for each module, opened in a new tab: "English · 日本語 · 中文"; with several modules, one line each ("3731 English · 日本語 · 中文").
 const manualLinks = v => { const ns = [...new Set(modules(v))];
   // A language Casio has no manual for (content/manuals.md) shows grey and isn't a link.
   const missing = (n, lang) => ((state.data && state.data.manuals_missing) || {})[lang]?.includes(n);
@@ -155,7 +155,7 @@ function renderBrowse(section = null) {
 // ---------- model page ----------
 function renderModel(id) {
   const m = state.models.find(m => m.id === id);
-  if (!m) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That watch isn\'t in the archive.</p>'; return; }
+  if (!m) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That watch is not in the archive.</p>'; return; }
   $('#app').innerHTML = `
     <a href="#/section/${m.line}" class="back">← ${esc(lineName(m.line))}</a>
     <article class="model-page line-${m.line}">
@@ -203,7 +203,7 @@ function refLines(r) {
 function renderRef(id, code) {
   const m = state.models.find(m => m.id === id);
   const r = m && m.refs.find(r => r.code === code);
-  if (!r) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That reference isn\'t in the archive.</p>'; return; }
+  if (!r) { $('#app').innerHTML = '<a href="#/" class="back">← All models</a><p class="empty">That reference is not in the archive.</p>'; return; }
   const { year, extra } = splitNote(r.note);
   const gh = `https://github.com/${state.data.repo}`;
   const editUrl = `${gh}/edit/${state.data.branch}/${r.doc_file}`;
@@ -320,9 +320,15 @@ function renderHome() {
   const refs = allRefs();
   const latest = refs.filter(x => x.year && x.r.image).sort((a, b) => when(b) - when(a) || byCode(a, b));
   const limited = refs.filter(x => isLimited(x.r)).sort((a, b) => when(b) - when(a) || byCode(a, b));
-  // Hero: the newest watch from three different series.
-  const hero = [], seen = new Set();
-  for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push(x); if (hero.length === 3) break; }
+  // Hero: the three watches named in content/home.md ("Banner:"); each opens its own section.
+  // Without that file, the newest watch from three different series.
+  const conf = state.data.home || { banner: [], covers: {} };
+  let hero = conf.banner.map(b => ({ ...b, x: refs.find(x => x.r.code.toUpperCase() === b.code) })).filter(b => b.x)
+    .map(b => ({ code: b.x.r.code, image: b.image, href: `#/section/${b.x.m.line}`, title: lineName(b.x.m.line) }));
+  if (!hero.length) {
+    const seen = new Set();
+    for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push({ code: x.r.code, image: x.r.image, href: `#/section/${x.m.line}`, title: lineName(x.m.line) }); if (hero.length === 3) break; }
+  }
   const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug)));
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   const first = Math.min(...refs.map(x => x.year).filter(Boolean));
@@ -332,13 +338,13 @@ function renderHome() {
         <div class="hero-text">
           <p class="kicker">Casio Oceanus · ${first}–${new Date().getFullYear()}</p>
           <h1 class="display">Every Oceanus,<br>in one place.</h1>
-          <p class="lead">An unofficial archive of Casio's Oceanus watches: every series, reference, module and limited edition, from the first models to the newest, kept by a long-time collector.</p>
+          <p class="lead">An unofficial archive of Casio Oceanus watches: every series, reference, module and limited edition, from the first models to the newest, kept by a long-time collector.</p>
           <p class="cta"><a class="btn-light" href="#/series">Explore the series</a> <a class="btn-line" href="#/releases">Release history</a></p>
         </div>
-        <div class="hero-pics">${hero.map((x, i) => `
-          <a class="hero-pic p${i}" href="${refHref(x)}" title="${esc(x.r.code)}">
-            <img src="${esc(photoUrl(x.r.image))}" alt="${esc(x.r.code)}">
-            <span class="mono">${esc(x.r.code)}</span>
+        <div class="hero-pics">${hero.map((h, i) => `
+          <a class="hero-pic p${i}" href="${h.href}" title="${esc(h.title)}">
+            <img src="${esc(photoUrl(h.image))}" alt="${esc(h.code)}">
+            <span class="mono">${esc(h.code)}</span><span class="hero-sec">${esc(h.title)}</span>
           </a>`).join('')}</div>
       </div>
     </section>
@@ -354,18 +360,18 @@ function renderHome() {
     <section class="intro wrap">
       <h2 class="serif-title">The ocean in a watch</h2>
       <div class="intro-cols">
-        <p>Oceanus began in ${first} as Casio's premium metal analogue line: light titanium cases, solar charging and radio-controlled timekeeping, finished in the deep blue of the sea it is named after.</p>
+        <p>Oceanus began in ${first} as the premium metal analogue line from Casio: light titanium cases, solar charging and radio-controlled timekeeping, finished in the deep blue of the sea it is named after.</p>
         <p>It has since grown into several families. The thin, polished Manta, with Zaratsu finishing and Edo Kiriko cut-glass bezels. The Classic T-series chronographs. The sporty Cachalot, named after the sperm whale. And the GPS hybrids that set themselves by satellite and by smartphone over Bluetooth.</p>
-        <p>This archive lists each of them with its references, release dates, movements (modules) and Casio's manuals. Tap any picture to open it.</p>
+        <p>This archive lists each of them with its references, release dates, movements (modules) and the Casio manuals. Tap any picture to open it.</p>
       </div>
     </section>
 
     <section class="sea-band">
       <div class="wrap">
         <h2 class="serif-title light">The series</h2>
-        <div class="series-grid">${sections.map(l => { const m = lineCover(l.slug); return `
+        <div class="series-grid">${sections.map(l => { const m = lineCover(l.slug), pic = conf.covers[l.slug] || (m && cover(m)); return `
           <a class="series-card line-${l.slug}" href="#/section/${l.slug}">
-            <div class="series-pic">${m ? `<img src="${esc(photoUrl(cover(m)))}" alt="" loading="lazy">` : ''}</div>
+            <div class="series-pic">${pic ? `<img src="${esc(photoUrl(pic))}" alt="" loading="lazy">` : ''}</div>
             <div class="series-body">
               <h3>${esc(l.full_name)}</h3>
               <p class="meta">${esc(l.era)}${l.era ? ' · ' : ''}${count(l.slug)} families</p>
@@ -388,7 +394,7 @@ function renderHome() {
     <section class="wrap home-block">
       <div class="tools">
         <a href="#/modules"><b>Module</b><span>Every movement and the watches that use it.</span></a>
-        <a href="#/manuals"><b>Manual</b><span>Casio's manuals in English, 日本語 and 中文.</span></a>
+        <a href="#/manuals"><b>Manual</b><span>Casio manuals in English, 日本語 and 中文.</span></a>
         <a href="#/compare"><b>Compare</b><span>Two references side by side.</span></a>
         <a href="#/search"><b>Search</b><span>Find a reference, module or note.</span></a>
       </div>
@@ -424,7 +430,7 @@ function renderModules() {
   const mods = moduleIndex();
   $('#app').innerHTML = `
     <h1 class="page-title">Module</h1>
-    <p class="meta summary">${mods.length} modules (Casio's movement numbers). Open one to see every reference that uses it.</p>
+    <p class="meta summary">${mods.length} modules (Casio movement numbers). Open one to see every reference that uses it.</p>
     <div class="index-grid">${mods.map(({ n, items, fams }) => `
       <a class="index-card" href="#/module/${encodeURIComponent(n)}">
         <b>${esc(n)}</b>
@@ -436,7 +442,7 @@ function renderManuals() {
   const mods = moduleIndex();
   $('#app').innerHTML = `
     <h1 class="page-title">Manual</h1>
-    <p class="meta summary">Casio's operation manual for each module, opened on casio.com. Grey means Casio has no manual in that language.</p>
+    <p class="meta summary">The Casio operation manual for each module, opened on casio.com. Grey means Casio has no manual in that language.</p>
     <div class="table-wrap"><table class="manuals">
       <thead><tr><th>Module</th><th>Manual</th><th>Used in</th></tr></thead>
       <tbody>${mods.map(({ n, fams }) => `
@@ -491,7 +497,7 @@ function renderCompare(a, b) {
       <button class="primary" type="submit">Compare</button>
       <datalist id="codes">${[...refs].sort(byCode).map(x => `<option value="${esc(x.r.code)}">`).join('')}</datalist>
     </form>
-    ${(a && !picks[0]) || (b && !picks[1]) ? '<p class="error">A reference above isn\'t in the archive. Pick one from the list.</p>' : ''}
+    ${(a && !picks[0]) || (b && !picks[1]) ? '<p class="error">A reference above is not in the archive. Pick one from the list.</p>' : ''}
     <div class="cmp">${col(picks[0])}${col(picks[1])}</div>`;
   $('#cmp').onsubmit = e => {
     e.preventDefault();
@@ -506,8 +512,8 @@ function renderAbout() {
   $('#app').innerHTML = `
     <article class="about">
       <h1 class="page-title">About</h1>
-      <p class="lead dark">Oceanus Archive is a fan-made record of Casio's Oceanus watches, kept by a long-time collector with help from family.</p>
-      <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to Casio's own manuals, and photos.</p>
+      <p class="lead dark">Oceanus Archive is a fan-made record of Casio Oceanus watches, kept by a long-time collector with help from family.</p>
+      <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to the Casio manuals, and photos.</p>
       <p>Dates are the month and year a reference was released where known; a reference with no known date shows "—". Corrections are welcome.</p>
       ${gh ? `<p>The catalogue is plain text files, so it can be corrected by anyone with access: <a href="${esc(gh)}" target="_blank" rel="noopener">the archive on GitHub</a> (see EDITING.md there).</p>` : ''}
       <div class="disclaimer">
@@ -556,7 +562,7 @@ setNav(location.hash.split('/')[1] || '');
   try {
     state.data = await (await fetch('/data/catalog.json', { cache: 'no-cache' })).json();
   } catch {
-    $('#app').innerHTML = '<p class="empty">Couldn\'t load the catalogue. Run <code>node build.js</code> first.</p>';
+    $('#app').innerHTML = '<p class="empty">Could not load the catalogue. Run <code>node build.js</code> first.</p>';
     return;
   }
   state.lines = state.data.lines;

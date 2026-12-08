@@ -17,7 +17,7 @@ a { color: var(--blue); text-decoration: none; }
 .line-cachalot { --accent: var(--cachalot); } .line-ladies { --accent: var(--ladies); } .line-pair { --accent: var(--pair); }
 .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--accent, var(--blue)); margin-right: .5em; vertical-align: .08em; }
 
-/* top bar: white, thin serif wordmark, small text menu, icons on the right (after Casio's Oceanus pages) */
+/* top bar: white, thin serif wordmark, small text menu, icons on the right (after the Casio Oceanus pages) */
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; gap: 1.5rem; align-items: center; height: 64px; padding: 0 2rem; background: #fff; color: var(--navy); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: baseline; gap: .55rem; color: var(--navy); white-space: nowrap; }
 .brand-word { font-family: var(--serif); font-size: 1.45rem; letter-spacing: .28em; font-weight: 400; }
@@ -158,7 +158,8 @@ dialog h2 { margin: 0; }
 .hero-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: center; }
 .hero-pic { display: block; background: #fff; border-radius: 14px; overflow: hidden; color: var(--muted); box-shadow: 0 24px 60px #0007; transition: transform .25s; text-align: center; }
 .hero-pic img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: #fff; }
-.hero-pic span { display: block; padding: .5rem; font-size: .72rem; }
+.hero-pic span { display: block; padding: .5rem .5rem 0; font-size: .72rem; }
+.hero-pic .hero-sec { padding: .1rem .5rem .6rem; font-family: var(--serif); font-size: .95rem; color: var(--navy); }
 .hero-pic.p1 { transform: translateY(-1.8rem); }
 .hero-pic:hover { transform: translateY(-.4rem); } .hero-pic.p1:hover { transform: translateY(-2.2rem); }
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -2rem; position: relative; padding: 0; max-width: calc(1600px - 4rem); width: calc(100% - 4rem); }
