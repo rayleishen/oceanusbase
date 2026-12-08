@@ -15,5 +15,6 @@ listed here shows the photo of its newest watch.
 - early: OCW-500TDJ-7A
 - three-hands: OCW-T150-2A
 - classic: OCW-T4000-1A
+- manta: OCW-S7000A-2A
 - ladies: OCW-S340-7A
 - pair: OCW-S7000E-2A-OCW-S40-2A
