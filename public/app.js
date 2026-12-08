@@ -511,9 +511,18 @@ function renderAbout() {
   $('#app').innerHTML = `
     <article class="about">
       <h1 class="page-title">About</h1>
-      <p class="lead dark">Oceanus Base is a fan-made record of Casio Oceanus watches, kept by a long-time collector with help from family.</p>
-      <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to the Casio manuals, and photos.</p>
-      <p>Dates are the month and year a reference was released where known; a reference with no known date shows "—". Corrections are welcome.</p>
+      <p class="lead dark">Oceanus Base is an independent reference archive of Casio Oceanus watches. It records every model since the line began in 2004, kept by a long-time Oceanus collector.</p>
+      <p>Oceanus is a niche line, and many models were sold only in Japan, so the details are spread across catalogues, shops and old pages. Oceanus Base brings them together in one place: each series and reference, its release date, the module (movement) inside it, photos, and links to the Casio manuals.</p>
+      <h2 class="section">What you can do here</h2>
+      <ul class="about-list">
+        <li><a href="#/series">Series</a>: browse every model family, from the Early Era to Manta, Classic, Cachalot and the GPS hybrids.</li>
+        <li><a href="#/modules">Module</a>: see every watch that uses the same movement.</li>
+        <li><a href="#/releases">Release</a>: follow the line year by year.</li>
+        <li><a href="#/limited">Limited Edition</a>: find the numbered and regional limited models.</li>
+        <li><a href="#/compare">Compare</a>: put two references side by side.</li>
+        <li><a href="#/manuals">Manual</a>: open the Casio manual for each module in English, 日本語 or 中文.</li>
+      </ul>
+      <p>Release dates show the month and year where known; a reference with no confirmed date shows "—". Every detail is checked carefully, but if you spot a mistake or know something we do not, please let us know.</p>
       <h2 class="section">Contact us</h2>
       <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
       <div class="disclaimer">
