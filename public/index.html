@@ -21,10 +21,26 @@
 </head>
 <body>
   <header class="topbar">
-    <a href="#/" class="brand">Oceanus <span class="brand-mark">Archive</span></a>
-    <input id="search" type="search" placeholder="Search model, reference, module, notes…" autocomplete="off">
+    <a href="#/" class="brand"><span class="brand-word">OCEANUS</span><span class="brand-mark">Archive</span></a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="icons">
+      <a href="#/search" class="icon" aria-label="Search" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <a href="#/about" class="icon" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5"/></svg></a>
+      <button type="button" class="icon" id="menu-btn" aria-label="Menu" title="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
   </header>
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-panel"><button type="button" class="icon drawer-close" aria-label="Close menu">✕</button><nav id="drawer-nav" aria-label="Menu"></nav></div>
+  </div>
   <main id="app"></main>
+  <footer class="footer">
+    <div class="footer-in">
+      <a href="#/" class="brand"><span class="brand-word">OCEANUS</span><span class="brand-mark">Archive</span></a>
+      <nav id="footer-nav" aria-label="Footer"></nav>
+      <p>Unofficial fan site, not affiliated with CASIO. Oceanus is a trademark of CASIO COMPUTER CO., LTD.
+        <a href="https://www.casio.com/jp/watches/oceanus/" target="_blank" rel="noopener">Official Oceanus site ↗</a></p>
+    </div>
+  </footer>
   <script src="/placeholder.js"></script>
   <script src="/app.js"></script>
 </body>

@@ -37,7 +37,7 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - The first lines are **Model**, **Year** and **Module**. Keep the word, the
   colon, then the value. Model is the only one that must be filled in.
 - When you know the month, write it in front of the year, for example
-  `Year: June 2009` or `- OCW-S1300-1A (June 2009)`. The front page shows only
+  `Year: June 2009` or `- OCW-S1300-1A (June 2009)`. The Series page shows only
   the year (2009); the watch and reference pages show the month too.
   Spell the month out in full (February, not Feb); the website also shows
   any short form in full.
@@ -66,6 +66,19 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - Under **References**, put one reference per line, each starting with `- `.
   You can add a short note in brackets after the code.
 - Under **Notes**, write anything you like. Blank lines are fine.
+
+## The website's pages
+
+The menu at the top (and the ☰ button on a phone) has: Search, Series (the
+list of every watch), Module, Manual, Release (by year), Limited Edition,
+Compare (two references side by side) and About. They are all built from the
+watch files, so there is nothing extra to keep up to date:
+
+- **Home page:** the three big pictures and "Latest releases" are the newest
+  dated references that have a photo; each series card uses the photo of the
+  newest watch in that series.
+- **Limited Edition:** any reference whose note contains the word "Limited",
+  e.g. `- OCW-S5000C-1A (2021, Worldwide Limited 1,500 pieces)`.
 
 ## Change an existing watch
 

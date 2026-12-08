@@ -1,6 +1,8 @@
 // Oceanus Archive front end: vanilla JS, read-only, data from /data/catalog.json
 // (built from content/ by build.js).
-//   #/            browse (list or tiles)
+//   #/            home page
+//   #/series      browse (list or tiles); #/search, #/modules, #/manuals, #/releases, #/limited,
+//   #/compare/<code>/<code>, #/about   pages behind the top menu
 //   #/watch/<line>/<file>   watch page
 //   #/ref/<line>/<file>/<code>   one reference
 //   #/module/<number>   every reference that uses that module
@@ -61,10 +63,12 @@ const lineName = slug => state.lines.find(l => l.slug === slug)?.name || slug;
 const sectionLink = (slug, nested = false) => go(`#/section/${encodeURIComponent(slug)}`, lineName(slug), nested);
 
 // ---------- browse ----------
-function filtered(line = 'all') {
-  const q = state.q.trim().toLowerCase();
+// Search text matches as typed, or with spaces/dashes ignored ("s5000" finds OCW-S5000C-1A).
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u3000-\u9fff]/g, '');
+const matches = (text, q) => { const t = String(text || '').toLowerCase(), x = q.trim().toLowerCase(); return !x || t.includes(x) || (norm(x) !== '' && norm(t).includes(norm(x))); };
+function filtered(line = 'all', q = '') {
   return state.models.filter(m => (line === 'all' || inLine(m, line)) &&
-    (!q || [m.base_model, m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' ').toLowerCase().includes(q)));
+    matches([m.base_model, family(m), m.module, m.year, m.notes, lineName(m.line), ...m.refs.map(r => r.code + ' ' + r.note + ' ' + (r.description || ''))].join(' '), q));
 }
 
 // Reference order: 1) model number (plain number first), 2) letters after it A–Z (P before PW),
@@ -120,7 +124,7 @@ function list(models) {
 // The home page shows every section; a section page (#/section/<line>) shows just one.
 function renderBrowse(section = null) {
   const sec = section && state.lines.find(l => l.slug === section);
-  if (section && !sec) { $('#app').innerHTML = '<a href="#/" class="back">← All sections</a><p class="empty">There is no such section.</p>'; return; }
+  if (section && !sec) { $('#app').innerHTML = '<a href="#/series" class="back">← All series</a><p class="empty">There is no such section.</p>'; return; }
   const models = filtered(sec ? sec.slug : 'all');
   // A section page shows only its own group (a watch that is "Also in" another line isn't repeated under that line there).
   const groups = state.lines.filter(l => !sec || l.slug === sec.slug).map(l => ({ l, ms: models.filter(m => inLine(m, l.slug)).sort((a, b) => pin(a, l.slug) - pin(b, l.slug)) })).filter(g => g.ms.length);
@@ -129,7 +133,7 @@ function renderBrowse(section = null) {
   $('#app').innerHTML = `
     <div class="toolbar">
       <div class="chips">
-        <a class="filter ${sec ? '' : 'on'}" href="#/">All <span>${state.models.length}</span></a>
+        <a class="filter ${sec ? '' : 'on'}" href="#/series">All <span>${state.models.length}</span></a>
         ${state.lines.map(l => `<a class="filter line-${l.slug} ${sec === l ? 'on' : ''}" href="#/section/${l.slug}">${esc(l.name)} <span>${count(l.slug)}</span></a>`).join('')}
       </div>
       <div class="toggle" role="group" aria-label="Layout">
@@ -137,7 +141,7 @@ function renderBrowse(section = null) {
         <button data-layout="tiles" class="${state.layout === 'tiles' ? 'on' : ''}">▦ Tiles</button>
       </div>
     </div>
-    ${sec ? '<a href="#/" class="back">← All sections</a>' : ''}
+    ${sec ? '<a href="#/series" class="back">← All series</a>' : '<h1 class="page-title">Series</h1>'}
     <p class="meta summary">${models.length} model families · ${models.reduce((n, m) => n + m.refs.length, 0)} references · ${photoCount} with photos</p>
     ${groups.map(({ l, ms }) => `
       <section class="group">
@@ -237,10 +241,11 @@ function allRefs() {
   }
   return out;
 }
-function refList(title, summary, items, empty) {
+function refList(title, summary, items, empty, back = ['#/series', '← All series']) {
+  const extra = back[2];
   $('#app').innerHTML = `
-    <a href="#/" class="back">← All models</a>
-    <h1>${esc(title)}</h1>
+    <a href="${back[0]}" class="back">${esc(back[1])}</a>
+    <h1 class="page-title">${esc(title)}</h1>
     <p class="meta summary">${esc(summary)}</p>
     <div class="ref-grid">
       ${items.map(({ m, r, d }) => `
@@ -249,6 +254,7 @@ function refList(title, summary, items, empty) {
           <div class="mono">${esc(r.code)}</div>
           <div class="meta">${esc(family(m))} · ${sectionLink(m.line, true)}</div>
           <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
+          ${extra && splitNote(r.note).extra ? `<div class="meta ref-extra">${esc(splitNote(r.note).extra)}</div>` : ''}
         </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
 }
@@ -257,11 +263,258 @@ const refCount = n => `${n} reference${n === 1 ? '' : 's'}`;
 function renderModule(num) {
   const items = allRefs().filter(x => modules(x.r.module || x.m.module).includes(num))
     .sort((a, b) => cmp(a.m.base_model, b.m.base_model) || byCode(a, b));
-  refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.');
+  refList(`Module ${num}`, `${refCount(items.length)}, by model number`, items, 'No references use this module.', ['#/modules', '← All modules']);
 }
 function renderYear(y) {
   const items = allRefs().filter(x => x.year === Number(y)).sort((a, b) => a.month - b.month || byCode(a, b));
-  refList(`Released in ${y}`, `${refCount(items.length)}, by month`, items, 'No references recorded for this year.');
+  refList(`Released in ${y}`, `${refCount(items.length)}, by month`, items, 'No references recorded for this year.', ['#/releases', '← All years']);
+}
+
+// ---------- top menu ----------
+const NAV = [['search', 'Search'], ['series', 'Series'], ['modules', 'Module'], ['manuals', 'Manual'], ['releases', 'Release'], ['limited', 'Limited Edition'], ['compare', 'Compare'], ['about', 'About']];
+// Which menu item a page belongs to (a section page is under Series, a year page under Release...).
+const NAV_OF = { section: 'series', watch: 'series', ref: 'series', module: 'modules', year: 'releases' };
+function setNav(page) {
+  const on = NAV_OF[page] || page;
+  const links = NAV.map(([k, label]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}">${esc(label)}</a>`).join('');
+  ['#nav', '#drawer-nav', '#footer-nav'].forEach(s => { const el = $(s); if (el) el.innerHTML = links; });
+  document.body.dataset.page = page || 'home';
+  openDrawer(false);
+}
+function openDrawer(open) {
+  const d = $('#drawer'), b = $('#menu-btn');
+  if (!d) return;
+  d.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('drawer-open', open);
+}
+$('#menu-btn')?.addEventListener('click', () => openDrawer($('#drawer').hidden));
+$('#drawer')?.addEventListener('click', e => { if (e.target.id === 'drawer' || e.target.closest('.drawer-close, a')) openDrawer(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openDrawer(false); });
+
+// Newest first: a reference dated only by year counts as that year's start.
+const when = x => (x.year || 0) * 100 + (x.month === 13 ? 0 : x.month);
+const isLimited = r => /limited/i.test(r.note || '');
+const refHref = ({ m, r }) => `#/ref/${m.id}/${encodeURIComponent(r.code)}`;
+const card = (x, extra = false) => `
+  <a class="ref-card line-${x.m.line}" href="${refHref(x)}">
+    ${img(x.r.image, x.r.code, x.m.line)}
+    <div class="mono">${esc(x.r.code)}</div>
+    <div class="meta">${esc(family(x.m))}</div>
+    <div class="meta">${yearLinks(fullMonths(x.d), true) || '—'}</div>
+    ${extra && splitNote(x.r.note).extra ? `<div class="meta ref-extra">${esc(splitNote(x.r.note).extra)}</div>` : ''}
+  </a>`;
+// The picture for a section: its newest watch that has a photo.
+const lineCover = slug => { const ms = state.models.filter(m => m.line === slug && cover(m)); return ms.length ? ms[ms.length - 1] : state.models.find(m => inLine(m, slug) && cover(m)); };
+const moduleIndex = () => {
+  const by = new Map();
+  for (const x of allRefs()) for (const n of new Set(modules(x.r.module || x.m.module))) {
+    if (!by.has(n)) by.set(n, []);
+    by.get(n).push(x);
+  }
+  return [...by].sort((a, b) => cmp(a[0], b[0])).map(([n, items]) => ({ n, items, fams: [...new Map(items.map(x => [x.m.id, x.m])).values()].filter(m => m.line !== 'pair') }));
+};
+
+// ---------- home ----------
+function renderHome() {
+  const refs = allRefs();
+  const latest = refs.filter(x => x.year && x.r.image).sort((a, b) => when(b) - when(a) || byCode(a, b));
+  const limited = refs.filter(x => isLimited(x.r)).sort((a, b) => when(b) - when(a) || byCode(a, b));
+  // Hero: the newest watch from three different series.
+  const hero = [], seen = new Set();
+  for (const x of latest) if (!seen.has(x.m.line) && x.m.line !== 'pair') { seen.add(x.m.line); hero.push(x); if (hero.length === 3) break; }
+  const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug)));
+  const count = slug => state.models.filter(m => inLine(m, slug)).length;
+  const first = Math.min(...refs.map(x => x.year).filter(Boolean));
+  $('#app').innerHTML = `
+    <section class="hero-band">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="kicker">Casio Oceanus · ${first}–${new Date().getFullYear()}</p>
+          <h1 class="display">Every Oceanus,<br>in one place.</h1>
+          <p class="lead">An unofficial archive of Casio's Oceanus watches: every series, reference, module and limited edition, from the first models to the newest, kept by a long-time collector.</p>
+          <p class="cta"><a class="btn-light" href="#/series">Explore the series</a> <a class="btn-line" href="#/releases">Release history</a></p>
+        </div>
+        <div class="hero-pics">${hero.map((x, i) => `
+          <a class="hero-pic p${i}" href="${refHref(x)}" title="${esc(x.r.code)}">
+            <img src="${esc(photoUrl(x.r.image))}" alt="${esc(x.r.code)}">
+            <span class="mono">${esc(x.r.code)}</span>
+          </a>`).join('')}</div>
+      </div>
+    </section>
+
+    <section class="stats wrap">
+      <a href="#/series"><b>${state.models.filter(m => m.line !== 'pair').length}</b><span>model families</span></a>
+      <a href="#/search"><b>${refs.length}</b><span>references</span></a>
+      <a href="#/modules"><b>${moduleIndex().length}</b><span>modules</span></a>
+      <a href="#/limited"><b>${limited.length}</b><span>limited editions</span></a>
+      <a href="#/releases"><b>${new Set(refs.map(x => x.year).filter(Boolean)).size}</b><span>years of releases</span></a>
+    </section>
+
+    <section class="intro wrap">
+      <h2 class="serif-title">The ocean in a watch</h2>
+      <div class="intro-cols">
+        <p>Oceanus began in ${first} as Casio's premium metal analogue line: light titanium cases, solar charging and radio-controlled timekeeping, finished in the deep blue of the sea it is named after.</p>
+        <p>It has since grown into several families. The thin, polished Manta, with Zaratsu finishing and Edo Kiriko cut-glass bezels. The Classic T-series chronographs. The sporty Cachalot, named after the sperm whale. And the GPS hybrids that set themselves by satellite and by smartphone over Bluetooth.</p>
+        <p>This archive lists each of them with its references, release dates, movements (modules) and Casio's manuals. Tap any picture to open it.</p>
+      </div>
+    </section>
+
+    <section class="sea-band">
+      <div class="wrap">
+        <h2 class="serif-title light">The series</h2>
+        <div class="series-grid">${sections.map(l => { const m = lineCover(l.slug); return `
+          <a class="series-card line-${l.slug}" href="#/section/${l.slug}">
+            <div class="series-pic">${m ? `<img src="${esc(photoUrl(cover(m)))}" alt="" loading="lazy">` : ''}</div>
+            <div class="series-body">
+              <h3>${esc(l.full_name)}</h3>
+              <p class="meta">${esc(l.era)}${l.era ? ' · ' : ''}${count(l.slug)} families</p>
+              <span class="more">Explore <span class="arrow">→</span></span>
+            </div>
+          </a>`; }).join('')}</div>
+      </div>
+    </section>
+
+    <section class="wrap home-block">
+      <div class="block-head"><h2 class="serif-title">Latest releases</h2><a href="#/releases" class="more">All years <span class="arrow">→</span></a></div>
+      <div class="ref-grid wide">${latest.slice(0, 12).map(x => card(x)).join('')}</div>
+    </section>
+
+    <section class="wrap home-block">
+      <div class="block-head"><h2 class="serif-title">Limited editions</h2><a href="#/limited" class="more">All ${limited.length} <span class="arrow">→</span></a></div>
+      <div class="strip">${limited.filter(x => x.r.image).slice(0, 14).map(x => card(x, true)).join('')}</div>
+    </section>
+
+    <section class="wrap home-block">
+      <div class="tools">
+        <a href="#/modules"><b>Module</b><span>Every movement and the watches that use it.</span></a>
+        <a href="#/manuals"><b>Manual</b><span>Casio's manuals in English, 日本語 and 中文.</span></a>
+        <a href="#/compare"><b>Compare</b><span>Two references side by side.</span></a>
+        <a href="#/search"><b>Search</b><span>Find a reference, module or note.</span></a>
+      </div>
+    </section>`;
+}
+
+// ---------- search ----------
+function renderSearch(q) {
+  if (q !== undefined) state.q = q;
+  $('#app').innerHTML = `
+    <h1 class="page-title">Search</h1>
+    <input id="q" class="big-search" type="search" placeholder="Reference, model, module, year or note… (e.g. S5000, 5501, Edo Kiriko)" autocomplete="off" value="${esc(state.q)}">
+    <div id="results"></div>`;
+  const input = $('#q');
+  const show = () => {
+    const q = state.q.trim();
+    if (!q) { $('#results').innerHTML = '<p class="meta">Type to search every reference and series.</p>'; return; }
+    const refs = allRefs().filter(x => matches([x.r.code, x.r.note, x.r.description, x.r.module || x.m.module, family(x.m), lineName(x.m.line)].join(' '), q)).sort((a, b) => byCode(a, b));
+    const ms = filtered('all', q);
+    $('#results').innerHTML = `
+      <p class="meta summary">${ms.length} series · ${refCount(refs.length)}</p>
+      ${ms.length ? `<h2 class="section">Series</h2>${list(ms)}` : ''}
+      ${refs.length ? `<h2 class="section">References</h2><div class="ref-grid">${refs.slice(0, 120).map(x => card(x, true)).join('')}</div>` : ''}
+      ${refs.length > 120 ? '<p class="meta">Showing the first 120. Add more words to narrow it down.</p>' : ''}`;
+  };
+  input.addEventListener('input', () => { state.q = input.value; show(); history.replaceState(null, '', state.q ? `#/search/${encodeURIComponent(state.q)}` : '#/search'); });
+  show();
+  input.focus();
+}
+
+// ---------- module, manual, release, limited ----------
+function renderModules() {
+  const mods = moduleIndex();
+  $('#app').innerHTML = `
+    <h1 class="page-title">Module</h1>
+    <p class="meta summary">${mods.length} modules (Casio's movement numbers). Open one to see every reference that uses it.</p>
+    <div class="index-grid">${mods.map(({ n, items, fams }) => `
+      <a class="index-card" href="#/module/${encodeURIComponent(n)}">
+        <b>${esc(n)}</b>
+        <span class="meta">${refCount(items.length)}</span>
+        <span class="meta fams">${fams.map(m => esc(m.base_model)).join(', ')}</span>
+      </a>`).join('')}</div>`;
+}
+function renderManuals() {
+  const mods = moduleIndex();
+  $('#app').innerHTML = `
+    <h1 class="page-title">Manual</h1>
+    <p class="meta summary">Casio's operation manual for each module, opened on casio.com. Grey means Casio has no manual in that language.</p>
+    <div class="table-wrap"><table class="manuals">
+      <thead><tr><th>Module</th><th>Manual</th><th>Used in</th></tr></thead>
+      <tbody>${mods.map(({ n, fams }) => `
+        <tr><td><a class="mod-link" href="#/module/${encodeURIComponent(n)}">${esc(n)}</a></td>
+          <td class="nowrap">${manualLinks(n)}</td>
+          <td>${fams.map(m => `<a href="#/watch/${m.id}">${esc(m.base_model)}</a>`).join(', ')}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+}
+function renderReleases() {
+  const refs = allRefs();
+  const years = [...new Set(refs.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
+  const undated = refs.filter(x => !x.year).length;
+  $('#app').innerHTML = `
+    <h1 class="page-title">Release</h1>
+    <p class="meta summary">${years.length} years, newest first.${undated ? ` ${refCount(undated)} have no date yet.` : ''}</p>
+    <div class="year-grid">${years.map(y => { const items = refs.filter(x => x.year === y).sort((a, b) => a.month - b.month || byCode(a, b)); const pics = items.filter(x => x.r.image).slice(0, 4); return `
+      <a class="year-card" href="#/year/${y}">
+        <div class="year-head"><b>${y}</b><span class="meta">${refCount(items.length)}</span></div>
+        <div class="year-pics">${pics.map(x => `<img src="${esc(photoUrl(x.r.image))}" alt="${esc(x.r.code)}" loading="lazy">`).join('')}</div>
+      </a>`; }).join('')}</div>`;
+}
+function renderLimited() {
+  const items = allRefs().filter(x => isLimited(x.r)).sort((a, b) => when(b) - when(a) || byCode(a, b));
+  refList('Limited Edition', `${refCount(items.length)} marked limited, newest first`, items, 'None recorded.', ['#/', '← Home', true]);
+}
+
+// ---------- compare ----------
+function renderCompare(a, b) {
+  const refs = allRefs();
+  const find = c => c && refs.find(x => x.r.code.toLowerCase() === c.toLowerCase());
+  const picks = [find(a), find(b)];
+  const col = x => x ? `
+    <div class="cmp-col line-${x.m.line}">
+      <a href="${refHref(x)}">${img(x.r.image, x.r.code, x.m.line, 'big')}</a>
+      <h2 class="mono"><a href="${refHref(x)}">${esc(x.r.code)}</a></h2>
+      <dl>
+        <dt>Series</dt><dd><a href="#/watch/${x.m.id}">${esc(family(x.m))}</a></dd>
+        <dt>Section</dt><dd>${sectionLink(x.m.line)}</dd>
+        <dt>Release</dt><dd>${yearLinks(fullMonths(x.d)) || '—'}</dd>
+        <dt>Note</dt><dd>${esc(splitNote(x.r.note).extra) || '—'}</dd>
+        <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
+        ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
+      </dl>
+      <p class="notes-full">${esc(x.r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
+    </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';
+  $('#app').innerHTML = `
+    <h1 class="page-title">Compare</h1>
+    <form class="cmp-form" id="cmp">
+      <input name="a" list="codes" placeholder="First reference, e.g. OCW-S7000-1A" value="${esc(picks[0]?.r.code || a || '')}" autocomplete="off">
+      <span class="vs">vs</span>
+      <input name="b" list="codes" placeholder="Second reference" value="${esc(picks[1]?.r.code || b || '')}" autocomplete="off">
+      <button class="primary" type="submit">Compare</button>
+      <datalist id="codes">${[...refs].sort(byCode).map(x => `<option value="${esc(x.r.code)}">`).join('')}</datalist>
+    </form>
+    ${(a && !picks[0]) || (b && !picks[1]) ? '<p class="error">A reference above isn\'t in the archive. Pick one from the list.</p>' : ''}
+    <div class="cmp">${col(picks[0])}${col(picks[1])}</div>`;
+  $('#cmp').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target), v = k => encodeURIComponent(String(f.get(k) || '').trim());
+    location.hash = `#/compare/${v('a')}/${v('b')}`;
+  };
+}
+
+// ---------- about ----------
+function renderAbout() {
+  const gh = state.data.repo ? `https://github.com/${state.data.repo}` : '';
+  $('#app').innerHTML = `
+    <article class="about">
+      <h1 class="page-title">About</h1>
+      <p class="lead dark">Oceanus Archive is a fan-made record of Casio's Oceanus watches, kept by a long-time collector with help from family.</p>
+      <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to Casio's own manuals, and photos.</p>
+      <p>Dates are the month and year a reference was released where known; a reference with no known date shows "—". Corrections are welcome.</p>
+      ${gh ? `<p>The catalogue is plain text files, so it can be corrected by anyone with access: <a href="${esc(gh)}" target="_blank" rel="noopener">the archive on GitHub</a> (see EDITING.md there).</p>` : ''}
+      <div class="disclaimer">
+        <p><b>Unofficial fan site, not affiliated with CASIO.</b> Oceanus is a trademark of CASIO COMPUTER CO., LTD. Photos and information are shared for reference.</p>
+        <p>For current models, prices and support, see the <a href="https://www.casio.com/jp/watches/oceanus/" target="_blank" rel="noopener">official Oceanus site ↗</a>.</p>
+      </div>
+    </article>`;
 }
 
 // Module and year links inside tiles, list rows and cards: open their page, not the tile.
@@ -280,15 +533,25 @@ document.addEventListener('keydown', e => {
 function route() {
   const [, page, line, name, code] = location.hash.split('/').map(decodeURIComponent);
   window.scrollTo(0, 0);
+  setNav(page || '');
+  if (!page) return renderHome();
+  if (page === 'series') return renderBrowse();
+  if (page === 'search') return renderSearch(line);
+  if (page === 'modules') return renderModules();
+  if (page === 'manuals') return renderManuals();
+  if (page === 'releases') return renderReleases();
+  if (page === 'limited') return renderLimited();
+  if (page === 'compare') return renderCompare(line, name);
+  if (page === 'about') return renderAbout();
   if (page === 'ref') return renderRef(`${line}/${name}`, code);
   if (page === 'watch') return renderModel(`${line}/${name}`);
   if (page === 'module') return renderModule(line);
   if (page === 'year') return renderYear(line);
   if (page === 'section') return renderBrowse(line);
-  renderBrowse();
+  renderHome();
 }
-$('#search').addEventListener('input', e => { state.q = e.target.value; if (location.hash.length > 2) location.hash = '#/'; else renderBrowse(); });
 window.addEventListener('hashchange', route);
+setNav(location.hash.split('/')[1] || '');
 (async () => {
   try {
     state.data = await (await fetch('/data/catalog.json', { cache: 'no-cache' })).json();
