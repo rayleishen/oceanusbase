@@ -1,4 +1,4 @@
-# Oceanus Archive
+# Oceanus Base
 
 A catalogue of Casio Oceanus watches, first imported from the
 "Casio Oceanus Lineup (2004–2026)" spreadsheet (Master Lineup tab).
