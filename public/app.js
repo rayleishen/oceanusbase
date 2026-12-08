@@ -508,14 +508,12 @@ function renderCompare(a, b) {
 
 // ---------- about ----------
 function renderAbout() {
-  const gh = state.data.repo ? `https://github.com/${state.data.repo}` : '';
   $('#app').innerHTML = `
     <article class="about">
       <h1 class="page-title">About</h1>
       <p class="lead dark">Oceanus Base is a fan-made record of Casio Oceanus watches, kept by a long-time collector with help from family.</p>
       <p>Oceanus is a niche line and many models were only sold in Japan, so details are scattered. This site gathers them in one place: every series and reference, when it came out, which module (movement) it uses, links to the Casio manuals, and photos.</p>
       <p>Dates are the month and year a reference was released where known; a reference with no known date shows "—". Corrections are welcome.</p>
-      ${gh ? `<p>The catalogue is plain text files, so it can be corrected by anyone with access: <a href="${esc(gh)}" target="_blank" rel="noopener">the archive on GitHub</a> (see EDITING.md there).</p>` : ''}
       <h2 class="section">Contact us</h2>
       <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
       <div class="disclaimer">
