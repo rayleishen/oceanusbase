@@ -21,4 +21,4 @@ the photo of its newest watch.
 - gps:
 - three-hands: OCW-T150-2A
 - ladies: OCW-S340-7A
-- pair: OCW-S7000E-2A-OCW-S40-2A
+- pair: OCW-S3400-1A-OCW-S340-1A
