@@ -16,8 +16,8 @@ the photo of its newest watch.
 
 - early: OCW-500TDJ-7A
 - classic: OCW-T4000-1A
-- manta: OCW-S7000A-2A
-- cachalot: OCW-P2000-1A
+- manta: OCW-S1200P-7A
+- cachalot: OCW-P1000-7A
 - gps:
 - three-hands: OCW-T150-2A
 - ladies: OCW-S340-7A
