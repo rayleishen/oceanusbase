@@ -237,6 +237,6 @@ console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.ref
   const hash = f => require('node:crypto').createHash('md5').update(fs.readFileSync(path.join(OUT, f))).digest('hex').slice(0, 10);
   const idx = path.join(OUT, 'index.html');
   let html = fs.readFileSync(idx, 'utf8');
-  for (const f of ['app.js', 'styles.css']) html = html.replace(new RegExp(`/${f.replace('.', '\\.')}(\\?v=[^"]*)?"`), `/${f}?v=${hash(f)}"`);
+  for (const f of ['app.js', 'styles.css', 'lightbox.js']) html = html.replace(new RegExp(`/${f.replace('.', '\\.')}(\\?v=[^"]*)?"`), `/${f}?v=${hash(f)}"`);
   fs.writeFileSync(idx, html);
 }

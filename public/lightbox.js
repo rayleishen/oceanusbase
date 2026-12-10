@@ -1,0 +1,175 @@
+// Photo viewer: click a reference photo to see the whole picture (bracelet included), then zoom and pan.
+//   Zoom: mouse wheel, pinch, double click / double tap, the + and − buttons, or the + − 0 keys.
+//   Pan: drag when zoomed in. Arrows (buttons or keys) step through the other photos on the page. Esc closes.
+// Photos on reference cards are inside links: clicking the photo opens the viewer, clicking the text still opens the page.
+(() => {
+  const ZOOMABLE = '.hero img.photo, .ref-card img.photo, .cmp-col img.photo';
+  const MAX = 2; // Raymond, 2026-12-10: zoom stops at 200%
+  const box = document.createElement('div');
+  box.className = 'lb';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Photo viewer');
+  box.innerHTML = `
+    <div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>
+    <div class="lb-top">
+      <span class="lb-cap"></span>
+      <button type="button" class="lb-btn lb-close" aria-label="Close" title="Close (Esc)">✕</button>
+    </div>
+    <button type="button" class="lb-btn lb-prev" aria-label="Previous photo" title="Previous">‹</button>
+    <button type="button" class="lb-btn lb-next" aria-label="Next photo" title="Next">›</button>
+    <div class="lb-bar">
+      <button type="button" class="lb-btn lb-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button type="button" class="lb-btn lb-pct" aria-label="Fit to screen" title="Fit to screen (0)">100%</button>
+      <button type="button" class="lb-btn lb-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    </div>`;
+  document.body.appendChild(box);
+  const q = s => box.querySelector(s);
+  const stage = q('.lb-stage'), pic = q('.lb-img'), cap = q('.lb-cap'), pct = q('.lb-pct');
+
+  let list = [], at = 0, scale = 1, x = 0, y = 0, lastFocus = null;
+
+  // The picture is laid out to fit the screen (scale 1); zoom and pan are a transform on top of that.
+  const apply = (animate = false) => {
+    pic.style.transition = animate ? 'transform .18s ease-out' : 'none';
+    pic.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    pct.textContent = Math.round(scale * 100) + '%';
+    stage.classList.toggle('zoomed', scale > 1.001);
+  };
+  // Keep the picture from being dragged off screen.
+  const clamp = () => {
+    const w = pic.offsetWidth * scale, h = pic.offsetHeight * scale, sw = stage.clientWidth, sh = stage.clientHeight;
+    const mx = Math.max(0, (w - sw) / 2), my = Math.max(0, (h - sh) / 2);
+    x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+  };
+  // Zoom to a new scale, keeping the point under (cx, cy) (screen coordinates) still.
+  const zoomTo = (s, cx, cy, animate) => {
+    s = Math.min(MAX, Math.max(1, s));
+    const r = stage.getBoundingClientRect();
+    const px = (cx ?? r.left + r.width / 2) - (r.left + r.width / 2), py = (cy ?? r.top + r.height / 2) - (r.top + r.height / 2);
+    x = px - (px - x) * (s / scale); y = py - (py - y) * (s / scale);
+    scale = s; clamp(); apply(animate);
+  };
+  const reset = animate => { scale = 1; x = 0; y = 0; apply(animate); };
+
+  const show = i => {
+    at = (i + list.length) % list.length;
+    const el = list[at];
+    pic.src = el.currentSrc || el.src;
+    pic.alt = el.alt;
+    const link = el.closest('a[href]');
+    const here = link && link.getAttribute('href') !== location.hash ? link.getAttribute('href') : '';
+    cap.innerHTML = '';
+    const name = document.createElement(here ? 'a' : 'span');
+    name.textContent = el.alt;
+    if (here) { name.href = here; name.title = 'Open this reference'; }
+    cap.appendChild(name);
+    if (list.length > 1) cap.append(` · ${at + 1} of ${list.length}`);
+    q('.lb-prev').hidden = q('.lb-next').hidden = list.length < 2;
+    reset(false);
+  };
+  const open = el => {
+    list = [...document.querySelectorAll(ZOOMABLE)];
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add('lb-open');
+    show(Math.max(0, list.indexOf(el)));
+    q('.lb-close').focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    document.body.classList.remove('lb-open');
+    pic.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+
+  // Open: capture phase, so the card link underneath does not navigate.
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest(ZOOMABLE);
+    if (!el || box.contains(el)) return;
+    e.preventDefault(); e.stopPropagation();
+    open(el);
+  }, true);
+
+  q('.lb-close').addEventListener('click', close);
+  q('.lb-prev').addEventListener('click', () => show(at - 1));
+  q('.lb-next').addEventListener('click', () => show(at + 1));
+  q('.lb-in').addEventListener('click', () => zoomTo(scale * 1.5, null, null, true));
+  q('.lb-out').addEventListener('click', () => zoomTo(scale / 1.5, null, null, true));
+  pct.addEventListener('click', () => reset(true));
+  cap.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+
+  document.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); close(); }
+    else if (e.key === 'ArrowLeft' && list.length > 1) show(at - 1);
+    else if (e.key === 'ArrowRight' && list.length > 1) show(at + 1);
+    else if (e.key === '+' || e.key === '=') zoomTo(scale * 1.5, null, null, true);
+    else if (e.key === '-' || e.key === '_') zoomTo(scale / 1.5, null, null, true);
+    else if (e.key === '0') reset(true);
+    else if (e.key === 'Tab') { // keep focus inside the viewer
+      const f = [...box.querySelectorAll('button:not([hidden]), a[href]')];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
+  // Wheel / trackpad: zoom around the pointer.
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomTo(scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY, false);
+  }, { passive: false });
+
+  // Mouse, pen and touch: one pointer drags, two pinch. A tap on the dark background closes.
+  const pts = new Map();
+  let start = null, moved = false, lastTap = 0;
+  const snapshot = () => {
+    const [a, b] = [...pts.values()];
+    start = { x, y, scale, a: { ...a }, mid: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null, dist: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
+  };
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    stage.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) moved = false;
+    snapshot();
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const [a, b] = [...pts.values()];
+    if (b && start.mid) {
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const s = Math.min(MAX, Math.max(1, start.scale * Math.hypot(a.x - b.x, a.y - b.y) / start.dist));
+      const r = stage.getBoundingClientRect(), ox = start.mid.x - (r.left + r.width / 2), oy = start.mid.y - (r.top + r.height / 2);
+      scale = s;
+      x = ox - (ox - start.x) * (s / start.scale) + (mid.x - start.mid.x);
+      y = oy - (oy - start.y) * (s / start.scale) + (mid.y - start.mid.y);
+      moved = true; clamp(); apply(false);
+    } else if (!b) {
+      const dx = a.x - start.a.x, dy = a.y - start.a.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (scale > 1) { x = start.x + dx; y = start.y + dy; clamp(); apply(false); }
+    }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size) { snapshot(); return; }
+    if (moved) return;
+    const now = Date.now();
+    if (now - lastTap < 300) { // double tap / double click: zoom in there, or back to fit
+      lastTap = 0;
+      if (scale > 1.001) reset(true); else zoomTo(MAX, e.clientX, e.clientY, true);
+    } else {
+      lastTap = now;
+      if (e.target === stage && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
+    }
+  };
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  window.addEventListener('resize', () => { if (!box.hidden) { clamp(); apply(false); } });
+  window.addEventListener('hashchange', () => { if (!box.hidden) close(); });
+})();
