@@ -1,1 +1,1 @@
-"Calm Night" Edo Kiriko edition. Worldwide Limited 600 pieces.
+"Calm Night" Edo Kiriko edition.

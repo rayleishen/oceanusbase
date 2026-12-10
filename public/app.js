@@ -501,7 +501,6 @@ function renderCompare(...codes) {
         <dt>Size</dt><dd>${esc(x.r.size) || '—'}</dd>
         <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
       </dl>
-      <p class="notes-full">${esc(x.r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
     </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';
   const ph = ['First reference, e.g. OCW-S7000-1A', 'Second reference', 'Third reference (optional)'];
   $('#app').innerHTML = `
