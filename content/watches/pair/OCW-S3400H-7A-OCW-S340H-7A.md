@@ -2,7 +2,7 @@ Model: OCW-S3400H / OCW-S340H
 
 ## References
 
-- OCW-S3400H-7A (2016?, Manta, Worldwide Limited 800 pieces)
+- OCW-S3400H-7A (2016, Manta, Worldwide Limited 800 pieces)
 - OCW-S340H-7A (2016, Ladies, Worldwide Limited 500 pieces)
 
 ## Notes
