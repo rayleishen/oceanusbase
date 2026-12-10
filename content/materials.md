@@ -1,7 +1,7 @@
-# Case and bezel, Glass and Band
+# Case and bezel, Band and Glass
 
 Every reference page and series page shows three rows under Manual:
-Case and bezel, Glass and Band. They are worked out from the rules below,
+Case and bezel, Band and Glass. They are worked out from the rules below,
 so a new watch gets them without any extra typing.
 
 Case and bezel is Titanium, except:

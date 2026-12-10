@@ -181,7 +181,7 @@ function renderModel(id) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
-          ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'glass', 'Glass') + allOf(m.refs, 'band', 'Band')}
+          ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'band', 'Band') + allOf(m.refs, 'glass', 'Glass')}
           ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
@@ -237,8 +237,8 @@ function renderRef(id, code) {
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
           <dt>Case and bezel</dt><dd>${esc(r.case) || '—'}</dd>
-          <dt>Glass</dt><dd>${esc(r.glass) || '—'}</dd>
           <dt>Band</dt><dd>${esc(r.band) || '—'}</dd>
+          <dt>Glass</dt><dd>${esc(r.glass) || '—'}</dd>
           <dt>Case size</dt><dd>${esc(r.size) || '—'}</dd>
           <dt>Weight</dt><dd>${esc(r.weight) || '—'}</dd>
         </dl>
@@ -513,8 +513,8 @@ function renderCompare(...codes) {
         <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
         <dt>Case and bezel</dt><dd>${esc(x.r.case) || '—'}</dd>
-        <dt>Glass</dt><dd>${esc(x.r.glass) || '—'}</dd>
         <dt>Band</dt><dd>${esc(x.r.band) || '—'}</dd>
+        <dt>Glass</dt><dd>${esc(x.r.glass) || '—'}</dd>
         <dt>Case size</dt><dd>${esc(x.r.size) || '—'}</dd>
         <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
       </dl>

@@ -55,7 +55,7 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
   Its own module is shown on its page and decides which module page lists it.
   List all the series' modules on the `Module:` line, e.g. `Module: 3731 / 3732`.
-- **Case and bezel, Glass and Band** show as three rows under Manual. They
+- **Case and bezel, Band and Glass** show as three rows under Manual. They
   are worked out from the rules in `content/materials.md` (Titanium or
   Stainless Steel by series, Leather when the letters after the model number
   contain an L, the glass by module number), so a new watch needs nothing
