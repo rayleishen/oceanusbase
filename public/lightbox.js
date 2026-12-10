@@ -124,13 +124,15 @@
 
   // Mouse, pen and touch: one pointer drags, two pinch. A tap on the dark background closes.
   const pts = new Map();
-  let start = null, moved = false, lastTap = 0;
+  let start = null, moved = false, lastTap = 0, onBackground = false;
   const snapshot = () => {
     const [a, b] = [...pts.values()];
     start = { x, y, scale, a: { ...a }, mid: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null, dist: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
   };
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
+    // Pointer capture makes pointerup report the stage even over the picture, so note the real target here.
+    if (!pts.size) onBackground = e.target === stage;
     stage.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) moved = false;
@@ -165,7 +167,7 @@
       if (scale > 1.001) reset(true); else zoomTo(MAX, e.clientX, e.clientY, true);
     } else {
       lastTap = now;
-      if (e.target === stage && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
+      if (onBackground && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
     }
   };
   stage.addEventListener('pointerup', up);
