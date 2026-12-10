@@ -465,20 +465,23 @@ function renderManuals() {
 }
 function renderReleases() {
   const refs = allRefs();
-  const years = [...new Set(refs.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
+  const years = [...new Set(refs.map(x => x.year).filter(Boolean))].sort((a, b) => a - b);
   const undated = refs.filter(x => !x.year).length;
   $('#app').innerHTML = `
     <h1 class="page-title">Release</h1>
-    <p class="meta summary">${years.length} years, newest first.${undated ? ` ${refCount(undated)} have no date yet.` : ''}</p>
+    <p class="meta summary">${years.length} years, oldest first.${undated ? ` ${refCount(undated)} have no date yet.` : ''}</p>
     <div class="year-grid">${years.map(y => { const items = refs.filter(x => x.year === y).sort((a, b) => a.month - b.month || byCode(a, b)); const pics = items.filter(x => x.r.image).slice(0, 4); return `
       <a class="year-card" href="#/year/${y}">
         <div class="year-head"><b>${y}</b><span class="meta">${refCount(items.length)}</span></div>
         <div class="year-pics">${pics.map(x => `<img src="${esc(photoUrl(x.r.image))}" alt="${esc(x.r.code)}" loading="lazy">`).join('')}</div>
       </a>`; }).join('')}</div>`;
 }
+// Limited Edition page order (Raymond, 2026-12-10): Early Era, Classic, Manta, GPS, then the other sections; model number within each.
+const LIMITED_ORDER = ['early', 'classic', 'manta', 'gps'];
+const limitedRank = slug => { const i = LIMITED_ORDER.indexOf(slug); return i >= 0 ? i : 10 + state.lines.findIndex(l => l.slug === slug); };
 function renderLimited() {
-  const items = allRefs().filter(x => isLimited(x.r)).sort((a, b) => when(b) - when(a) || byCode(a, b));
-  refList('Limited Edition', `${refCount(items.length)} marked limited, newest first`, items, 'None recorded.', ['#/', '← Home', true]);
+  const items = allRefs().filter(x => isLimited(x.r)).sort((a, b) => limitedRank(a.m.line) - limitedRank(b.m.line) || byCode(a, b));
+  refList('Limited Edition', `${refCount(items.length)} marked limited, by section and model number`, items, 'None recorded.', ['#/', '← Home', true]);
 }
 
 // ---------- compare ----------
