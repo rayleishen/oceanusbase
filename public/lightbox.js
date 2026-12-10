@@ -1,9 +1,9 @@
 // Photo viewer: click a reference photo to see the whole picture (bracelet included), then zoom and pan.
 //   Zoom: mouse wheel, pinch, double click / double tap, the + and − buttons, or the + − 0 keys.
 //   Pan: drag when zoomed in. Arrows (buttons or keys) step through the other photos on the page. Esc closes.
-// Photos on reference cards are inside links: clicking the photo opens the viewer, clicking the text still opens the page.
+// Only on a reference page (#/ref/...): cards elsewhere still link to that page (Raymond, 2026-12-10).
 (() => {
-  const ZOOMABLE = '.hero img.photo, .ref-card img.photo, .cmp-col img.photo';
+  const ZOOMABLE = 'body[data-page="ref"] .hero img.photo';
   const MAX = 2; // Raymond, 2026-12-10: zoom stops at 200%
   const box = document.createElement('div');
   box.className = 'lb';

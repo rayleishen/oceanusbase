@@ -282,7 +282,7 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .hero-pic.cutout .hero-sec { color: #d4e1ee; }
 
 /* photo viewer (lightbox.js): the whole photo, uncropped, with zoom and pan */
-.hero img.photo, .ref-card img.photo, .cmp-col img.photo { cursor: zoom-in; }
+body[data-page="ref"] .hero img.photo { cursor: zoom-in; }
 body.lb-open { overflow: hidden; }
 .lb { position: fixed; inset: 0; z-index: 100; background: #0a1628f2; color: #fff; }
 .lb[hidden] { display: none; }
