@@ -152,11 +152,18 @@ function renderBrowse(section = null) {
   $('#app').querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { state.layout = b.dataset.layout; localStorage.setItem('layout', state.layout); renderBrowse(section); });
 }
 
-// Size / Weight on a series page: one value when every reference agrees, otherwise the range ("see each reference").
+// Case size / Weight on a series page: one value when every reference agrees, otherwise "See each reference".
 const sameOr = (refs, k, label) => {
   const vs = [...new Set(refs.map(r => r[k]).filter(Boolean))];
   if (!vs.length) return '';
-  return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : vs.map(esc).join(' / ') + ' <span class="meta">(see each reference)</span>'}</dd>`;
+  return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : 'See each reference'}</dd>`;
+};
+// Case and bezel / Glass / Band on a series page: every value the references use, e.g. "Titanium/Leather" (Titanium first, Leather last).
+const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather'];
+const allOf = (refs, k, label) => {
+  const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
+  const vs = [...new Set(refs.map(r => r[k]).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
+  return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join('/')}</dd>` : '';
 };
 
 // ---------- model page ----------
@@ -174,7 +181,7 @@ function renderModel(id) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
-          ${sameOr(m.refs, 'case', 'Case and bezel') + sameOr(m.refs, 'glass', 'Glass') + sameOr(m.refs, 'band', 'Band')}
+          ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'glass', 'Glass') + allOf(m.refs, 'band', 'Band')}
           ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
