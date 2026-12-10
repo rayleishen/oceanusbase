@@ -174,7 +174,8 @@ function renderModel(id) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
-          ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Size') + sameOr(m.refs, 'weight', 'Weight') : ''}
+          ${sameOr(m.refs, 'case', 'Case and bezel') + sameOr(m.refs, 'glass', 'Glass') + sameOr(m.refs, 'band', 'Band')}
+          ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
@@ -228,7 +229,10 @@ function renderRef(id, code) {
           <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
-          <dt>Size</dt><dd>${esc(r.size) || '—'}</dd>
+          <dt>Case and bezel</dt><dd>${esc(r.case) || '—'}</dd>
+          <dt>Glass</dt><dd>${esc(r.glass) || '—'}</dd>
+          <dt>Band</dt><dd>${esc(r.band) || '—'}</dd>
+          <dt>Case size</dt><dd>${esc(r.size) || '—'}</dd>
           <dt>Weight</dt><dd>${esc(r.weight) || '—'}</dd>
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
@@ -501,7 +505,10 @@ function renderCompare(...codes) {
         <dt>Note</dt><dd>${esc(splitNote(x.r.note).extra) || '—'}</dd>
         <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
-        <dt>Size</dt><dd>${esc(x.r.size) || '—'}</dd>
+        <dt>Case and bezel</dt><dd>${esc(x.r.case) || '—'}</dd>
+        <dt>Glass</dt><dd>${esc(x.r.glass) || '—'}</dd>
+        <dt>Band</dt><dd>${esc(x.r.band) || '—'}</dd>
+        <dt>Case size</dt><dd>${esc(x.r.size) || '—'}</dd>
         <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
       </dl>
     </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';

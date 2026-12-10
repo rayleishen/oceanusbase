@@ -10,6 +10,7 @@ const WATCHES = path.join(ROOT, 'content', 'watches');
 const PHOTOS = path.join(ROOT, 'content', 'photos');
 const REFDOCS = path.join(ROOT, 'content', 'references');
 const MANUALS = path.join(ROOT, 'content', 'manuals.md');
+const MATERIALS = path.join(ROOT, 'content', 'materials.md');
 const OUT = path.join(ROOT, 'public');
 const REPO = process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
   ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}` : 'rayleishen/oceanusbase';
@@ -54,14 +55,42 @@ function parseRefs(lines, file) {
     const m = l.match(/^[-*]\s*(\S+)\s*(.*)$/);
     if (!m) { warnings.push(`${rel(file)}: ignored a line under References that doesn't start with "-": ${l}`); return null; }
     let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '', size = '', weight = '';
+    // Optional own materials: "(2018, Band: Titanium)", also "Case:" and "Glass:" (content/materials.md).
+    const own = {};
+    note = note.replace(/(^|,)\s*(Case|Glass|Band)\s*:\s*([^,]+?)\s*(?=,|$)/gi, (all, lead, k, v) => { own[k.toLowerCase()] = v; return lead; });
     // Optional own size / weight (e.g. a leather-band version): "(2024, Size 47.5 × 42.8 × 9.5 mm, Weight 62 g)".
     note = note.replace(/(^|,)\s*Size:?\s*([\d.]+\s*[×xX*]\s*[\d.]+\s*[×xX*]\s*[\d.]+\s*(?:mm|cm))\s*(?=,|$)/i, (all, lead, v) => { size = fmtSize(v); return lead; })
       .replace(/(^|,)\s*Weight:?\s*([\d.]+\s*g)\s*(?=,|$)/i, (all, lead, v) => { weight = fmtWeight(v); return lead; });
     // Optional own module inside the brackets: "(2004, Mod. 3731)" -> module 3731, note "2004".
     note = note.replace(/(^|,)\s*Mod(?:ule)?\.?\s*([\d?]+(?:\s*\/\s*[\d?]+)*)\s*(?=,|$)/i, (all, lead, num) => { module = num.replace(/\s+/g, ' '); return lead; })
       .replace(/(,\s*)+,/g, ',').replace(/^\s*,\s*|\s*,\s*$/g, '').trim();
-    return { code: m[1].replace(/[,;]$/, ''), note, module, size, weight };
+    return { code: m[1].replace(/[,;]$/, ''), note, module, size, weight, own };
   }).filter(Boolean);
+}
+
+// Case and bezel, Glass, Band: worked out from the rules in content/materials.md.
+const matRules = { steel: [], tOnly: [], arc2From: 5219, arc1: [] };
+if (fs.existsSync(MATERIALS)) {
+  for (const l of fs.readFileSync(MATERIALS, 'utf8').split(/\r?\n/)) {
+    const m = l.match(/^\s*([A-Za-z -]+?)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const k = m[1].toLowerCase(), list = m[2].split(/[,\s]+/).filter(Boolean).map(x => x.toUpperCase());
+    if (k === 'stainless steel') matRules.steel = list;
+    else if (k === 'titanium only with t') matRules.tOnly = list;
+    else if (k === 'double-sided arc from module') matRules.arc2From = Number(list[0]) || matRules.arc2From;
+    else if (k === 'single arc modules') matRules.arc1 = list.map(Number);
+  }
+}
+// The letters after the model number: OCW-500TDJ-1A -> TDJ, OCW-T2600RL-3A -> RL.
+const refLetters = code => ((String(code).toUpperCase().match(/^OCW-[A-Z]*?\d+([A-Z]*)/) || [])[1] || '');
+function materials(series, code, module) {
+  const base = String(series).toUpperCase().trim(), letters = refLetters(code);
+  const metal = matRules.steel.includes(base) ? 'Stainless Steel'
+    : matRules.tOnly.includes(base) ? (letters.includes('T') ? 'Titanium' : 'Stainless Steel') : 'Titanium';
+  const glassOf = n => n >= matRules.arc2From && !matRules.arc1.includes(n) ? 'Sapphire with double-sided ARC' : 'Sapphire with ARC';
+  const mods = (String(module).match(/\d+/g) || []).map(Number);
+  const glass = mods.length ? [...new Set(mods.map(glassOf))].join(' / ') : 'Sapphire with ARC';
+  return { case: metal, glass, band: letters.includes('L') ? 'Leather' : metal };
 }
 
 const firstYear = y => Number((String(y).match(/\d{4}/) || [9999])[0]);
@@ -109,7 +138,10 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const name = f.replace(/\.md$/, '');
     // "Size:" and "Weight:" at the top apply to every reference of the watch unless a reference has its own.
     const mSize = fmtSize(fields.size), mWeight = fmtWeight(fields.weight);
-    const refs = parseRefs(block('references').split('\n'), file).map(r => { const d = docFor(r.code); return { ...r, size: r.size || mSize, weight: r.weight || mWeight, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
+    const refs = parseRefs(block('references').split('\n'), file).map(({ own, ...r }) => { const d = docFor(r.code);
+      const mat = materials(fields.model, r.code, r.module || fields.module || '');
+      for (const k of ['case', 'glass', 'band']) r[k] = own[k] || fields[k] || mat[k];
+      return { ...r, size: r.size || mSize, weight: r.weight || mWeight, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,
@@ -132,7 +164,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
 // Pair entries (and "Also in" copies) take each watch's size and weight from its own page.
 for (const p of models.filter(m => m.line === 'pair')) for (const r of p.refs) {
   const hr = models.filter(h => h.line !== 'pair').flatMap(h => h.refs).find(x => x.code === r.code);
-  if (hr) { r.size = r.size || hr.size; r.weight = r.weight || hr.weight; }
+  if (hr) { r.size = r.size || hr.size; r.weight = r.weight || hr.weight; r.case = hr.case; r.glass = hr.glass; r.band = hr.band; }
 }
 
 // Pair entries: Release and Module come from each watch's own page, so they never drift.

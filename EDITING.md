@@ -55,7 +55,13 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   `Mod. 3731` inside its brackets, for example `- OCW-500TDJ-1A (2004, Mod. 3731)`.
   Its own module is shown on its page and decides which module page lists it.
   List all the series' modules on the `Module:` line, e.g. `Module: 3731 / 3732`.
-- **Size and Weight** show as two rows under Manual. Put them in the header,
+- **Case and bezel, Glass and Band** show as three rows under Manual. They
+  are worked out from the rules in `content/materials.md` (Titanium or
+  Stainless Steel by series, Leather when the letters after the model number
+  contain an L, the glass by module number), so a new watch needs nothing
+  extra. To set one differently, write `Band: Titanium` under Module (whole
+  series) or inside a reference's brackets: `- OCW-T2600L-1A (2018, Band: Titanium)`.
+- **Case size and Weight** show as two rows after Band. Put them in the header,
   under Module, in Casio's own units: `Size: 47.5 × 42.8 × 9.5 mm` and
   `Weight: 83 g` (the website shows it in mm too). Every reference in the
   series uses these. A reference that differs (a leather band is lighter, a
