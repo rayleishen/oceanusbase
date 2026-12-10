@@ -12,10 +12,10 @@ Weight: 79 g
 - OCW-S400-2A (March 2024)
 - OCW-S400-3A (March 2024)
 - OCW-S400A-5A (2025)
-- OCW-S400RA-2A (2025, Retro Tone Collection)
-- OCW-S400RA-3A (2025, Retro Tone Collection)
+- OCW-S400RA-2A (2025)
+- OCW-S400RA-3A (2025)
 - OCW-S400SG-2A (March 2024)
-- OCW-S400RL-8A (August 2026, RETRO TONE COLLECTION. Japan Limited 300 pieces, Weight 38 g)
+- OCW-S400RL-8A (August 2026, Japan Limited 300 pieces, Weight 38 g)
 
 ## Notes
 
