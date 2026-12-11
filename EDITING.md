@@ -67,6 +67,7 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   series uses these. A reference that differs (a leather band is lighter, a
   limited edition can be thicker) gets its own inside its brackets, for example
   `- OCW-T2600L-1A (2023, Size 48.2 × 42.8 × 10.7 mm, Weight 56 g)`.
+  When only the diameter is known, write it alone: `Size 37 mm`.
   Leave a line out when you do not know it: the page shows "—".
 - Years are links too: clicking one lists every reference released that year,
   by month. A reference without its own year isn't listed on any year page.

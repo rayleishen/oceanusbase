@@ -43,7 +43,8 @@ function parse(file) {
 // Sizes are shown in mm (height × width × thickness), as Casio lists them; a size written in cm is turned into mm.
 function fmtSize(v) {
   const m = String(v || '').match(/([\d.]+)\s*[×xX*]\s*([\d.]+)\s*[×xX*]\s*([\d.]+)\s*(mm|cm)?/);
-  if (!m) return '';
+  // A single number is a case diameter: "37 mm".
+  if (!m) { const d = String(v || '').match(/^\s*([\d.]+)\s*(mm|cm)\s*$/i); return d ? `${Number((Number(d[1]) * (d[2].toLowerCase() === 'cm' ? 10 : 1)).toFixed(2))} mm` : ''; }
   const k = (m[4] || 'mm').toLowerCase() === 'cm' ? 10 : 1;
   return [m[1], m[2], m[3]].map(n => String(Number((Number(n) * k).toFixed(2)))).join(' × ') + ' mm';
 }
@@ -59,7 +60,7 @@ function parseRefs(lines, file) {
     const own = {};
     note = note.replace(/(^|,)\s*(Case|Glass|Band)\s*:\s*([^,]+?)\s*(?=,|$)/gi, (all, lead, k, v) => { own[k.toLowerCase()] = v; return lead; });
     // Optional own size / weight (e.g. a leather-band version): "(2024, Size 47.5 × 42.8 × 9.5 mm, Weight 62 g)".
-    note = note.replace(/(^|,)\s*Size:?\s*([\d.]+\s*[×xX*]\s*[\d.]+\s*[×xX*]\s*[\d.]+\s*(?:mm|cm))\s*(?=,|$)/i, (all, lead, v) => { size = fmtSize(v); return lead; })
+    note = note.replace(/(^|,)\s*Size:?\s*((?:[\d.]+\s*[×xX*]\s*[\d.]+\s*[×xX*]\s*)?[\d.]+\s*(?:mm|cm))\s*(?=,|$)/i, (all, lead, v) => { size = fmtSize(v); return lead; })
       .replace(/(^|,)\s*Weight:?\s*([\d.]+\s*g)\s*(?=,|$)/i, (all, lead, v) => { weight = fmtWeight(v); return lead; });
     // Optional own module inside the brackets: "(2004, Mod. 3731)" -> module 3731, note "2004".
     note = note.replace(/(^|,)\s*Mod(?:ule)?\.?\s*([\d?]+(?:\s*\/\s*[\d?]+)*)\s*(?=,|$)/i, (all, lead, num) => { module = num.replace(/\s+/g, ' '); return lead; })
