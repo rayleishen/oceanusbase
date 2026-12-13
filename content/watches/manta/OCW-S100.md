@@ -10,9 +10,9 @@ Weight: 90 g
 
 - OCW-S100-1A (February 2012)
 - OCW-S100-7A (February 2012)
-- OCW-S100-7A2 (February 2012)
-- OCW-S100B-1A (2021)
-- OCW-S100F-2A (February 2012)
+- OCW-S100-7A2 (June 2013)
+- OCW-S100B-1A (June 2013)
+- OCW-S100F-2A (August 2012)
 - OCW-S100P-2A (February 2012)
 
 ## Notes
