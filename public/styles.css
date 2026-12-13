@@ -185,6 +185,7 @@ dialog h2 { margin: 0; }
 .series-pic { background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
 .series-pic img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s; }
 .series-card:hover .series-pic img { transform: scale(1.05); }
+.line-pair .series-pic img { margin-top: -17%; } /* pair photo sits higher so both dials show in the card */
 .series-body { padding: 1rem 1.2rem 1.2rem; border-top: 3px solid var(--accent); }
 .series-body h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; margin: 0 0 .2rem; }
 .series-body .meta { color: #a9bfd4; }
