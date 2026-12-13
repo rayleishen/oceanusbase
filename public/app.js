@@ -383,7 +383,7 @@ function renderHome() {
     <section class="intro wrap">
       <h2 class="serif-title">The ocean in a watch</h2>
       <div class="intro-cols">
-        <p>Casio officially marks the OCW-500 series of 2004 as the start of Oceanus: premium metal analogue watches with light titanium cases, solar charging and radio-controlled timekeeping, made entirely in Japan and finished in the deep blue of the sea they are named after. Yet the Oceanus name first appeared in 1989, on simple Casio quartz watches in ordinary materials, with Japanese movements but cased outside Japan.</p>
+        <p>Casio officially marks the OCW-500 series of 2004 as the start of Oceanus: premium metal analogue watches with light titanium cases, solar charging and radio-controlled timekeeping, made in Yamagata, Japan. Yet the Oceanus name first appeared in the late 80s, on simple Casio quartz watches in ordinary materials, with Japanese movements but cased outside Japan.</p>
         <p>It has since grown into several families. The thin, polished Manta, with Zaratsu finishing and Edo Kiriko cut-glass bezels. The Classic T-series chronographs. The sporty Cachalot, named after the sperm whale. And the GPS hybrids that set themselves by satellite and by smartphone over Bluetooth.</p>
         <p>This archive lists each of them with its references, release dates, movements (modules) and the Casio manuals. Tap any picture to open it.</p>
       </div>
