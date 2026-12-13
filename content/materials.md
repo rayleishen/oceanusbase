@@ -19,7 +19,7 @@ Glass is "Sapphire with double-sided ARC" from the module number on the
 
 Series are written as their Model line (OCW-T200), numbers separated by commas.
 
-Stainless Steel: OCW-T200, OCW-10, OCW-20, OCW-30, OCW-60, OC-100, OC-500, OC-700, AD-700, AD-500, AW-502, MDP-820
+Stainless Steel: OCW-T200, OCW-10, OCW-20, OCW-30, OCW-60, OC-100, OC-500, OC-700, AD-700, AD-500, AW-502, MDP-820, OCL-100
 Titanium only with T: OCW-500, OCW-510, OCW-520, OCW-100, OCW-110, OCW-120, OCW-130
 Double-sided ARC from module: 5219
 Single ARC modules: 5251, 5286, 5394, 5414, 5596
