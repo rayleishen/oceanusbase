@@ -83,7 +83,7 @@ if (fs.existsSync(MATERIALS)) {
   }
 }
 // The letters after the model number: OCW-500TDJ-1A -> TDJ, OCW-T2600RL-3A -> RL.
-const refLetters = code => ((String(code).toUpperCase().match(/^OCW-[A-Z]*?\d+([A-Z]*)/) || [])[1] || '');
+const refLetters = code => ((String(code).toUpperCase().match(/^[A-Z]+-[A-Z]*?\d+([A-Z]*)/) || [])[1] || '');
 function materials(series, code, module) {
   const base = String(series).toUpperCase().trim(), letters = refLetters(code);
   const metal = matRules.steel.includes(base) ? 'Stainless Steel'

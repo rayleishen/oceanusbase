@@ -75,7 +75,7 @@ function filtered(line = 'all', q = '') {
 // 3) colour code by its digit 1–9, then letter, then any trailing number (-1A, -1A2, -2A, -7A).
 // OCW-S1400PW-7A2 -> base S1400, letters PW, colour 7 / A / 2.
 const refKey = code => {
-  const m = String(code).match(/^(?:OCW-)?([A-Z]*\d+)([A-Z]*)(?:-(\d)([A-Z]*)(\d*))?(.*)$/i);
+  const m = String(code).match(/^(?:[A-Z]+-)?([A-Z]*\d+)([A-Z]*)(?:-(\d)([A-Z]*)(\d*))?(.*)$/i);
   return m ? { base: m[1], suf: m[2], d: Number(m[3] || 0), l: m[4] || '', n: Number(m[5] || 0), rest: m[6] || '' } : null;
 };
 const cmp = (a, b) => a.localeCompare(b, undefined, { numeric: true });
