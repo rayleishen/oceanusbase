@@ -1,5 +1,5 @@
 Name: Vintage
-Full name: Vintage (1989–2004)
+Full name: Vintage
 Era: 1989–2004
 Order: 8
 
