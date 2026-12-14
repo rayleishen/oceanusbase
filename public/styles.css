@@ -146,7 +146,19 @@ dialog h2 { margin: 0; }
 .manual-missing { color: #9aa1a9; cursor: default; }
 
 /* ---------- home ---------- */
-.hero-band { background: var(--sea); color: #fff; overflow: hidden; }
+.hero-band { background: var(--sea); color: #fff; overflow: hidden; position: relative; }
+/* Faded photos of real Oceanus watches behind the banner (public/home-bg/).
+   Each photo is placed by its OCEANUS engraving: --x/--y is where the engraving sits in the banner,
+   --lx/--ly is where it sits in the photo, so turning the photo (--r) keeps the word on that spot,
+   clear of the text and the watches. */
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.hero-bg img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto;
+  transform-origin: var(--lx) var(--ly); transform: translate(calc(-1 * var(--lx)), calc(-1 * var(--ly))) rotate(var(--r));
+  opacity: .17; mix-blend-mode: screen; user-select: none; }
+.hero-bg .bg-clasp { --lx: 48.4%; --ly: 51.2%; --x: 74%; --y: 13%; --w: 30vw; --r: -16deg; }
+.hero-bg .bg-back  { --lx: 65.3%; --ly: 45.2%; --x: 17%; --y: 83%; --w: 27vw; --r: 21deg; opacity: .15; }
+.hero-bg .bg-dial  { --lx: 66.2%; --ly: 48.3%; --x: 87%; --y: 87%; --w: 40vw; --r: 8deg; opacity: .2; }
+.hero-in { position: relative; z-index: 1; }
 .hero-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: center; min-height: min(calc(100vh - 64px), 56.25vw); padding-top: 3rem; padding-bottom: 3rem; }
 .kicker { text-transform: uppercase; letter-spacing: .24em; font-size: .75rem; color: #8fb8d8; margin: 0 0 1.2rem; }
 .display { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1.05; margin: 0 0 1.4rem; letter-spacing: .01em; }
@@ -256,6 +268,12 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .topbar { padding: 0 1rem; height: 56px; }
   main { padding: 1rem 1rem 3rem; } .wrap { padding: 0 1rem; }
   .hero-in, .hero-in:has(.n4) { grid-template-columns: 1fr; min-height: 0; padding-top: 2.2rem; }
+  /* phones: the banner stacks with no free space, so only the clasp shows, its word beside the buttons */
+  .hero-bg .bg-clasp { --x: 80%; --y: 61%; --w: 62vw; --r: -12deg; }
+  .hero-bg .bg-back, .hero-bg .bg-dial { display: none; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .hero-bg .bg-clasp { --x: 78%; --y: 40%; --w: 42vw; }
   .hero-pics { gap: .6rem; } .hero-pics .hero-pic.p1, .hero-pics .hero-pic.p3 { transform: none; }
   .hero-pics.n4 { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
   .hero-pics.n4 .hero-pic.p3, .hero-pics.n4 .hero-pic:hover { transform: none; }

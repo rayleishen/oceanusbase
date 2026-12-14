@@ -363,6 +363,11 @@ function renderHome() {
   const first = Math.min(...refs.map(x => x.year).filter(Boolean));
   $('#app').innerHTML = `
     <section class="hero-band">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="bg-clasp" src="/home-bg/oceanus-clasp.webp" alt="">
+        <img class="bg-back" src="/home-bg/oceanus-back.webp" alt="">
+        <img class="bg-dial" src="/home-bg/oceanus-dial.webp" alt="">
+      </div>
       <div class="wrap hero-in">
         <div class="hero-text">
           <p class="kicker">Casio Oceanus · Since ${first}</p>
