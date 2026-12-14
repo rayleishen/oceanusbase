@@ -152,6 +152,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       sort: Number(fields.sort) || 50,
       // Optional "After: <watch file name>": list this watch right after that one in its line, whatever the years.
       after: fields.after || '',
+      // Optional "Ref order: release": references listed by release date (J models first within a date) instead of by code.
+      ref_order: (fields['ref order'] || '').trim().toLowerCase(),
       // Optional "Also in: three-hands": the watch is also listed under that line.
       also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
       notes: block('notes'),

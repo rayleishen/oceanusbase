@@ -85,8 +85,13 @@ const refOrder = (a, b) => {
   return cmp(x.base, y.base) || (x.suf === '' ? 0 : 1) - (y.suf === '' ? 0 : 1) || cmp(x.suf, y.suf)
     || x.d - y.d || cmp(x.l, y.l) || x.n - y.n || cmp(x.rest, y.rest) || cmp(a.code, b.code);
 };
+// "Ref order: release" in a watch file: earliest release first (a year alone comes before that year's months,
+// undated last), then J models before the rest, then the usual order above.
+const relKey = r => { const d = splitNote(r.note).year, y = (d.match(/\d{4}/) || [])[0]; return y ? Number(y) * 100 + MONTH_NUM(d) : 999999; };
+const isJ = r => (refKey(r.code)?.suf || '').includes('J');
+const releaseOrder = (a, b) => relKey(a) - relKey(b) || isJ(b) - isJ(a) || refOrder(a, b);
 // Pair entries keep their file order (the men's watch, then the ladies').
-const sortedRefs = m => m.line === 'pair' ? m.refs : [...m.refs].sort(refOrder);
+const sortedRefs = m => m.line === 'pair' ? m.refs : [...m.refs].sort(m.ref_order === 'release' ? releaseOrder : refOrder);
 
 function refChips(refs, max) {
   const shown = refs.slice(0, max).map(r => `<span class="chip mono">${esc(r.code)}</span>`).join('');
