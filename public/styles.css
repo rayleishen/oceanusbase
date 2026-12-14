@@ -155,7 +155,7 @@ dialog h2 { margin: 0; }
 .hero-bg img { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto;
   transform-origin: var(--lx) var(--ly); transform: translate(calc(-1 * var(--lx)), calc(-1 * var(--ly))) rotate(var(--r));
   opacity: .17; mix-blend-mode: screen; user-select: none; }
-.hero-bg .bg-clasp { --lx: 48.4%; --ly: 51.2%; --x: 74%; --y: 13%; --w: 30vw; --r: -16deg; }
+.hero-bg .bg-clasp { --lx: 48.4%; --ly: 51.2%; --x: 42%; --y: 30%; --w: 28vw; --r: -12deg; }
 .hero-bg .bg-back  { --lx: 65.3%; --ly: 45.2%; --x: 17%; --y: 83%; --w: 27vw; --r: 21deg; opacity: .15; }
 .hero-bg .bg-dial  { --lx: 66.2%; --ly: 48.3%; --x: 87%; --y: 87%; --w: 40vw; --r: 8deg; opacity: .2; }
 .hero-in { position: relative; z-index: 1; }
