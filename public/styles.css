@@ -298,8 +298,8 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 /* phones: the clasp sits right of the small "Since 1989" line, its word level with it;
    the case back sits below the intro text, right of the buttons */
 @media (max-width: 560px) {
-  .hero-bg .bg-clasp { --x: calc(100% - 52px); --y: 2.65rem; --w: 70vw; --r: -33deg; }
-  .hero-bg .bg-back { display: block; --x: 79%; --y: 62%; --w: 75vw; --r: -60deg; }
+  .hero-bg .bg-clasp { --x: calc(100% - 50px); --y: 3.7rem; --w: 70vw; --r: -12deg; }
+  .hero-bg .bg-back { display: block; --x: 50%; --y: 66.5%; --w: 75vw; --r: -60deg; }
 }
 /* wider phones put both buttons on one row, so no space is left below the text */
 @media (min-width: 420px) and (max-width: 560px) { .hero-bg .bg-back { display: none; } }
