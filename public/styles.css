@@ -260,12 +260,13 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .footer p { margin: 0; } .footer p a { color: #8fd0ff; }
 
 @media (max-width: 1180px) {
-  .nav { display: none; } .icons { margin-left: auto; }
+  .nav { display: none; } .nav + .icons { margin-left: auto; }
   .series-grid { grid-template-columns: repeat(3, 1fr); }
   .series-grid > .series-card, .series-grid > .series-card:nth-child(6) { grid-column: auto; }
 }
 @media (max-width: 860px) {
   .topbar { padding: 0 1rem; height: 56px; }
+  .icons { margin-right: -.5rem; } /* menu glyph lines up with the page edge */
   main { padding: 1rem 1rem 3rem; } .wrap { padding: 0 1rem; }
   .hero-in, .hero-in:has(.n4) { grid-template-columns: 1fr; min-height: 0; padding-top: 2.2rem; }
   /* phones: the banner stacks with no free space, so only the clasp shows, its word beside the buttons */
