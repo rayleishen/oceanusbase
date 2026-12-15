@@ -298,7 +298,7 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 /* phones: the clasp sits right of the small "Since 1989" line;
    the dial sits centred below the buttons */
 @media (max-width: 560px) {
-  .hero-bg .bg-clasp { --x: calc(100% - 46px); --y: 4.5rem; --w: 58vw; --r: -12deg; }
+  .hero-bg .bg-clasp { --x: calc(100% - 68px); --y: 4.5rem; --w: 58vw; --r: -12deg; }
   .hero-bg .bg-dial { display: block; --x: 50%; --y: 66.5%; --w: 100vw; --r: 8deg; }
 }
 @media (min-width: 420px) and (max-width: 560px) { .hero-bg .bg-dial { display: none; } }
