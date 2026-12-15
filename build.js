@@ -49,7 +49,7 @@ function fmtSize(v) {
   return [m[1], m[2], m[3]].map(n => String(Number((Number(n) * k).toFixed(2)))).join(' × ') + ' mm';
 }
 // Lug width (the band width where it meets the case), in mm: "22 mm".
-const fmtLug = v => { const m = String(v || '').match(/([\d.]+)\s*mm/i); return m ? `${Number(m[1])} mm` : ''; };
+const fmtLug = v => { if (/integrated/i.test(String(v || ''))) return 'Integrated'; const m = String(v || '').match(/([\d.]+)\s*mm/i); return m ? `${Number(m[1])} mm` : ''; };
 const fmtWeight = v => { const m = String(v || '').match(/([\d.]+)\s*g/i); return m ? `${Number(m[1])} g` : ''; };
 
 // "- OCW-S4000C-1AJF (Edo Kiriko)" -> { code, note }

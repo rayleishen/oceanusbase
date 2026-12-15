@@ -72,6 +72,7 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
 - **Lug width** shows under Weight (not on Vintage or Ladies watches). Put it
   in the header as `Lug width: 22 mm`. A reference with a different band gets
   its own inside its brackets: `- OCW-T2600L-1A (2023, Lug width 21 mm)`.
+  A watch with fixed lugs whose band cannot be changed gets `Lug width: Integrated`.
   Casio does not publish lug width, so the first values came from dealer
   listings (mostly Mastersintime) and are worth checking with a ruler.
 - Years are links too: clicking one lists every reference released that year,

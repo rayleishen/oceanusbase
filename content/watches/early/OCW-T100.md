@@ -5,6 +5,7 @@ Module: 5063
 Sort: 1
 Size: 45.2 × 42 × 10.3 mm
 Weight: 97 g
+Lug width: Integrated
 
 ## References
 
