@@ -5,6 +5,7 @@ After: OCW-S7000
 Module: 5728
 Size: 46.5 × 41.3 × 9.2 mm
 Weight: 79 g
+Lug width: 20 mm
 
 ## References
 

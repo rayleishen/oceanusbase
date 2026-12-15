@@ -48,6 +48,8 @@ function fmtSize(v) {
   const k = (m[4] || 'mm').toLowerCase() === 'cm' ? 10 : 1;
   return [m[1], m[2], m[3]].map(n => String(Number((Number(n) * k).toFixed(2)))).join(' × ') + ' mm';
 }
+// Lug width (the band width where it meets the case), in mm: "22 mm".
+const fmtLug = v => { const m = String(v || '').match(/([\d.]+)\s*mm/i); return m ? `${Number(m[1])} mm` : ''; };
 const fmtWeight = v => { const m = String(v || '').match(/([\d.]+)\s*g/i); return m ? `${Number(m[1])} g` : ''; };
 
 // "- OCW-S4000C-1AJF (Edo Kiriko)" -> { code, note }
@@ -55,17 +57,19 @@ function parseRefs(lines, file) {
   return lines.map(l => l.trim()).filter(Boolean).map(l => {
     const m = l.match(/^[-*]\s*(\S+)\s*(.*)$/);
     if (!m) { warnings.push(`${rel(file)}: ignored a line under References that doesn't start with "-": ${l}`); return null; }
-    let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '', size = '', weight = '';
+    let note = m[2].replace(/^\((.*)\)$/, '$1').replace(/^[–—:-]\s*/, '').trim(), module = '', size = '', weight = '', lug = '';
     // Optional own materials: "(2018, Band: Titanium)", also "Case:" and "Glass:" (content/materials.md).
     const own = {};
     note = note.replace(/(^|,)\s*(Case|Glass|Band)\s*:\s*([^,]+?)\s*(?=,|$)/gi, (all, lead, k, v) => { own[k.toLowerCase()] = v; return lead; });
     // Optional own size / weight (e.g. a leather-band version): "(2024, Size 47.5 × 42.8 × 9.5 mm, Weight 62 g)".
     note = note.replace(/(^|,)\s*Size:?\s*((?:[\d.]+\s*[×xX*]\s*[\d.]+\s*[×xX*]\s*)?[\d.]+\s*(?:mm|cm))\s*(?=,|$)/i, (all, lead, v) => { size = fmtSize(v); return lead; })
-      .replace(/(^|,)\s*Weight:?\s*([\d.]+\s*g)\s*(?=,|$)/i, (all, lead, v) => { weight = fmtWeight(v); return lead; });
+      .replace(/(^|,)\s*Weight:?\s*([\d.]+\s*g)\s*(?=,|$)/i, (all, lead, v) => { weight = fmtWeight(v); return lead; })
+      // Optional own lug width: "(2024, Lug width 22 mm)".
+      .replace(/(^|,)\s*Lug width:?\s*([\d.]+\s*mm)\s*(?=,|$)/i, (all, lead, v) => { lug = fmtLug(v); return lead; });
     // Optional own module inside the brackets: "(2004, Mod. 3731)" -> module 3731, note "2004".
     note = note.replace(/(^|,)\s*Mod(?:ule)?\.?\s*([\d?]+(?:\s*\/\s*[\d?]+)*)\s*(?=,|$)/i, (all, lead, num) => { module = num.replace(/\s+/g, ' '); return lead; })
       .replace(/(,\s*)+,/g, ',').replace(/^\s*,\s*|\s*,\s*$/g, '').trim();
-    return { code: m[1].replace(/[,;]$/, ''), note, module, size, weight, own };
+    return { code: m[1].replace(/[,;]$/, ''), note, module, size, weight, lug, own };
   }).filter(Boolean);
 }
 
@@ -137,12 +141,12 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const { fields, block } = parse(file);
     if (!fields.model) { errors.push(`${rel(file)}: the first line must be "Model: ..." (for example "Model: OCW-S7000")`); continue; }
     const name = f.replace(/\.md$/, '');
-    // "Size:" and "Weight:" at the top apply to every reference of the watch unless a reference has its own.
-    const mSize = fmtSize(fields.size), mWeight = fmtWeight(fields.weight);
+    // "Size:", "Weight:" and "Lug width:" at the top apply to every reference of the watch unless a reference has its own.
+    const mSize = fmtSize(fields.size), mWeight = fmtWeight(fields.weight), mLug = fmtLug(fields['lug width']);
     const refs = parseRefs(block('references').split('\n'), file).map(({ own, ...r }) => { const d = docFor(r.code);
       const mat = materials(fields.model, r.code, r.module || fields.module || '');
       for (const k of ['case', 'glass', 'band']) r[k] = own[k] || fields[k] || mat[k];
-      return { ...r, size: r.size || mSize, weight: r.weight || mWeight, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
+      return { ...r, size: r.size || mSize, weight: r.weight || mWeight, lug: r.lug || mLug, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,

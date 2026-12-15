@@ -69,6 +69,11 @@ First Manta with Bluetooth and hand-cut Edo Kiriko sapphire glass bezels.
   `- OCW-T2600L-1A (2023, Size 48.2 × 42.8 × 10.7 mm, Weight 56 g)`.
   When only the diameter is known, write it alone: `Size 37 mm`.
   Leave a line out when you do not know it: the page shows "—".
+- **Lug width** shows under Weight (not on Vintage or Ladies watches). Put it
+  in the header as `Lug width: 22 mm`. A reference with a different band gets
+  its own inside its brackets: `- OCW-T2600L-1A (2023, Lug width 21 mm)`.
+  Casio does not publish lug width, so the first values came from dealer
+  listings (mostly Mastersintime) and are worth checking with a ruler.
 - Years are links too: clicking one lists every reference released that year,
   by month. A reference without its own year isn't listed on any year page.
 - References are always listed in this order: model number first (the plain

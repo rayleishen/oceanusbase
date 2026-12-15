@@ -1,6 +1,7 @@
 Model: OCW-P500
 Year: June 2008
 Module: 5007
+Lug width: 22 mm
 
 ## References
 

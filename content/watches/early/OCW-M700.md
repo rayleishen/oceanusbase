@@ -1,6 +1,7 @@
 Model: OCW-M700
 Year: October 2006
 Module: 4749
+Lug width: 21 mm
 
 ## References
 

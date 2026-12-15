@@ -158,6 +158,8 @@ function renderBrowse(section = null) {
   $('#app').querySelectorAll('[data-layout]').forEach(b => b.onclick = () => { state.layout = b.dataset.layout; localStorage.setItem('layout', state.layout); renderBrowse(section); });
 }
 
+// Sections that do not show a Lug width row (Raymond, December 2026).
+const NO_LUG = ['vintage', 'ladies', 'pair'];
 // Case size / Weight on a series page: one value when every reference agrees, otherwise "See each reference".
 const sameOr = (refs, k, label) => {
   const vs = [...new Set(refs.map(r => r[k]).filter(Boolean))];
@@ -188,7 +190,7 @@ function renderModel(id) {
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
           ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'band', 'Band') + allOf(m.refs, 'glass', 'Glass')}
-          ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') : ''}
+          ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') + sameOr(m.refs, 'lug', 'Lug width') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
@@ -247,6 +249,7 @@ function renderRef(id, code) {
           <dt>Glass</dt><dd>${esc(r.glass) || '—'}</dd>
           <dt>Case size</dt><dd>${esc(r.size) || '—'}</dd>
           <dt>Weight</dt><dd>${esc(r.weight) || '—'}</dd>
+          ${NO_LUG.includes(m.line) ? '' : `<dt>Lug width</dt><dd>${esc(r.lug) || '—'}</dd>`}
         </dl>
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
@@ -528,6 +531,7 @@ function renderCompare(...codes) {
         <dt>Glass</dt><dd>${esc(x.r.glass) || '—'}</dd>
         <dt>Case size</dt><dd>${esc(x.r.size) || '—'}</dd>
         <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
+        <dt>Lug width</dt><dd>${esc(x.r.lug) || '—'}</dd>
       </dl>
     </div>` : '<div class="cmp-col empty-col"><p class="meta">Pick a reference above.</p></div>';
   const ph = ['First reference, e.g. OCW-S7000-1A', 'Second reference', 'Third reference (optional)'];

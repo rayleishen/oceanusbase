@@ -4,6 +4,7 @@ Year: April 2019
 Module: 5596
 Size: 49.5 × 41.4 × 10.7 mm
 Weight: 133 g
+Lug width: 20 mm
 
 ## References
 

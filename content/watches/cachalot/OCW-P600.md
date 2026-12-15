@@ -4,6 +4,7 @@ Module: 5131
 Sort: 60
 Size: 48.9 × 44.8 × 11.4 mm
 Weight: 102.5 g
+Lug width: 22 mm
 
 ## References
 
