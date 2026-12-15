@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oceanus Base</title>
+  <!-- Night mode: apply the saved choice before the page paints, so it never flashes white -->
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
   <link rel="stylesheet" href="/styles.css">
   <!-- Vercel Web Analytics. Pages are hash routes (#/watch/…), so each route change is sent as a page view here. -->
   <script>
@@ -25,6 +27,7 @@
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <div class="icons">
       <a href="#/search" class="icon" aria-label="Search" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <button type="button" class="icon" id="theme-btn" aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
       <a href="#/about" class="icon" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5"/></svg></a>
       <button type="button" class="icon" id="menu-btn" aria-label="Menu" title="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
@@ -45,5 +48,6 @@
   <script src="/placeholder.js"></script>
   <script src="/app.js"></script>
   <script src="/lightbox.js"></script>
+  <script src="/theme.js"></script>
 </body>
 </html>

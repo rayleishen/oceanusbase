@@ -336,3 +336,34 @@ body.lb-open { overflow: hidden; }
   .lb-img { max-width: 100vw; max-height: calc(100vh - 9rem); border-radius: 0; }
   .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
 }
+
+/* ---------- night mode (theme.js sets data-theme="dark" on <html>) ---------- */
+.icon svg .fill { fill: currentColor; stroke: none; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b131d; --panel: #131e2b; --ink: #e2e9f1; --muted: #93a4b8; --line: #243447;
+  --blue: #7ab4ff; --navy: #dbe6f2;
+}
+[data-theme="dark"] .icon svg .fill { transform: rotate(180deg); transform-origin: 12px 12px; }
+[data-theme="dark"] .topbar { background: #0f1823; }
+[data-theme="dark"] .icon:hover { background: #ffffff14; }
+[data-theme="dark"] .ph-wrap { background: radial-gradient(circle at 50% 40%, #223246, #162232); }
+[data-theme="dark"] .no-photo { background: #0b131dcc; }
+[data-theme="dark"] .list-head, [data-theme="dark"] .manuals th { background: #172434; }
+[data-theme="dark"] .list-row:hover, [data-theme="dark"] .stats a:hover { background: #1a293b; }
+[data-theme="dark"] .chip { background: #223246; }
+[data-theme="dark"] .notes, [data-theme="dark"] .intro-cols p { color: #c3cfdc; }
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: #0f1823; border-color: #33465c; }
+[data-theme="dark"] dialog { background: var(--panel); color: var(--ink); }
+[data-theme="dark"] .stats a { background: var(--panel); }
+[data-theme="dark"] .primary { background: #2d6fd6; border-color: #2d6fd6; }
+[data-theme="dark"] .filter.on, [data-theme="dark"] .toggle button.on { background: #2d6fd6; border-color: #2d6fd6; color: #fff; }
+[data-theme="dark"] .filter.on span { color: #d4e4fb; }
+[data-theme="dark"] .cmp-go .primary { background: #2d6fd6; border-color: #2d6fd6; }
+[data-theme="dark"] .hero-pic .hero-sec { color: #0a1f3c; } /* stays on the white photo card */
+[data-theme="dark"] .hero-pic.cutout .hero-sec { color: #d4e1ee; }
+[data-theme="dark"] .tile:hover { box-shadow: 0 6px 20px #0006; }
+[data-theme="dark"] .error, [data-theme="dark"] .danger { color: #ff8a7a; }
+[data-theme="dark"] .manual-missing { color: #5d6b7b; }
+[data-theme="dark"] .footer { background: #070d15; }
+[data-theme="dark"] .btn-light { color: #0a1f3c; }
