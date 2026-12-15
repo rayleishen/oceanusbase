@@ -3,6 +3,7 @@ Year: 2024
 Module: 5731
 Size: 47.5 × 43 × 11.7 mm
 Weight: 99 g
+Lug width: 20 mm
 
 ## References
 
