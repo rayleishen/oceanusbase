@@ -22,7 +22,8 @@ a { color: var(--blue); text-decoration: none; }
 /* Wordmark: Cinzel (SIL Open Font License, see fonts/Cinzel-OFL.txt), close in feel to the official logo but not the same */
 @font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
 .brand { display: inline-flex; align-items: baseline; gap: .55rem; color: var(--navy); white-space: nowrap; }
-.brand-word { font-family: "Cinzel", var(--serif); font-size: 1.35rem; letter-spacing: .14em; font-weight: 600; }
+/* flatter and tighter, closer to the official logo: letters squashed to 78% height, spacing pulled in */
+.brand-word { display: inline-block; font-family: "Cinzel", var(--serif); font-size: 1.5rem; letter-spacing: .05em; font-weight: 600; line-height: 1; transform: scaleY(.78); transform-origin: 50% 80%; }
 .brand-mark { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 .nav { display: flex; gap: 1.6rem; margin-left: auto; font-size: .86rem; letter-spacing: .03em; }
 .nav a { color: var(--navy); padding: .3rem 0; border-bottom: 1px solid transparent; white-space: nowrap; }
@@ -290,7 +291,7 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .manuals .nowrap { white-space: normal; } .manuals th, .manuals td { padding: .5rem .6rem; }
   .page-title { font-size: 1.9rem; }
   .topbar .brand { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.1; }
-  .brand-word { font-size: 1.12rem; letter-spacing: .12em; } .topbar .brand-mark { font-size: .6rem; letter-spacing: .3em; }
+  .brand-word { font-size: 1.25rem; letter-spacing: .04em; } .topbar .brand-mark { font-size: .6rem; letter-spacing: .3em; }
 }
 @media (min-width: 561px) and (max-width: 860px) {
   .hero-bg .bg-clasp { --x: 78%; --y: 40%; --w: 42vw; }
