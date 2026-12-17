@@ -12,6 +12,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cardName = m => (m.base_model || '').replace(/\s+Series$/, '');
 const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
+const headName = m => m.line === 'pair' ? family(m) : cardName(m);
 const state = {
   data: null, lines: [], models: [],
   // ?view=tiles or ?view=list in the URL wins, so both layouts can be linked side by side.
@@ -185,7 +186,7 @@ function renderModel(id) {
       <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
-        <h1>${esc(family(m))}</h1>
+        <h1>${esc(headName(m))}</h1>
         <dl>
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
@@ -239,7 +240,7 @@ function renderRef(id, code) {
   const gh = `https://github.com/${state.data.repo}`;
   const editUrl = `${gh}/edit/${state.data.branch}/${r.doc_file}`;
   $('#app').innerHTML = `
-    <a href="#/watch/${m.id}" class="back">← ${esc(family(m))}</a>
+    <a href="#/watch/${m.id}" class="back">← ${esc(headName(m))}</a>
     <article class="model-page line-${m.line}">
       <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(f))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
       <div class="facts">
