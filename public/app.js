@@ -10,6 +10,7 @@
 //   #/section/<line>   one section (Early Era, Manta, 3 Hands...) on its own page
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cardName = m => (m.base_model || '').replace(/\s+Series$/, '');
 const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
 const state = {
   data: null, lines: [], models: [],
@@ -105,7 +106,7 @@ function tiles(models) {
       ${img(cover(m), m.refs[0]?.code || m.base_model, m.line)}
       ${cover(m) ? '' : '<span class="no-photo">No photo yet</span>'}
       <div class="tile-body">
-        <div class="tile-title">${esc(family(m))}</div>
+        <div class="tile-title">${esc(cardName(m))}</div>
         <div class="meta">${yearLinks(yearOnly(m.year), true)}${m.module ? ` · Mod. ${modLinks(m.module, true)}` : ''}</div>
         <div class="meta">${m.refs.length} reference${m.refs.length === 1 ? '' : 's'}</div>
       </div>
@@ -120,7 +121,7 @@ function list(models) {
       <span class="year">${yearLinks(yearOnly(m.year), true) || '—'}</span>
       <span class="model">
         ${cover(m) ? `<img class="thumb" src="${esc(photoUrl(cover(m)))}" alt="">` : ''}
-        <span><strong>${esc(family(m))}</strong><br><span class="meta">${m.module ? `Module ${modLinks(m.module, true)}` : ''}</span></span>
+        <span><strong>${esc(cardName(m))}</strong><br><span class="meta">${m.module ? `Module ${modLinks(m.module, true)}` : ''}</span></span>
       </span>
       <span class="refs">${refChips(sortedRefs(m), 4) || '<span class="meta">None recorded</span>'}</span>
       <span class="notes">${esc(m.notes) || '<span class="meta">No notes yet</span>'}</span>
@@ -209,6 +210,12 @@ function renderModel(id) {
 
 // "(2018, Edo Kiriko)" or "(June 2009, ...)" -> date line, then the rest as a third line.
 const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { year: d, extra: note.slice(d.length).replace(/^\s*,?\s*/, '') }; };
+// Limited edition wording (Raymond, 2026-12-17): the site never shows the word "Limited".
+// "Worldwide Limited 500 pieces" shows as "Worldwide 500 pieces"; a bare "Limited edition" (count unknown) shows as "Yes" on the reference page.
+const LTD = /\s*(?:Worldwide Limited [\d,]+ pieces(?: \([^)]*\))?|Limited edition)\s*/i;
+const limitedValue = note => { const m = (note || '').match(LTD); return m ? (/^\s*Limited edition/i.test(m[0]) ? 'Yes' : m[0].trim().replace(/Limited\s+/i, '')) : 'No'; };
+const otherNote = extra => extra.replace(LTD, ' ').split(/,\s+|^\s*,|,\s*$/).map(x => x.trim()).filter(Boolean).join(', ');
+const showExtra = extra => extra.replace(/Worldwide Limited /gi, 'Worldwide ').split(/,\s+/).map(x => x.trim()).filter(x => x && !/^Limited edition$/i.test(x)).join(', ');
 // On a Pair page each watch shows the full date from its own Series (e.g. "May 2025"), keeping the pair's note ("Ladies").
 function pairRef(r) {
   const home = state.models.find(x => x.line !== 'pair' && x.refs.some(y => y.code === r.code));
@@ -220,7 +227,7 @@ function pairRef(r) {
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);
-  return `<div class="meta">${yearLinks(fullMonths(year), true) || '&nbsp;'}</div>${extra ? `<div class="meta ref-extra">${esc(extra)}</div>` : ''}`;
+  return `<div class="meta">${yearLinks(fullMonths(year), true) || '&nbsp;'}</div>${showExtra(extra) ? `<div class="meta ref-extra">${esc(showExtra(extra))}</div>` : ''}`;
 }
 
 // ---------- reference page ----------
@@ -239,9 +246,10 @@ function renderRef(id, code) {
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1 class="mono">${esc(r.code)}</h1>
         <dl>
-          <dt>Year</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
-          ${extra ? `<dt>Note</dt><dd>${esc(extra)}</dd>` : ''}
-          <dt>Model</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
+          <dt>Release</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
+          <dt>Limited Edition</dt><dd>${esc(limitedValue(extra))}</dd>
+          ${otherNote(extra) ? `<dt>Note</dt><dd>${esc(otherNote(extra))}</dd>` : ''}
+          <dt>Series</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
           <dt>Case and bezel</dt><dd>${esc(r.case) || '—'}</dd>
@@ -284,7 +292,7 @@ function refList(title, summary, items, empty, back = ['#/series', '← All seri
           <div class="mono">${esc(r.code)}</div>
           <div class="meta">${esc(family(m))} · ${sectionLink(m.line, true)}</div>
           <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
-          ${extra && splitNote(r.note).extra ? `<div class="meta ref-extra">${esc(splitNote(r.note).extra)}</div>` : ''}
+          ${extra && showExtra(splitNote(r.note).extra) ? `<div class="meta ref-extra">${esc(showExtra(splitNote(r.note).extra))}</div>` : ''}
         </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
 }
@@ -332,7 +340,7 @@ const card = (x, extra = false) => `
     <div class="mono">${esc(x.r.code)}</div>
     <div class="meta">${esc(family(x.m))}</div>
     <div class="meta">${yearLinks(fullMonths(x.d), true) || '—'}</div>
-    ${extra && splitNote(x.r.note).extra ? `<div class="meta ref-extra">${esc(splitNote(x.r.note).extra)}</div>` : ''}
+    ${extra && showExtra(splitNote(x.r.note).extra) ? `<div class="meta ref-extra">${esc(showExtra(splitNote(x.r.note).extra))}</div>` : ''}
   </a>`;
 // The picture for a section: its newest watch that has a photo.
 const lineCover = slug => { const ms = state.models.filter(m => m.line === slug && cover(m)); return ms.length ? ms[ms.length - 1] : state.models.find(m => inLine(m, slug) && cover(m)); };
@@ -523,7 +531,7 @@ function renderCompare(...codes) {
         <dt>Series</dt><dd><a href="#/watch/${x.m.id}">${esc(family(x.m))}</a></dd>
         <dt>Section</dt><dd>${sectionLink(x.m.line)}</dd>
         <dt>Release</dt><dd>${yearLinks(fullMonths(x.d)) || '—'}</dd>
-        <dt>Note</dt><dd>${esc(splitNote(x.r.note).extra) || '—'}</dd>
+        <dt>Limited Edition</dt><dd>${esc(limitedValue(splitNote(x.r.note).extra))}</dd>
         <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
         <dt>Case and bezel</dt><dd>${esc(x.r.case) || '—'}</dd>
