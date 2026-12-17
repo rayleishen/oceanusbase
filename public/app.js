@@ -249,7 +249,7 @@ function renderRef(id, code) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
           <dt>Limited Edition</dt><dd>${esc(limitedValue(extra))}</dd>
           ${otherNote(extra) ? `<dt>Note</dt><dd>${esc(otherNote(extra))}</dd>` : ''}
-          <dt>Series</dt><dd><a href="#/watch/${m.id}">${esc(family(m))}</a></dd>
+          <dt>Series</dt><dd><a href="#/watch/${m.id}">${esc(cardName(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
           <dt>Case and bezel</dt><dd>${esc(r.case) || '—'}</dd>
@@ -528,7 +528,7 @@ function renderCompare(...codes) {
       <a href="${refHref(x)}">${img(x.r.image, x.r.code, x.m.line, 'big')}</a>
       <h2 class="mono"><a href="${refHref(x)}">${esc(x.r.code)}</a></h2>
       <dl>
-        <dt>Series</dt><dd><a href="#/watch/${x.m.id}">${esc(family(x.m))}</a></dd>
+        <dt>Series</dt><dd><a href="#/watch/${x.m.id}">${esc(cardName(x.m))}</a></dd>
         <dt>Section</dt><dd>${sectionLink(x.m.line)}</dd>
         <dt>Release</dt><dd>${yearLinks(fullMonths(x.d)) || '—'}</dd>
         <dt>Limited Edition</dt><dd>${esc(limitedValue(splitNote(x.r.note).extra))}</dd>
