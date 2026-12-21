@@ -94,7 +94,10 @@ const isJ = r => (refKey(r.code)?.suf || '').includes('J');
 const releaseOrder = (a, b) => relKey(a) - relKey(b) || isJ(b) - isJ(a) || refOrder(a, b);
 // Pair entries keep their file order (the men's watch, then the ladies').
 // "Ref order: file" keeps the order the references are written in the file.
-const sortedRefs = m => m.line === 'pair' || m.ref_order === 'file' ? m.refs : [...m.refs].sort(m.ref_order === 'release' ? releaseOrder : refOrder);
+// "Ref order: j first" puts every J model before the rest, each group in the usual order.
+const jFirstOrder = (a, b) => isJ(b) - isJ(a) || refOrder(a, b);
+const REF_ORDERS = { release: releaseOrder, 'j first': jFirstOrder };
+const sortedRefs = m => m.line === 'pair' || m.ref_order === 'file' ? m.refs : [...m.refs].sort(REF_ORDERS[m.ref_order] || refOrder);
 
 function refChips(refs, max) {
   const shown = refs.slice(0, max).map(r => `<span class="chip mono">${esc(r.code)}</span>`).join('');

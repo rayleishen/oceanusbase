@@ -160,6 +160,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       // "Always after:" does the same, and also counts between different modules in a module-ordered line.
       after: fields['always after'] || fields.after || '', always_after: !!fields['always after'],
       // Optional "Ref order: release": references listed by release date (J models first within a date) instead of by code.
+      // "Ref order: j first": all J models first, then the rest, each by code. "Ref order: file": as written in the file.
       ref_order: (fields['ref order'] || '').trim().toLowerCase(),
       // Optional "Also in: three-hands": the watch is also listed under that line.
       also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
