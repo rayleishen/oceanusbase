@@ -67,6 +67,7 @@ button, .button, a.filter { font: inherit; cursor: pointer; border-radius: 8px; 
 .toggle button { border: 0; border-radius: 0; font-size: .9rem; }
 .toggle button.on { background: var(--navy); color: #fff; }
 .summary { margin: .8rem 0 0; }
+.second-block { margin-top: 3.5rem; }
 
 .group { margin-top: 2rem; }
 .group h2 { font-size: 1.15rem; margin: 0 0 .2rem; }

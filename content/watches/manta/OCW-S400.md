@@ -15,7 +15,7 @@ Lug width: 20 mm
 - OCW-S400A-5A (May 2025)
 - OCW-S400RA-2A (June 2025)
 - OCW-S400RA-3A (June 2025)
-- OCW-S400SG-2A (November 2024, Worldwide Limited 700 pieces)
+- OCW-S400SG-2A (November 2024, Oceanus 20th Anniversary, Worldwide Limited 700 pieces)
 - OCW-S400RL-8A (August 2026, Worldwide Limited 300 pieces, Weight 38 g)
 
 ## Notes

@@ -111,6 +111,13 @@ watch files, so there is nothing extra to keep up to date:
   "the Casio manuals").
 - **Limited Edition:** any reference whose note contains the word "Limited",
   e.g. `- OCW-S5000C-1A (2021, Worldwide Limited 1,500 pieces)`.
+- **Anniversary Models** (in the ☰ menu, under Limited Edition): any reference
+  whose note contains the word "Anniversary". Write it before the edition,
+  e.g. `- OCW-T6000SG-2A (November 2024, Oceanus 20th Anniversary, Worldwide Limited 500 pieces)`.
+  The reference page shows "Oceanus 20th Anniversary | Worldwide 500 pieces";
+  cards show each part on its own line. Do not repeat it in the description.
+  Baselworld works the same way, after the anniversary if there is one, e.g.
+  `- OCW-S5000S-2A (June 2019, Oceanus 15th Anniversary, Baselworld 2019, Worldwide Limited 200 pieces)`.
 
 ## Change an existing watch
 

@@ -7,7 +7,7 @@ Lug width: 20 mm
 
 ## References
 
-- OCW-SG1000ZE-1A (October 2024, Worldwide Limited 350 pieces)
+- OCW-SG1000ZE-1A (October 2024, Casio 50th Anniversary, Worldwide Limited 350 pieces)
 - OCW-SG1000CN-1A (November 2025, Worldwide Limited 600 pieces)
 - OCW-SG1000MC-1A (November 2026, Worldwide Limited 300 pieces, Weight 100 g)
 

@@ -1,7 +1,7 @@
 // Oceanus Base front end: vanilla JS, read-only, data from /data/catalog.json
 // (built from content/ by build.js).
 //   #/            home page
-//   #/series      browse (list or tiles); #/search, #/modules, #/manuals, #/releases, #/limited,
+//   #/series      browse (list or tiles); #/search, #/modules, #/manuals, #/releases, #/limited, #/anniversary,
 //   #/compare/<code>/<code>[/<code>], #/about   pages behind the top menu
 //   #/watch/<line>/<file>   watch page
 //   #/ref/<line>/<file>/<code>   one reference
@@ -215,8 +215,17 @@ const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { ye
 // "Worldwide Limited 500 pieces" shows as "Worldwide 500 pieces"; a bare "Limited edition" (count unknown) shows as "Yes" on the reference page.
 const LTD = /\s*(?:Worldwide Limited [\d,]+ pieces(?: \([^)]*\))?|Limited edition)\s*/i;
 const limitedValue = note => { const m = (note || '').match(LTD); return m ? (/^\s*Limited edition/i.test(m[0]) ? 'Yes' : m[0].trim().replace(/Limited\s+/i, '')) : 'No'; };
-const otherNote = extra => extra.replace(LTD, ' ').split(/,\s+|^\s*,|,\s*$/).map(x => x.trim()).filter(Boolean).join(', ');
+// Anniversary and Baselworld wording in a note goes before the edition: "Oceanus 15th Anniversary | Baselworld 2019 | Worldwide 200 pieces".
+const TAG = /(?:^|,\s*)([^,]*\b(?:Anniversary|Baselworld)\b[^,]*)/gi;
+const tagsOf = extra => [...extra.matchAll(TAG)].map(m => m[1].trim());
+const noTags = extra => extra.replace(TAG, '').replace(/^\s*,\s*/, '');
+const isAnniversary = r => /\bAnniversary\b/i.test(r.note || '');
+const editionValue = extra => { const t = tagsOf(extra), l = limitedValue(extra); return t.length ? [...t, l === 'No' ? '' : l].filter(Boolean).join(' | ') : l; };
+const otherNote = extra => noTags(extra).replace(LTD, ' ').split(/,\s+|^\s*,|,\s*$/).map(x => x.trim()).filter(Boolean).join(', ');
 const showExtra = extra => extra.replace(/Worldwide Limited /gi, 'Worldwide ').split(/,\s+/).map(x => x.trim()).filter(x => x && !/^Limited edition$/i.test(x)).join(', ');
+// The same wording under a card: each part on a line of its own.
+const extraLines = extra => [...tagsOf(extra), showExtra(noTags(extra))]
+  .filter(Boolean).map(t => `<div class="meta ref-extra">${esc(t)}</div>`).join('');
 // On a Pair page each watch shows the full date from its own Series (e.g. "May 2025"), keeping the pair's note ("Ladies").
 function pairRef(r) {
   const home = state.models.find(x => x.line !== 'pair' && x.refs.some(y => y.code === r.code));
@@ -228,7 +237,7 @@ function pairRef(r) {
 function refLines(r) {
   if (!r.note) return '';
   const { year, extra } = splitNote(r.note);
-  return `<div class="meta">${yearLinks(fullMonths(year), true) || '&nbsp;'}</div>${showExtra(extra) ? `<div class="meta ref-extra">${esc(showExtra(extra))}</div>` : ''}`;
+  return `<div class="meta">${yearLinks(fullMonths(year), true) || '&nbsp;'}</div>${extraLines(extra)}`;
 }
 
 // ---------- reference page ----------
@@ -248,7 +257,7 @@ function renderRef(id, code) {
         <h1 class="mono">${esc(r.code)}</h1>
         <dl>
           <dt>Release</dt><dd>${yearLinks(fullMonths(year)) || '—'}</dd>
-          <dt>Limited Edition</dt><dd>${esc(limitedValue(extra))}</dd>
+          <dt>Limited Edition</dt><dd>${esc(editionValue(extra))}</dd>
           ${otherNote(extra) ? `<dt>Note</dt><dd>${esc(otherNote(extra))}</dd>` : ''}
           <dt>Series</dt><dd><a href="#/watch/${m.id}">${esc(cardName(m))}</a></dd>
           <dt>Module</dt><dd>${modLinks(r.module || m.module) || '—'}</dd>
@@ -280,6 +289,15 @@ function allRefs() {
   }
   return out;
 }
+// A reference card with its series and section; extra adds the anniversary and edition lines.
+const refCard = ({ m, r, d }, extra) => `
+  <a class="ref-card line-${m.line}" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
+    ${img(r.image, r.code, m.line)}
+    <div class="mono">${esc(r.code)}</div>
+    <div class="meta">${esc(family(m))} · ${sectionLink(m.line, true)}</div>
+    <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
+    ${extra ? extraLines(splitNote(r.note).extra) : ''}
+  </a>`;
 function refList(title, summary, items, empty, back = ['#/series', '← All series']) {
   const extra = back[2];
   $('#app').innerHTML = `
@@ -287,14 +305,7 @@ function refList(title, summary, items, empty, back = ['#/series', '← All seri
     <h1 class="page-title">${esc(title)}${back[3] ? ` <span class="title-manual">Manual: ${back[3]}</span>` : ''}</h1>
     <p class="meta summary">${esc(summary)}</p>
     <div class="ref-grid">
-      ${items.map(({ m, r, d }) => `
-        <a class="ref-card line-${m.line}" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
-          ${img(r.image, r.code, m.line)}
-          <div class="mono">${esc(r.code)}</div>
-          <div class="meta">${esc(family(m))} · ${sectionLink(m.line, true)}</div>
-          <div class="meta">${yearLinks(fullMonths(d), true) || '—'}</div>
-          ${extra && showExtra(splitNote(r.note).extra) ? `<div class="meta ref-extra">${esc(showExtra(splitNote(r.note).extra))}</div>` : ''}
-        </a>`).join('') || `<p class="meta">${esc(empty)}</p>`}
+      ${items.map(x => refCard(x, extra)).join('') || `<p class="meta">${esc(empty)}</p>`}
     </div>`;
 }
 const byCode = (a, b) => refOrder(a.r, b.r);
@@ -311,12 +322,17 @@ function renderYear(y) {
 
 // ---------- top menu ----------
 const NAV = [['search', 'Search'], ['series', 'Series'], ['modules', 'Module'], ['manuals', 'Manual'], ['releases', 'Release'], ['limited', 'Limited Edition'], ['compare', 'Compare'], ['about', 'About']];
+// The ☰ menu also has Anniversary Models, right under Limited Edition (Raymond, 2026-12-21: not in the top menu).
+const DRAWER_NAV = NAV.flatMap(n => n[0] === 'limited' ? [n, ['anniversary', 'Anniversary Models']] : [n]);
 // Which menu item a page belongs to (a section page is under Series, a year page under Release...).
 const NAV_OF = { section: 'series', watch: 'series', ref: 'series', module: 'modules', year: 'releases' };
 function setNav(page) {
   const on = NAV_OF[page] || page;
-  const links = NAV.map(([k, label]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}">${esc(label)}</a>`).join('');
-  ['#nav', '#drawer-nav', '#footer-nav'].forEach(s => { const el = $(s); if (el) el.innerHTML = links; });
+  const links = (items, cur) => items.map(([k, label]) => `<a href="#/${k}" class="${k === cur ? 'on' : ''}">${esc(label)}</a>`).join('');
+  const put = (s, html) => { const el = $(s); if (el) el.innerHTML = html; };
+  // Anniversary Models is the Limited Edition page in another order, so the top menu marks Limited Edition.
+  const top = links(NAV, on === 'anniversary' ? 'limited' : on);
+  put('#nav', top); put('#footer-nav', top); put('#drawer-nav', links(DRAWER_NAV, on));
   document.body.dataset.page = page || 'home';
   openDrawer(false);
 }
@@ -341,7 +357,7 @@ const card = (x, extra = false) => `
     <div class="mono">${esc(x.r.code)}</div>
     <div class="meta">${esc(family(x.m))}</div>
     <div class="meta">${yearLinks(fullMonths(x.d), true) || '—'}</div>
-    ${extra && showExtra(splitNote(x.r.note).extra) ? `<div class="meta ref-extra">${esc(showExtra(splitNote(x.r.note).extra))}</div>` : ''}
+    ${extra ? extraLines(splitNote(x.r.note).extra) : ''}
   </a>`;
 // The picture for a section: its newest watch that has a photo.
 const lineCover = slug => { const ms = state.models.filter(m => m.line === slug && cover(m)); return ms.length ? ms[ms.length - 1] : state.models.find(m => inLine(m, slug) && cover(m)); };
@@ -513,9 +529,26 @@ function renderReleases() {
 // Limited Edition page order (Raymond, 2026-12-10): Early Era, Classic, Manta, GPS, then the other sections; model number within each.
 const LIMITED_ORDER = ['early', 'classic', 'manta', 'gps'];
 const limitedRank = slug => { const i = LIMITED_ORDER.indexOf(slug); return i >= 0 ? i : 10 + state.lines.findIndex(l => l.slug === slug); };
-function renderLimited() {
-  const items = allRefs().filter(x => isLimited(x.r)).sort((a, b) => limitedRank(a.m.line) - limitedRank(b.m.line) || byCode(a, b));
-  refList('Limited Edition', `${refCount(items.length)} marked limited, by section and model number`, items, 'None recorded.', ['#/', '← Home', true]);
+// One page, two blocks: #/limited shows Limited Edition first, #/anniversary shows Anniversary Models first (Raymond, 2026-12-21).
+// Anniversary Models are listed by release date, oldest first; an undated reference uses the year of its series.
+function renderLimited(anniversaryFirst = false) {
+  const refs = allRefs();
+  const limited = refs.filter(x => isLimited(x.r)).sort((a, b) => limitedRank(a.m.line) - limitedRank(b.m.line) || byCode(a, b));
+  const yearOf = x => x.year || Number((String(x.m.year).match(/\d{4}/) || [9999])[0]);
+  const anniversary = refs.filter(x => isAnniversary(x.r)).sort((a, b) => yearOf(a) - yearOf(b) || a.month - b.month || byCode(a, b));
+  const blocks = [
+    ['Limited Edition', `${refCount(limited.length)} marked limited, by section and model number`, limited],
+    ['Anniversary Models', `${refCount(anniversary.length)}, by year`, anniversary],
+  ];
+  if (anniversaryFirst) blocks.reverse();
+  $('#app').innerHTML = `
+    <a href="#/" class="back">← Home</a>
+    ${blocks.map(([title, summary, items], i) => `
+      <section class="${i ? 'second-block' : ''}">
+        <h${i + 1} class="page-title">${title}</h${i + 1}>
+        <p class="meta summary">${summary}</p>
+        <div class="ref-grid">${items.map(x => refCard(x, true)).join('') || '<p class="meta">None recorded.</p>'}</div>
+      </section>`).join('')}`;
 }
 
 // ---------- compare ----------
@@ -532,7 +565,7 @@ function renderCompare(...codes) {
         <dt>Series</dt><dd><a href="#/watch/${x.m.id}">${esc(cardName(x.m))}</a></dd>
         <dt>Section</dt><dd>${sectionLink(x.m.line)}</dd>
         <dt>Release</dt><dd>${yearLinks(fullMonths(x.d)) || '—'}</dd>
-        <dt>Limited Edition</dt><dd>${esc(limitedValue(splitNote(x.r.note).extra))}</dd>
+        <dt>Limited Edition</dt><dd>${esc(editionValue(splitNote(x.r.note).extra))}</dd>
         <dt>Module</dt><dd>${modLinks(x.r.module || x.m.module) || '—'}</dd>
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
         <dt>Case and bezel</dt><dd>${esc(x.r.case) || '—'}</dd>
@@ -609,6 +642,7 @@ function route() {
   if (page === 'manuals') return renderManuals();
   if (page === 'releases') return renderReleases();
   if (page === 'limited') return renderLimited();
+  if (page === 'anniversary') return renderLimited(true);
   if (page === 'compare') return renderCompare(line, name, code);
   if (page === 'about') return renderAbout();
   if (page === 'ref') return renderRef(`${line}/${name}`, code);
