@@ -168,7 +168,7 @@ const sameOr = (refs, k, label) => {
   if (!vs.length) return '';
   return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : 'See each reference'}</dd>`;
 };
-// Case and bezel / Glass / Band on a series page: every value the references use, e.g. "Titanium/Leather" (Titanium first, Leather last).
+// Case and bezel / Crystal / Band on a series page: every value the references use, e.g. "Titanium/Leather" (Titanium first, Leather last).
 const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather'];
 const allOf = (refs, k, label) => {
   const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
@@ -191,7 +191,7 @@ function renderModel(id) {
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
           ${modules(m.module).length ? `<dt>Manual</dt><dd>${manualLinks(m.module)}</dd>` : ''}
-          ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'band', 'Band') + allOf(m.refs, 'glass', 'Glass')}
+          ${allOf(m.refs, 'case', 'Case and bezel') + allOf(m.refs, 'band', 'Band') + allOf(m.refs, 'glass', 'Crystal')}
           ${m.line !== 'pair' ? sameOr(m.refs, 'size', 'Case size') + sameOr(m.refs, 'weight', 'Weight') + sameOr(m.refs, 'lug', 'Lug width') : ''}
           <dt>References</dt><dd>${m.refs.length}</dd>
         </dl>
@@ -255,7 +255,7 @@ function renderRef(id, code) {
           ${modules(r.module || m.module).length ? `<dt>Manual</dt><dd>${manualLinks(r.module || m.module)}</dd>` : ''}
           <dt>Case and bezel</dt><dd>${esc(r.case) || '—'}</dd>
           <dt>Band</dt><dd>${esc(r.band) || '—'}</dd>
-          <dt>Glass</dt><dd>${esc(r.glass) || '—'}</dd>
+          <dt>Crystal</dt><dd>${esc(r.glass) || '—'}</dd>
           <dt>Case size</dt><dd>${esc(r.size) || '—'}</dd>
           <dt>Weight</dt><dd>${esc(r.weight) || '—'}</dd>
           ${NO_LUG.includes(m.line) ? '' : `<dt>Lug width</dt><dd>${esc(r.lug) || '—'}</dd>`}
@@ -537,7 +537,7 @@ function renderCompare(...codes) {
         ${modules(x.r.module || x.m.module).length ? `<dt>Manual</dt><dd>${manualLinks(x.r.module || x.m.module)}</dd>` : ''}
         <dt>Case and bezel</dt><dd>${esc(x.r.case) || '—'}</dd>
         <dt>Band</dt><dd>${esc(x.r.band) || '—'}</dd>
-        <dt>Glass</dt><dd>${esc(x.r.glass) || '—'}</dd>
+        <dt>Crystal</dt><dd>${esc(x.r.glass) || '—'}</dd>
         <dt>Case size</dt><dd>${esc(x.r.size) || '—'}</dd>
         <dt>Weight</dt><dd>${esc(x.r.weight) || '—'}</dd>
         <dt>Lug width</dt><dd>${esc(x.r.lug) || '—'}</dd>
