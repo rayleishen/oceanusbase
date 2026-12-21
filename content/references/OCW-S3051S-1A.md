@@ -1,2 +1,1 @@
-Oceanus 10th Anniversary Edition
-Baselworld 2014
+Oceanus 10th Anniversary | Baselworld 2014

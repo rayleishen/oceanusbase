@@ -1,2 +1,1 @@
-Oceanus 15th Anniversary Edition
-Baselworld 2019
+Oceanus 15th Anniversary | Baselworld 2019

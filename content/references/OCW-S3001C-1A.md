@@ -1,1 +1,1 @@
-Oceanus 10th Anniversary Edition
+Oceanus 10th Anniversary
