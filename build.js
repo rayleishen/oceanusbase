@@ -157,7 +157,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       module: fields.module || '',
       sort: Number(fields.sort) || 50,
       // Optional "After: <watch file name>": list this watch right after that one in its line, whatever the years.
-      after: fields.after || '',
+      // "Always after:" does the same, and also counts between different modules in a module-ordered line.
+      after: fields['always after'] || fields.after || '', always_after: !!fields['always after'],
       // Optional "Ref order: release": references listed by release date (J models first within a date) instead of by code.
       ref_order: (fields['ref order'] || '').trim().toLowerCase(),
       // Optional "Also in: three-hands": the watch is also listed under that line.
@@ -218,11 +219,11 @@ for (const slug of byModule) {
   slots.forEach((i, k) => { models[i] = sorted[k]; });
 }
 // Repeated a few times so chains (A after B, B after C) settle whatever order they are read in.
-// In a module-ordered line an "After:" only counts between two watches with the same module.
+// In a module-ordered line an "After:" only counts between two watches with the same module ("Always after:" is the exception).
 for (let pass = 0; pass < 5; pass++) for (const m of models.filter(m => m.after)) {
   const target = models.find(t => t.id === `${m.line}/${m.after}` || t.base_model === m.after);
   if (!target) { if (pass === 0) warnings.push(`${m.file}: "After: ${m.after}" doesn't match a watch file in the same line, so it was ignored`); continue; }
-  if (byModule.has(m.line) && modNum(target) !== modNum(m)) continue;
+  if (byModule.has(m.line) && !m.always_after && modNum(target) !== modNum(m)) continue;
   models.splice(models.indexOf(m), 1);
   models.splice(models.indexOf(target) + 1, 0, m);
 }
