@@ -215,12 +215,12 @@ const splitNote = note => { const d = (note.match(DATE) || [''])[0]; return { ye
 // "Worldwide Limited 500 pieces" shows as "Worldwide 500 pieces"; a bare "Limited edition" (count unknown) shows as "Yes" on the reference page.
 const LTD = /\s*(?:Worldwide Limited [\d,]+ pieces(?: \([^)]*\))?|Limited edition)\s*/i;
 const limitedValue = note => { const m = (note || '').match(LTD); return m ? (/^\s*Limited edition/i.test(m[0]) ? 'Yes' : m[0].trim().replace(/Limited\s+/i, '')) : 'No'; };
-// Anniversary and Baselworld wording in a note goes before the edition: "Oceanus 15th Anniversary | Baselworld 2019 | Worldwide 200 pieces".
-const TAG = /(?:^|,\s*)([^,]*\b(?:Anniversary|Baselworld)\b[^,]*)/gi;
+// Anniversary, Baselworld and FIFA World Cup wording in a note goes before the edition: "Oceanus 15th Anniversary | Baselworld 2019 | Worldwide 200 pieces".
+const TAG = /(?:^|,\s*)([^,]*\b(?:Anniversary|Baselworld|World Cup)\b[^,]*)/gi;
 const tagsOf = extra => [...extra.matchAll(TAG)].map(m => m[1].trim());
 const noTags = extra => extra.replace(TAG, '').replace(/^\s*,\s*/, '');
 const isAnniversary = r => /\bAnniversary\b/i.test(r.note || '');
-const editionValue = extra => { const t = tagsOf(extra), l = limitedValue(extra); return t.length ? [...t, l === 'No' ? '' : l].filter(Boolean).join(' | ') : l; };
+const editionValue = extra => { const t = tagsOf(extra), l = limitedValue(extra); return t.length ? [...t, /^(No|Yes)$/.test(l) ? '' : l].filter(Boolean).join(' | ') : l; };
 const otherNote = extra => noTags(extra).replace(LTD, ' ').split(/,\s+|^\s*,|,\s*$/).map(x => x.trim()).filter(Boolean).join(', ');
 const showExtra = extra => extra.replace(/Worldwide Limited /gi, 'Worldwide ').split(/,\s+/).map(x => x.trim()).filter(x => x && !/^Limited edition$/i.test(x)).join(', ');
 // The same wording under a card: each part on a line of its own.

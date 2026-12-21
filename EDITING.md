@@ -116,8 +116,9 @@ watch files, so there is nothing extra to keep up to date:
   e.g. `- OCW-T6000SG-2A (November 2024, Oceanus 20th Anniversary, Worldwide Limited 500 pieces)`.
   The reference page shows "Oceanus 20th Anniversary | Worldwide 500 pieces";
   cards show each part on its own line. Do not repeat it in the description.
-  Baselworld works the same way, after the anniversary if there is one, e.g.
+  Baselworld and FIFA World Cup work the same way, after the anniversary if there is one, e.g.
   `- OCW-S5000S-2A (June 2019, Oceanus 15th Anniversary, Baselworld 2019, Worldwide Limited 200 pieces)`.
+  If the count is unknown, write `Limited edition` instead, so it still appears in the Limited Edition list.
 
 ## Change an existing watch
 
