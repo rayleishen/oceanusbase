@@ -2,7 +2,7 @@ Model: OCW-T100
 Also in: three-hands
 Year: February 2009
 Module: 5063
-After: OCW-T600-T601
+After: OCW-T400
 Sort: 1
 Size: 45.2 × 42 × 10.3 mm
 Weight: 97 g
