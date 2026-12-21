@@ -147,6 +147,10 @@ whatever its year, use a negative number such as `Sort: -1`.
 To place a watch right after another one whatever the years, add a line such as
 `After: OCW-T2600-T2610` (the other watch's file name, without `.md`).
 
+Classic and Manta are different: they are listed by module number, lowest first, because
+their `_line.md` has the line `Model order: module`. Watches with the same module stay
+oldest first, and there `After:` still works; between different modules it is ignored.
+
 To show a watch in a second line as well (for example the 3 Hands section), add a
 line such as `Also in: three-hands` under `Model:`. The watch stays in its own line too.
 

@@ -132,7 +132,9 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
   if (fs.existsSync(aboutFile)) {
     const { fields, sections } = parse(aboutFile);
     line = { slug: dir.name, name: fields.name || dir.name, full_name: fields['full name'] || fields.name || dir.name,
-      era: fields.era || '', description: (sections._intro || []).join(' ').trim(), order: Number(fields.order) || 99 };
+      era: fields.era || '', description: (sections._intro || []).join(' ').trim(), order: Number(fields.order) || 99,
+      // Optional "Model order: module": watches listed by module number (lowest first) instead of by release date.
+      model_order: (fields['model order'] || '').trim().toLowerCase() };
   }
   lines.push(line);
 
@@ -207,10 +209,20 @@ const dateKey = y => { const n = firstYear(y), m = String(y).match(/([A-Za-z]+)\
   return n * 100 + (m && Number(m[2]) === n ? MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1 : 0); };
 models.sort((a, b) => dateKey(a.year) - dateKey(b.year) || a.sort - b.sort || refYear(a) - refYear(b)
   || a.base_model.localeCompare(b.base_model, undefined, { numeric: true }));
+// Lines with "Model order: module": lowest module number first (release date order is kept within one module).
+const byModule = new Set(lines.filter(l => l.model_order === 'module').map(l => l.slug));
+const modNum = m => Number((String(m.module).match(/\d+/) || [])[0]) || 99999;
+for (const slug of byModule) {
+  const slots = models.map((m, i) => (m.line === slug ? i : -1)).filter(i => i >= 0);
+  const sorted = slots.map(i => models[i]).sort((a, b) => modNum(a) - modNum(b));
+  slots.forEach((i, k) => { models[i] = sorted[k]; });
+}
 // Repeated a few times so chains (A after B, B after C) settle whatever order they are read in.
+// In a module-ordered line an "After:" only counts between two watches with the same module.
 for (let pass = 0; pass < 5; pass++) for (const m of models.filter(m => m.after)) {
   const target = models.find(t => t.id === `${m.line}/${m.after}` || t.base_model === m.after);
   if (!target) { if (pass === 0) warnings.push(`${m.file}: "After: ${m.after}" doesn't match a watch file in the same line, so it was ignored`); continue; }
+  if (byModule.has(m.line) && modNum(target) !== modNum(m)) continue;
   models.splice(models.indexOf(m), 1);
   models.splice(models.indexOf(target) + 1, 0, m);
 }
