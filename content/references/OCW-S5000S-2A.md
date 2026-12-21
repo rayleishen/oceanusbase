@@ -1,2 +1,2 @@
-Oceanus 15th Anniversary Model.
+Oceanus 15th Anniversary Edition
 Baselworld 2019

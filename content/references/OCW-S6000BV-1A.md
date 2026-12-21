@@ -1,1 +1,1 @@
-Oceanus 20th Anniversary Model.
+Oceanus 20th Anniversary Edition
