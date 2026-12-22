@@ -20,7 +20,7 @@ always the last one.
 - manta: OCW-S1200P-7A
 - cachalot: OCW-P1000-7A
 - gps:
-- three-hands: OCW-T150-2A
+- three-hands: OCW-S400-3A
 - ladies: OCW-S340-7A
 - vintage: OC-104D-7A
 - pair: OCW-S3400-1A-OCW-S340-1A
