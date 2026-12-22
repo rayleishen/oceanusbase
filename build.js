@@ -109,6 +109,11 @@ if (fs.existsSync(PHOTOS)) {
   }
 }
 const used = new Set();
+// High resolution versions: content/photos/large/<same name>. Shown on the detail pages, the photo
+// viewer and Compare; lists and cards keep using the small file so they stay quick to load.
+const LARGE = path.join(PHOTOS, 'large');
+const large = {};
+if (fs.existsSync(LARGE)) for (const f of fs.readdirSync(LARGE)) if (IMAGE.test(f)) large[f.replace(IMAGE, '').toUpperCase()] = f;
 // Optional description for one reference: content/references/<CODE>.md (plain text).
 const refDocs = {};
 if (fs.existsSync(REFDOCS)) {
@@ -279,8 +284,16 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of used) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
 if (homeCuts.size) fs.mkdirSync(path.join(OUT, 'photos', 'home'), { recursive: true });
 for (const f of homeCuts) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
+// Small file name -> large file, for photos that are in use.
+const largePhotos = {};
+for (const f of used) {
+  const big = large[f.replace(IMAGE, '').toUpperCase()];
+  if (big) largePhotos[f] = `large/${big}`;
+}
+if (Object.keys(largePhotos).length) fs.mkdirSync(path.join(OUT, 'photos', 'large'), { recursive: true });
+for (const f of Object.values(largePhotos)) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
 fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
-  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, home,
+  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, home, large_photos: largePhotos,
 }));
 console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.refs.length, 0)} references, ${used.size} photos.`);
 

@@ -53,8 +53,10 @@ const yearLinks = (text, nested = false) => esc(text).replace(/\b(\d{4})(\s*[–
 });
 const MONTH_NUM = d => { const m = d.match(new RegExp(`^${MONTH}`, 'i')); return m ? FULL.findIndex(f => f.toLowerCase().startsWith(m[0].replace('.', '').toLowerCase().slice(0, 3))) + 1 : 0; };
 const photoUrl = f => '/photos/' + String(f).split('/').map(encodeURIComponent).join('/');
+// The big pictures on detail and Compare pages use the high resolution file when there is one.
+const largeOf = f => (state.data && state.data.large_photos && state.data.large_photos[f]) || f;
 const img = (file, code, line, cls = '') => file
-  ? `<img class="photo ${cls}" src="${esc(photoUrl(file))}" alt="${esc(code)}" loading="lazy">`
+  ? `<img class="photo ${cls}" src="${esc(photoUrl(cls.includes('big') ? largeOf(file) : file))}" alt="${esc(code)}" loading="lazy">`
   : `<div class="ph-wrap ${cls}">${watchPlaceholder(code, line)}</div>`;
 const cover = m => m.image || m.refs.find(r => r.image)?.image || null;
 // A watch belongs to its own line and to any listed under "Also in:".
@@ -254,7 +256,7 @@ function renderRef(id, code) {
   $('#app').innerHTML = `
     <a href="#/watch/${m.id}" class="back">← ${esc(headName(m))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(f))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
+      <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(largeOf(f)))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1 class="mono">${esc(r.code)}</h1>
