@@ -394,6 +394,10 @@ function renderHome() {
   const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug))).sort((a, b) => rank(a.slug) - rank(b.slug));
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   const first = Math.min(...refs.map(x => x.year).filter(Boolean));
+  // Anniversary Models: a box after Limited Edition and a last card after Pair Models (Raymond, 2026-12-21); photo from content/home.md.
+  const anniversary = refs.filter(x => isAnniversary(x.r)), annivYears = anniversary.map(x => x.year).filter(Boolean);
+  const cards = sections.map(l => { const m = lineCover(l.slug); return { slug: l.slug, href: `#/section/${l.slug}`, title: l.full_name, meta: `${l.era}${l.era ? ' · ' : ''}${count(l.slug)} families`, pic: conf.covers[l.slug] || (m && cover(m)) }; });
+  if (anniversary.length) cards.push({ slug: 'anniversary', href: '#/anniversary', title: 'Anniversary Models', meta: `${annivYears.length ? `${Math.min(...annivYears)}–${Math.max(...annivYears)} · ` : ''}${refCount(anniversary.length)}`, pic: conf.covers.anniversary || (anniversary.find(x => x.r.image) || { r: {} }).r.image });
   $('#app').innerHTML = `
     <section class="hero-band">
       <div class="hero-bg" aria-hidden="true">
@@ -421,6 +425,7 @@ function renderHome() {
       <a href="#/search"><b>${refs.length}</b><span>references</span></a>
       <a href="#/modules"><b>${moduleIndex().length}</b><span>modules</span></a>
       <a href="#/limited"><b>${limited.length}</b><span>limited editions</span></a>
+      <a href="#/anniversary"><b>${anniversary.length}</b><span>anniversary models</span></a>
       <a href="#/releases"><b>${new Set(refs.map(x => x.year).filter(Boolean)).size}</b><span>years of releases</span></a>
     </section>
 
@@ -436,15 +441,15 @@ function renderHome() {
     <section class="sea-band">
       <div class="wrap">
         <h2 class="serif-title light">The series</h2>
-        <div class="series-grid">${sections.map(l => { const m = lineCover(l.slug), pic = conf.covers[l.slug] || (m && cover(m)); return `
-          <a class="series-card line-${l.slug}" href="#/section/${l.slug}">
-            <div class="series-pic">${pic ? `<img src="${esc(photoUrl(pic))}" alt="" loading="lazy">` : ''}</div>
+        <div class="series-grid">${cards.map(c => `
+          <a class="series-card line-${c.slug}" href="${c.href}">
+            <div class="series-pic">${c.pic ? `<img src="${esc(photoUrl(c.pic))}" alt="" loading="lazy">` : ''}</div>
             <div class="series-body">
-              <h3>${esc(l.full_name)}</h3>
-              <p class="meta">${esc(l.era)}${l.era ? ' · ' : ''}${count(l.slug)} families</p>
+              <h3>${esc(c.title)}</h3>
+              <p class="meta">${esc(c.meta)}</p>
               <span class="more">Explore <span class="arrow">→</span></span>
             </div>
-          </a>`; }).join('')}</div>
+          </a>`).join('')}</div>
       </div>
     </section>
 

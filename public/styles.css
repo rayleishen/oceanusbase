@@ -14,7 +14,7 @@ a { color: var(--blue); text-decoration: none; }
 .meta { color: var(--muted); font-size: .88rem; }
 .small { font-size: .8rem; }
 .line-early { --accent: var(--early); } .line-three-hands { --accent: var(--three-hands); } .line-classic { --accent: var(--classic); } .line-manta { --accent: var(--manta); } .line-gps { --accent: var(--gps); }
-.line-cachalot { --accent: var(--cachalot); } .line-ladies { --accent: var(--ladies); } .line-pair { --accent: var(--pair); }
+.line-cachalot { --accent: var(--cachalot); } .line-ladies { --accent: var(--ladies); } .line-pair { --accent: var(--pair); } .line-anniversary { --accent: #d4af37; }
 .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--accent, var(--blue)); margin-right: .5em; vertical-align: .08em; }
 
 /* top bar: white, thin serif wordmark, small text menu, icons on the right (after the Casio Oceanus pages) */
@@ -180,7 +180,7 @@ dialog h2 { margin: 0; }
 .hero-pic .hero-sec { display: block; padding: .55rem .5rem .65rem; font-family: var(--serif); font-size: .95rem; color: var(--navy); }
 .hero-pic.p1 { transform: translateY(-1.8rem); }
 .hero-pic:hover { transform: translateY(-.4rem); } .hero-pic.p1:hover { transform: translateY(-2.2rem); }
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -2rem; position: relative; padding: 0; max-width: calc(1600px - 4rem); width: calc(100% - 4rem); }
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -2rem; position: relative; padding: 0; max-width: calc(1600px - 4rem); width: calc(100% - 4rem); }
 .stats a { background: #fff; padding: 1.2rem 1rem; display: grid; text-align: center; color: var(--navy); }
 .stats a:hover { background: #f3f7fd; }
 .stats b { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; line-height: 1.1; }
@@ -191,9 +191,7 @@ dialog h2 { margin: 0; }
 .intro-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 .intro-cols p { margin: 0; line-height: 1.75; color: #334155; }
 .sea-band { background: var(--sea); padding: 4rem 0; }
-.series-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.2rem; }
-.series-grid > .series-card { grid-column: span 2; }
-.series-grid > .series-card:nth-child(6) { grid-column: 2 / span 2; } /* 5 on the first row, 4 centred on the second */
+.series-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; } /* ten cards: two rows of five */
 .series-card { display: grid; grid-template-rows: auto 1fr; background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 14px; overflow: hidden; color: #fff; transition: transform .2s, background .2s; }
 .series-card:hover { transform: translateY(-4px); background: #ffffff1a; }
 .series-pic { background: #fff; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
@@ -264,7 +262,6 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 @media (max-width: 1180px) {
   .nav { display: none; } .nav + .icons { margin-left: auto; }
   .series-grid { grid-template-columns: repeat(3, 1fr); }
-  .series-grid > .series-card, .series-grid > .series-card:nth-child(6) { grid-column: auto; }
 }
 @media (max-width: 860px) {
   .topbar { padding: 0 1rem; height: 56px; }

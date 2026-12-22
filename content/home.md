@@ -9,10 +9,11 @@ The big watches at the top (up to four). Each one opens its own section
 
 Banner: OCW-G2000S-1A, OCW-500TDJ-2A, OCW-SG1000ZE-1A
 
-The section cards, in the order they appear on the home page (four to a
+The section cards, in the order they appear on the home page (five to a
 row on a wide screen), each with its picture. Write the section folder name,
 a colon, then the photo name. Leave the photo out (just "- gps:") to show
-the photo of its newest watch.
+the photo of its newest watch. "anniversary" is the Anniversary Models card,
+always the last one.
 
 - early: OCW-500TDJ-7A
 - classic: OCW-T4000-1A
@@ -23,3 +24,4 @@ the photo of its newest watch.
 - ladies: OCW-S340-7A
 - vintage: OC-104D-7A
 - pair: OCW-S3400-1A-OCW-S340-1A
+- anniversary: OCW-S7000SS-2A
