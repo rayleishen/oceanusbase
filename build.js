@@ -171,6 +171,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
       notes: block('notes'),
       image: photoFor(name),
+      // A pair can have extra photos too: <watch file name>-2, -3, ...
+      extra_images: dir.name === 'pair' ? extrasFor(name) : [],
       refs,
       file: rel(file).split(path.sep).join('/'),
     });

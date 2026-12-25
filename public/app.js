@@ -181,6 +181,9 @@ const allOf = (refs, k, label) => {
   return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join('/')}</dd>` : '';
 };
 
+// Extra photos below the main one, on reference pages and pair pages.
+const extraPhotos = (files, name) => (files || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(largeOf(f)))}" alt="${esc(name)} photo ${i + 2}" loading="lazy">`).join('');
+
 // ---------- model page ----------
 function renderModel(id) {
   const m = state.models.find(m => m.id === id);
@@ -188,7 +191,7 @@ function renderModel(id) {
   $('#app').innerHTML = `
     <a href="#/section/${m.line}" class="back">← ${esc(lineName(m.line))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}</div>
+      <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}${extraPhotos(m.extra_images, headName(m))}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1>${esc(headName(m))}</h1>
@@ -256,7 +259,7 @@ function renderRef(id, code) {
   $('#app').innerHTML = `
     <a href="#/watch/${m.id}" class="back">← ${esc(headName(m))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(r.image, r.code, m.line, 'big')}${(r.extra_images || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(largeOf(f)))}" alt="${esc(r.code)} photo ${i + 2}" loading="lazy">`).join('')}</div>
+      <div class="hero">${img(r.image, r.code, m.line, 'big')}${extraPhotos(r.extra_images, r.code)}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1 class="mono">${esc(r.code)}</h1>

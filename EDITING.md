@@ -210,6 +210,9 @@ To add more photos of a reference (for example the caseback), upload them as
 `<REF>-2.jpg`, `<REF>-3.jpg`… such as `OCW-511LJ-1A-2.jpg`. They show below the
 main photo on that reference's page only, in number order.
 
+A pair takes extra photos the same way, named after its watch file, such as
+`OCW-T150-OCW-70PJ-2.jpg`. They show on that pair's page.
+
 For a sharper picture, also upload a high resolution version with the same name
 to `content/photos/large/`. It is used on the reference page, in the photo viewer
 and on Compare. Lists and cards keep using the small photo in `content/photos/`.
