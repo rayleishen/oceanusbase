@@ -23,5 +23,5 @@ always the last one.
 - three-hands: OCW-S400-3A
 - ladies: OCW-S340-7A
 - vintage: OC-104D-7A
-- pair: OCW-S3400-1A-OCW-S340-1A
+- pair: HOME-PAIR
 - anniversary: OCW-S7000SS-2A
