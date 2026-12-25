@@ -253,11 +253,15 @@ if (errors.length) {
 
 // Modules with no manual on a Casio site (content/manuals.md): "English: 4740, 5701" etc.
 const manualsMissing = { en: [], ja: [], zh: [] };
+// Direct links for single manuals: "- 5728 English: https://..." -> { '5728 en': 'https://...' }.
+const manualLinks = {};
 if (fs.existsSync(MANUALS)) {
   const keys = { english: 'en', '日本語': 'ja', japanese: 'ja', '中文': 'zh', chinese: 'zh' };
   for (const l of fs.readFileSync(MANUALS, 'utf8').split(/\r?\n/)) {
     const m = l.match(/^\s*([^:#]+?)\s*:\s*(.*)$/);
     const k = m && keys[m[1].toLowerCase()];
+    const d = l.match(/^\s*-\s*(\d+)\s+(\S+?)\s*:\s*(https:\/\/\S+)\s*$/);
+    if (d && keys[d[2].toLowerCase()]) manualLinks[`${d[1]} ${keys[d[2].toLowerCase()]}`] = d[3];
     if (k) manualsMissing[k].push(...(m[2].match(/\d+/g) || []));
   }
 }
@@ -295,7 +299,7 @@ for (const f of used) {
 if (Object.keys(largePhotos).length) fs.mkdirSync(path.join(OUT, 'photos', 'large'), { recursive: true });
 for (const f of Object.values(largePhotos)) fs.copyFileSync(path.join(PHOTOS, f), path.join(OUT, 'photos', f));
 fs.writeFileSync(path.join(OUT, 'data', 'catalog.json'), JSON.stringify({
-  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, home, large_photos: largePhotos,
+  repo: REPO, branch: BRANCH, built_at: new Date().toISOString(), lines, models, manuals_missing: manualsMissing, manual_links: manualLinks, home, large_photos: largePhotos,
 }));
 console.log(`Built ${models.length} watches, ${models.reduce((n, m) => n + m.refs.length, 0)} references, ${used.size} photos.`);
 
