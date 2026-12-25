@@ -207,8 +207,9 @@ To upload:
    **Commit changes**.
 
 To add more photos of a reference (for example the caseback), upload them as
-`<REF>-2.jpg`, `<REF>-3.jpg`… such as `OCW-511LJ-1A-2.jpg`. They show below the
-main photo on that reference's page only, in number order.
+`<REF>-2.jpg`, `<REF>-3.jpg`… such as `OCW-511LJ-1A-2.jpg`. They show side by
+side in a row under the main photo on that reference's page only, in number
+order, and a click opens them full size.
 
 A pair takes extra photos the same way, named after its watch file, such as
 `OCW-T150-OCW-70PJ-2.jpg`. They show on that pair's page, where

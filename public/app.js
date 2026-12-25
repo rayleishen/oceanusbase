@@ -181,8 +181,8 @@ const allOf = (refs, k, label) => {
   return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join('/')}</dd>` : '';
 };
 
-// Extra photos below the main one, on reference pages and pair pages.
-const extraPhotos = (files, name) => (files || []).map((f, i) => `<img class="photo big extra" src="${esc(photoUrl(largeOf(f)))}" alt="${esc(name)} photo ${i + 2}" loading="lazy">`).join('');
+// Extra photos on reference pages and pair pages: side by side in a row under the main photo and the facts (Raymond, 2026-12-25).
+const extraPhotos = (files, name) => (files || []).length ? `<div class="extras">${files.map((f, i) => `<img class="photo extra" src="${esc(photoUrl(largeOf(f)))}" alt="${esc(name)} photo ${i + 2}" loading="lazy">`).join('')}</div>` : '';
 
 // ---------- model page ----------
 function renderModel(id) {
@@ -191,7 +191,7 @@ function renderModel(id) {
   $('#app').innerHTML = `
     <a href="#/section/${m.line}" class="back">← ${esc(lineName(m.line))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(m.image || cover(m), m.line === 'pair' ? cardName(m) : m.refs[0]?.code || m.base_model, m.line, 'big')}${extraPhotos(m.extra_images, cardName(m))}</div>
+      <div class="hero">${img(m.image || cover(m), m.line === 'pair' ? cardName(m) : m.refs[0]?.code || m.base_model, m.line, 'big')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1>${m.line === 'pair' ? pairTitle(m) : esc(cardName(m))}</h1>
@@ -205,6 +205,7 @@ function renderModel(id) {
         </dl>
         <p class="notes-full">${esc(m.notes).replace(/\n/g, '<br>') || '<span class="meta">No notes yet.</span>'}</p>
       </div>
+      ${extraPhotos(m.extra_images, cardName(m))}
     </article>
     <h2 class="section">References</h2>
     <div class="ref-grid">
@@ -264,7 +265,7 @@ function renderRef(id, code) {
   $('#app').innerHTML = `
     <a href="#/watch/${m.id}" class="back">← ${esc(cardName(m))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(r.image, r.code, m.line, 'big')}${extraPhotos(r.extra_images, r.code)}</div>
+      <div class="hero">${img(r.image, r.code, m.line, 'big')}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
         <h1 class="mono">${esc(r.code)}</h1>
@@ -285,6 +286,7 @@ function renderRef(id, code) {
         <p class="notes-full">${esc(r.description).replace(/\n/g, '<br>') || '<span class="meta">No description yet.</span>'}</p>
         ${r.doc_file ? `<p class="meta small"><a href="${esc(editUrl)}" target="_blank" rel="noopener">Edit this description on GitHub</a></p>` : ''}
       </div>
+      ${extraPhotos(r.extra_images, r.code)}
     </article>`;
 }
 

@@ -142,8 +142,13 @@ dialog h2 { margin: 0; }
   .list-row { grid-template-columns: 1fr; gap: .35rem; }
   .model-page, .grid2 { grid-template-columns: 1fr; }
 }
-.hero .extra { margin-top: .8rem; display: block; }
-.line-pair .hero .extra { aspect-ratio: auto; } /* whole photo, not cropped */
+/* extra photos: whole pictures, all the same height, side by side; on a phone the row slides sideways */
+.extras { grid-column: 1 / -1; min-width: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.extras .extra { display: block; height: 240px; width: auto; max-width: 100%; object-fit: contain; border-radius: 12px; }
+@media (max-width: 760px) {
+  .extras { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .extras .extra { flex: none; height: 200px; max-width: none; }
+}
 .mod-link { color: var(--blue); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; }
 .mod-link:hover { text-decoration-color: currentColor; }
 .manual-missing { color: #9aa1a9; cursor: default; }
@@ -313,7 +318,7 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .hero-pic.cutout .hero-sec { color: #d4e1ee; }
 
 /* photo viewer (lightbox.js): the whole photo, uncropped, with zoom and pan */
-body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo { cursor: zoom-in; }
+body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo, .extras img.photo { cursor: zoom-in; }
 .line-pair .facts h1 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .line-pair .facts h1 a:hover { color: var(--blue); }
 body.lb-open { overflow: hidden; }

@@ -1,10 +1,10 @@
 // Photo viewer: click a reference photo to see the whole picture (bracelet included), then zoom and pan.
 //   Zoom: mouse wheel, pinch, double click / double tap, the + and − buttons, or the + − 0 keys.
 //   Pan: drag when zoomed in. Arrows (buttons or keys) step through the other photos on the page. Esc closes.
-// Only on a reference page (#/ref/...) and for the photos at the top of a Pair page (Raymond, 2026-12-10 and 2026-12-25):
+// Only on a reference page (#/ref/...) and a Pair page, main and extra photos (Raymond, 2026-12-10 and 2026-12-25):
 // cards elsewhere still link to that page.
 (() => {
-  const ZOOMABLE = 'body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo';
+  const ZOOMABLE = 'body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo, .extras img.photo';
   const MAX = 2; // Raymond, 2026-12-10: zoom stops at 200%
   const box = document.createElement('div');
   box.className = 'lb';
