@@ -11,8 +11,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cardName = m => (m.base_model || '').replace(/\s+Series$/, '');
-const family = m => { const n = m.base_model || '', w = m.line === 'pair' ? 'Pair' : 'Series'; return n.endsWith(' ' + w) ? n : `${n} ${w}`; };
-const headName = m => m.line === 'pair' ? family(m) : cardName(m);
+// Pair entries show just the two models ("OCW-T150 / OCW-70PJ"), with no word after them (Raymond, 2026-12-25).
+const family = m => m.line === 'pair' ? cardName(m) : `${cardName(m)} Series`;
 const state = {
   data: null, lines: [], models: [],
   // ?view=tiles or ?view=list in the URL wins, so both layouts can be linked side by side.
@@ -191,10 +191,10 @@ function renderModel(id) {
   $('#app').innerHTML = `
     <a href="#/section/${m.line}" class="back">← ${esc(lineName(m.line))}</a>
     <article class="model-page line-${m.line}">
-      <div class="hero">${img(m.image || cover(m), m.refs[0]?.code || m.base_model, m.line, 'big')}${extraPhotos(m.extra_images, headName(m))}</div>
+      <div class="hero">${img(m.image || cover(m), m.line === 'pair' ? cardName(m) : m.refs[0]?.code || m.base_model, m.line, 'big')}${extraPhotos(m.extra_images, cardName(m))}</div>
       <div class="facts">
         <p class="eyebrow"><span class="dot"></span>${sectionLink(m.line)}</p>
-        <h1>${esc(headName(m))}</h1>
+        <h1>${m.line === 'pair' ? pairTitle(m) : esc(cardName(m))}</h1>
         <dl>
           <dt>Release</dt><dd>${yearLinks(fullMonths(m.year)) || '—'}</dd>
           <dt>Module</dt><dd>${modLinks(m.module) || '—'}</dd>
@@ -209,7 +209,7 @@ function renderModel(id) {
     <h2 class="section">References</h2>
     <div class="ref-grid">
       ${sortedRefs(m).map(r => `
-        <a class="ref-card" href="#/ref/${m.id}/${encodeURIComponent(r.code)}">
+        <a class="ref-card" href="${esc(m.line === 'pair' ? homeHref(m, r) : `#/ref/${m.id}/${encodeURIComponent(r.code)}`)}">
           ${img(r.image, r.code, m.line)}
           <div class="mono">${esc(r.code)}</div>
           ${refLines(m.line === 'pair' ? pairRef(r) : r)}
@@ -234,9 +234,14 @@ const showExtra = extra => extra.replace(/Worldwide Limited /gi, 'Worldwide ').s
 // The same wording under a card: each part on a line of its own.
 const extraLines = extra => [...tagsOf(extra), showExtra(noTags(extra))]
   .filter(Boolean).map(t => `<div class="meta ref-extra">${esc(t)}</div>`).join('');
+// A watch in a Pair entry links to its own page in its own Series (the pair's page only if it is listed nowhere else).
+const homeOf = code => state.models.find(x => x.line !== 'pair' && x.refs.some(y => y.code === code));
+const homeHref = (m, r) => `#/ref/${(homeOf(r.code) || m).id}/${encodeURIComponent(r.code)}`;
+// Pair heading: each model name in "OCW-T150 / OCW-70PJ" links to its watch, in the order of the References list.
+const pairTitle = m => cardName(m).split(' / ').map((n, i) => m.refs[i] ? `<a href="${esc(homeHref(m, m.refs[i]))}">${esc(n)}</a>` : esc(n)).join(' / ');
 // On a Pair page each watch shows the full date from its own Series (e.g. "May 2025"), keeping the pair's note ("Ladies").
 function pairRef(r) {
-  const home = state.models.find(x => x.line !== 'pair' && x.refs.some(y => y.code === r.code));
+  const home = homeOf(r.code);
   const date = home && splitNote(home.refs.find(y => y.code === r.code).note).year;
   if (!date) return r;
   const { extra } = splitNote(r.note);
@@ -257,7 +262,7 @@ function renderRef(id, code) {
   const gh = `https://github.com/${state.data.repo}`;
   const editUrl = `${gh}/edit/${state.data.branch}/${r.doc_file}`;
   $('#app').innerHTML = `
-    <a href="#/watch/${m.id}" class="back">← ${esc(headName(m))}</a>
+    <a href="#/watch/${m.id}" class="back">← ${esc(cardName(m))}</a>
     <article class="model-page line-${m.line}">
       <div class="hero">${img(r.image, r.code, m.line, 'big')}${extraPhotos(r.extra_images, r.code)}</div>
       <div class="facts">

@@ -143,7 +143,7 @@ dialog h2 { margin: 0; }
   .model-page, .grid2 { grid-template-columns: 1fr; }
 }
 .hero .extra { margin-top: .8rem; display: block; }
-.line-pair .hero .extra { aspect-ratio: auto; } /* whole photo: pair pages have no photo viewer */
+.line-pair .hero .extra { aspect-ratio: auto; } /* whole photo, not cropped */
 .mod-link { color: var(--blue); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; }
 .mod-link:hover { text-decoration-color: currentColor; }
 .manual-missing { color: #9aa1a9; cursor: default; }
@@ -313,7 +313,9 @@ table.manuals { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .hero-pic.cutout .hero-sec { color: #d4e1ee; }
 
 /* photo viewer (lightbox.js): the whole photo, uncropped, with zoom and pan */
-body[data-page="ref"] .hero img.photo { cursor: zoom-in; }
+body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo { cursor: zoom-in; }
+.line-pair .facts h1 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.line-pair .facts h1 a:hover { color: var(--blue); }
 body.lb-open { overflow: hidden; }
 .lb { position: fixed; inset: 0; z-index: 100; background: #0a1628f2; color: #fff; }
 .lb[hidden] { display: none; }
