@@ -397,10 +397,11 @@ function renderHome() {
   const sections = state.lines.filter(l => state.models.some(m => inLine(m, l.slug))).sort((a, b) => rank(a.slug) - rank(b.slug));
   const count = slug => state.models.filter(m => inLine(m, slug)).length;
   const first = Math.min(...refs.map(x => x.year).filter(Boolean));
-  // Anniversary Models: a box after Limited Edition and a last card after Pair Models (Raymond, 2026-12-21); photo from content/home.md.
+  // Anniversary Models: a box after Limited Edition and a section card (Raymond, 2026-12-21); place and photo from content/home.md.
   const anniversary = refs.filter(x => isAnniversary(x.r)), annivYears = anniversary.map(x => x.year).filter(Boolean);
   const cards = sections.map(l => { const m = lineCover(l.slug); return { slug: l.slug, href: `#/section/${l.slug}`, title: l.full_name, meta: `${l.era}${l.era ? ' · ' : ''}${count(l.slug)} families`, pic: conf.covers[l.slug] || (m && cover(m)) }; });
   if (anniversary.length) cards.push({ slug: 'anniversary', href: '#/anniversary', title: 'Anniversary Models', meta: `${annivYears.length ? `${Math.min(...annivYears)}–Present · ` : ''}${refCount(anniversary.length)}`, pic: conf.covers.anniversary || (anniversary.find(x => x.r.image) || { r: {} }).r.image });
+  cards.sort((a, b) => rank(a.slug) - rank(b.slug));
   $('#app').innerHTML = `
     <section class="hero-band">
       <div class="hero-bg" aria-hidden="true">
