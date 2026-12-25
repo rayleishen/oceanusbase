@@ -14,6 +14,7 @@ Lug width: Integrated
 - OCW-S100-7A2 (June 2013)
 - OCW-S100B-1A (June 2013)
 - OCW-S100F-2A (August 2012)
+- OCW-S100G-7A (November 2012)
 - OCW-S100P-2A (February 2012)
 
 ## Notes
