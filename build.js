@@ -98,6 +98,11 @@ function materials(series, code, module) {
   return { case: metal, glass, band: letters.includes('L') ? 'Leather' : metal };
 }
 
+// "Titanium/Sapphire" -> "Titanium / Sapphire": a slash between words on the site has a space each side (Raymond, 2026-12-26).
+// Links (anything with "://" or "www.") and numbers such as 1/100 are left alone.
+const spaceSlash = t => String(t || '').split(/(\s+)/).map(w => /:\/\/|^www\./i.test(w) ? w
+  : w.replace(/([A-Za-z)\]])\/(?=[A-Za-z(\[])/g, '$1 / ')).join('');
+
 const firstYear = y => Number((String(y).match(/\d{4}/) || [9999])[0]);
 
 // Photos: named after a reference code (OCW-S7000-1AJF.jpg) or a watch file (OCW-S7000-S400.jpg).
@@ -152,10 +157,11 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const mSize = fmtSize(fields.size), mWeight = fmtWeight(fields.weight), mLug = fmtLug(fields['lug width']);
     const refs = parseRefs(block('references').split('\n'), file).map(({ own, ...r }) => { const d = docFor(r.code);
       const mat = materials(fields.model, r.code, r.module || fields.module || '');
-      for (const k of ['case', 'glass', 'band']) r[k] = own[k] || fields[k] || mat[k];
+      for (const k of ['case', 'glass', 'band']) r[k] = spaceSlash(own[k] || fields[k] || mat[k]);
+      r.note = spaceSlash(r.note);
       // A leather band with no leather named is cowhide (Raymond, 2026-12-26); "Leather (Crocodile)" etc. stay as written.
       if (/^leather$/i.test(String(r.band).trim())) r.band = 'Leather (Cowhide)';
-      return { ...r, size: r.size || mSize, weight: r.weight || mWeight, lug: r.lug || mLug, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
+      return { ...r, size: r.size || mSize, weight: r.weight || mWeight, lug: r.lug || mLug, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? spaceSlash(d.text) : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
       line: dir.name,
@@ -171,7 +177,7 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
       ref_order: (fields['ref order'] || '').trim().toLowerCase(),
       // Optional "Also in: three-hands": the watch is also listed under that line.
       also: (fields['also in'] || '').split(/[,\s]+/).filter(Boolean),
-      notes: block('notes'),
+      notes: spaceSlash(block('notes')),
       image: photoFor(name),
       // A pair can have extra photos too: <watch file name>-2, -3, ...
       extra_images: dir.name === 'pair' ? extrasFor(name) : [],

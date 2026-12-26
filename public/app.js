@@ -175,13 +175,13 @@ const sameOr = (refs, k, label) => {
   if (!vs.length) return '';
   return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : 'See each reference'}</dd>`;
 };
-// Case and bezel / Crystal / Band on a series page: every value the references use, e.g. "Titanium/Leather" (Titanium first, Leather last).
+// Case and bezel / Crystal / Band on a series page: every value the references use, e.g. "Titanium / Leather" (Titanium first, Leather last).
 const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather'];
 const allOf = (refs, k, label) => {
   const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
   // A value that is already a mix ("Titanium/Sapphire") counts as its parts, so a series never repeats one.
   const vs = [...new Set(refs.flatMap(r => String(r[k] || '').split('/')).map(v => v.trim()).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
-  return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join('/')}</dd>` : '';
+  return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join(' / ')}</dd>` : '';
 };
 
 // Extra photos on reference pages and pair pages: side by side in a row under the main photo and the facts (Raymond, 2026-12-25).
