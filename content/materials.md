@@ -12,6 +12,8 @@ Case and bezel is Titanium, except:
 
 Band is the same metal as the case, except that a reference whose letters
 after the model number contain an L is Leather (OCW-500LJ-1A, OCW-T2600RL-3A).
+A leather band shows as "Leather (Cowhide)" unless its file names another
+leather, for example "Band: Leather (Crocodile)".
 
 Crystal is "Sapphire with double-sided ARC" from the module number on the
 "Double-sided ARC from module" line, except the modules on the

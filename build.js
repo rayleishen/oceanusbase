@@ -153,6 +153,8 @@ for (const dir of fs.readdirSync(WATCHES, { withFileTypes: true }).filter(d => d
     const refs = parseRefs(block('references').split('\n'), file).map(({ own, ...r }) => { const d = docFor(r.code);
       const mat = materials(fields.model, r.code, r.module || fields.module || '');
       for (const k of ['case', 'glass', 'band']) r[k] = own[k] || fields[k] || mat[k];
+      // A leather band with no leather named is cowhide (Raymond, 2026-12-26); "Leather (Crocodile)" etc. stay as written.
+      if (/^leather$/i.test(String(r.band).trim())) r.band = 'Leather (Cowhide)';
       return { ...r, size: r.size || mSize, weight: r.weight || mWeight, lug: r.lug || mLug, image: photoFor(r.code), extra_images: extrasFor(r.code), description: d ? d.text : '', doc_file: d ? d.file : '' }; });
     models.push({
       id: `${dir.name}/${name}`,
