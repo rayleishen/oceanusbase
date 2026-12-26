@@ -176,7 +176,7 @@ const sameOr = (refs, k, label) => {
   return `<dt>${label}</dt><dd>${vs.length === 1 && refs.every(r => r[k]) ? esc(vs[0]) : 'See each reference'}</dd>`;
 };
 // Case and bezel / Crystal / Band on a series page: every value the references use, e.g. "Titanium / Leather" (Titanium first, Leather last).
-const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather'];
+const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather', 'Soft Urethane', 'Resin', 'Cloth'];
 const allOf = (refs, k, label) => {
   const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
   // A value that is already a mix ("Titanium/Sapphire") counts as its parts, so a series never repeats one.
