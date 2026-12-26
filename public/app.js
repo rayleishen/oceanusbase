@@ -638,7 +638,7 @@ function renderAbout() {
       <h2 class="section">Contact us</h2>
       <p>Questions, corrections or photos to share? Email us at <a href="mailto:oceanusbase@gmail.com">oceanusbase@gmail.com</a>.</p>
       <div class="disclaimer">
-        <p><b>Unofficial fan site, not affiliated with CASIO.</b> Oceanus is a trademark of CASIO COMPUTER CO., LTD. Photos and information are shared for reference.</p>
+        <p>All photos on this site were collected from the internet. Copyright belongs to their respective owners.</p>
         <p>For current models, prices and support, see the <a href="https://www.casio.com/jp/watches/oceanus/" target="_blank" rel="noopener">official Oceanus site ↗</a>.</p>
       </div>
     </article>`;
