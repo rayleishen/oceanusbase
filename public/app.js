@@ -180,7 +180,9 @@ const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided AR
 const allOf = (refs, k, label) => {
   const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
   // A value that is already a mix ("Titanium/Sapphire") counts as its parts, so a series never repeats one.
-  const vs = [...new Set(refs.flatMap(r => String(r[k] || '').split('/')).map(v => v.trim()).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
+  // Band on a series page shows the material only ("Leather", not "Leather (Cowhide)" or a part number); reference pages show the detail (Raymond, 2026-12-26).
+  const base = v => k === 'band' ? v.replace(/\s*[([].*$/, '') : v;
+  const vs = [...new Set(refs.flatMap(r => String(r[k] || '').split('/')).map(v => base(v.trim())).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
   return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join(' / ')}</dd>` : '';
 };
 
