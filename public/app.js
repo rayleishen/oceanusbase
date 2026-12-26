@@ -179,7 +179,8 @@ const sameOr = (refs, k, label) => {
 const MAT_ORDER = ['Titanium', 'Stainless Steel', 'Sapphire with double-sided ARC', 'Sapphire with ARC', 'Leather'];
 const allOf = (refs, k, label) => {
   const rank = v => { const i = MAT_ORDER.indexOf(v); return i < 0 ? MAT_ORDER.length - 1 : i; };
-  const vs = [...new Set(refs.map(r => r[k]).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
+  // A value that is already a mix ("Titanium/Sapphire") counts as its parts, so a series never repeats one.
+  const vs = [...new Set(refs.flatMap(r => String(r[k] || '').split('/')).map(v => v.trim()).filter(Boolean))].sort((a, b) => rank(a) - rank(b));
   return vs.length ? `<dt>${label}</dt><dd>${vs.map(esc).join('/')}</dd>` : '';
 };
 

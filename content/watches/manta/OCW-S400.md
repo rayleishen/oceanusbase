@@ -3,6 +3,7 @@ Also in: three-hands
 Year: March 2024
 After: OCW-S7000
 Module: 5728
+Case: Titanium/Sapphire
 Size: 46.5 × 41.3 × 9.2 mm
 Weight: 79 g
 Lug width: 20 mm

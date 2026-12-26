@@ -1,6 +1,7 @@
 Model: OCW-SG1000
 Year: 2024
 Module: 5731
+Case: Titanium/Sapphire
 Size: 47.5 × 43 × 11.7 mm
 Weight: 99 g
 Lug width: 20 mm
