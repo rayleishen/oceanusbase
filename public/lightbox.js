@@ -7,7 +7,8 @@
 // cards elsewhere still link to that page.
 (() => {
   const ZOOMABLE = 'body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo, .extras img.photo';
-  const MAX = 2; // Raymond, 2026-12-10: zoom stops at 200%
+  const MAX = 4; // Raymond, 2026-12-27: zoom stops at 400% (was 200%)
+  const TAP = 2; // a double click / double tap goes to 200%
   const box = document.createElement('div');
   box.className = 'lb';
   box.hidden = true;
@@ -215,7 +216,7 @@
     const now = Date.now();
     if (now - lastTap < 300) { // double tap / double click: zoom in there, or back to fit
       lastTap = 0;
-      if (scale > 1.001) reset(true); else zoomTo(MAX, e.clientX, e.clientY, true);
+      if (scale > 1.001) reset(true); else zoomTo(TAP, e.clientX, e.clientY, true);
     } else {
       lastTap = now;
       if (onBackground && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
