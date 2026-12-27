@@ -8,7 +8,7 @@
 (() => {
   const ZOOMABLE = 'body[data-page="ref"] .hero img.photo, body[data-page="watch"] .line-pair .hero img.photo, .extras img.photo';
   const MAX = 4; // Raymond, 2026-12-27: zoom stops at 400% (was 200%)
-  const TAP = 2; // a double click / double tap goes to 200%
+  const TAP = 2; // a double click / double tap goes to 200%, the next one to 400%, the next back to 100% (Raymond, 2026-12-27)
   const box = document.createElement('div');
   box.className = 'lb';
   box.hidden = true;
@@ -214,9 +214,9 @@
       return;
     }
     const now = Date.now();
-    if (now - lastTap < 300) { // double tap / double click: zoom in there, or back to fit
+    if (now - lastTap < 300) { // double tap / double click: one step closer there, or back to fit from the last step
       lastTap = 0;
-      if (scale > 1.001) reset(true); else zoomTo(TAP, e.clientX, e.clientY, true);
+      if (scale > MAX - .01) reset(true); else zoomTo(scale < TAP - .01 ? TAP : MAX, e.clientX, e.clientY, true);
     } else {
       lastTap = now;
       if (onBackground && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
