@@ -1,7 +1,8 @@
 // Photo viewer: click a reference photo to see the whole picture (bracelet included), then zoom and pan.
 //   Zoom: mouse wheel, pinch, double click / double tap, the + and − buttons, or the + − 0 keys.
 //   Pan: drag when zoomed in. Arrows (buttons or keys) step through the other photos on the page. Esc closes.
-//   Swipe: on a touch screen, swipe left / right for the next / previous photo while not zoomed in (Raymond, 2026-12-27).
+//   Swipe: on a touch screen, swipe left / right for the next / previous photo while not zoomed in, or down to close,
+//   same as the ✕ button (Raymond, 2026-12-27).
 // Only on a reference page (#/ref/...) and a Pair page, main and extra photos (Raymond, 2026-12-10 and 2026-12-25):
 // cards elsewhere still link to that page.
 (() => {
@@ -36,6 +37,9 @@
   const apply = (animate = false) => {
     pic.style.transition = animate ? 'transform .18s ease-out' : 'none';
     pic.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    // Swiping down to close: the dark background clears as the photo goes down.
+    box.style.transition = animate ? 'background-color .18s ease-out' : 'none';
+    box.style.backgroundColor = scale <= 1.001 && y > 0 ? `rgba(10, 22, 40, ${.95 * Math.max(0, 1 - y / stage.clientHeight)})` : '';
     pct.textContent = Math.round(scale * 100) + '%';
     stage.classList.toggle('zoomed', scale > 1.001);
   };
@@ -55,7 +59,7 @@
   };
   const reset = animate => { scale = 1; x = 0; y = 0; apply(animate); };
 
-  let turning = null; // a swipe on its way out: { timer, dir }
+  let turning = null; // a swipe on its way out: { timer, dir }, dir 0 when it closes the viewer
   const stopTurn = () => { if (turning) clearTimeout(turning.timer); turning = null; };
 
   const show = i => {
@@ -91,6 +95,11 @@
       x = 0; apply(true);
     }, 180) };
   };
+  // After a swipe down: the photo slides off the bottom, then the viewer closes.
+  const dismiss = () => {
+    y = stage.clientHeight; apply(true);
+    turning = { dir: 0, timer: setTimeout(close, 180) };
+  };
   const open = el => {
     list = [...document.querySelectorAll(ZOOMABLE)];
     lastFocus = document.activeElement;
@@ -101,6 +110,7 @@
   };
   const close = () => {
     stopTurn();
+    pts.clear();
     box.hidden = true;
     document.body.classList.remove('lb-open');
     pic.removeAttribute('src');
@@ -152,9 +162,9 @@
     const [a, b] = [...pts.values()];
     start = { x, y, scale, t: Date.now(), a: { ...a }, mid: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null, dist: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
   };
-  const canSwipe = e => e.pointerType === 'touch' && !pinched && scale <= 1.001 && list.length > 1;
+  const canSwipe = e => e.pointerType === 'touch' && !pinched && scale <= 1.001;
   stage.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || (turning && !turning.dir)) return; // already closing
     // Pointer capture makes pointerup report the stage even over the picture, so note the real target here.
     if (!pts.size) onBackground = e.target === stage;
     stage.setPointerCapture(e.pointerId);
@@ -179,7 +189,13 @@
       const dx = a.x - start.a.x, dy = a.y - start.a.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
       if (scale > 1) { x = start.x + dx; y = start.y + dy; clamp(); apply(false); }
-      else if (canSwipe(e)) { x = Math.abs(dx) > Math.abs(dy) ? dx : 0; apply(false); }
+      else if (canSwipe(e)) {
+        // The first few pixels decide the direction, and the photo then follows the finger that way only.
+        if (!start.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 8) start.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        x = start.axis === 'x' && list.length > 1 ? dx : 0;
+        y = start.axis === 'y' ? Math.max(0, dy) : 0;
+        apply(false);
+      }
     }
   });
   const up = e => {
@@ -189,9 +205,9 @@
     if (moved) {
       if (canSwipe(e)) {
         lastTap = 0;
-        const dx = e.clientX - start.a.x, dy = e.clientY - start.a.y, far = Math.abs(dx);
-        const enough = far > Math.min(80, stage.clientWidth * .2) || (far > 30 && Date.now() - start.t < 250);
-        if (e.type === 'pointerup' && enough && far > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+        const quick = Date.now() - start.t < 250, ok = e.type === 'pointerup';
+        if (ok && x && (Math.abs(x) > Math.min(80, stage.clientWidth * .2) || (quick && Math.abs(x) > 30))) turn(x < 0 ? 1 : -1);
+        else if (ok && y && (y > Math.min(110, stage.clientHeight * .15) || (quick && y > 40))) dismiss();
         else reset(true);
       }
       return;
