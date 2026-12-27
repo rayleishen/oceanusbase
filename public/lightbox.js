@@ -1,6 +1,7 @@
 // Photo viewer: click a reference photo to see the whole picture (bracelet included), then zoom and pan.
 //   Zoom: mouse wheel, pinch, double click / double tap, the + and − buttons, or the + − 0 keys.
 //   Pan: drag when zoomed in. Arrows (buttons or keys) step through the other photos on the page. Esc closes.
+//   Swipe: on a touch screen, swipe left / right for the next / previous photo while not zoomed in (Raymond, 2026-12-27).
 // Only on a reference page (#/ref/...) and a Pair page, main and extra photos (Raymond, 2026-12-10 and 2026-12-25):
 // cards elsewhere still link to that page.
 (() => {
@@ -54,7 +55,11 @@
   };
   const reset = animate => { scale = 1; x = 0; y = 0; apply(animate); };
 
+  let turning = null; // a swipe on its way out: { timer, dir }
+  const stopTurn = () => { if (turning) clearTimeout(turning.timer); turning = null; };
+
   const show = i => {
+    stopTurn();
     at = (i + list.length) % list.length;
     const el = list[at];
     pic.src = el.currentSrc || el.src;
@@ -69,6 +74,22 @@
     if (list.length > 1) cap.append(` · ${at + 1} of ${list.length}`);
     q('.lb-prev').hidden = q('.lb-next').hidden = list.length < 2;
     reset(false);
+    // Fetch the photos on either side now, so a swipe does not wait for them.
+    if (list.length > 1) for (const d of [-1, 1]) {
+      const n = list[(at + d + list.length) % list.length];
+      new Image().src = n.currentSrc || n.src;
+    }
+  };
+  // After a swipe: this photo slides off, then the next (dir 1) or previous (dir -1) one slides in behind it.
+  const turn = dir => {
+    const w = stage.clientWidth;
+    x = -dir * w; apply(true);
+    turning = { dir, timer: setTimeout(() => {
+      show(at + dir);
+      x = dir * w; apply(false);
+      pic.getBoundingClientRect(); // start the slide from the side
+      x = 0; apply(true);
+    }, 180) };
   };
   const open = el => {
     list = [...document.querySelectorAll(ZOOMABLE)];
@@ -79,6 +100,7 @@
     q('.lb-close').focus();
   };
   const close = () => {
+    stopTurn();
     box.hidden = true;
     document.body.classList.remove('lb-open');
     pic.removeAttribute('src');
@@ -125,18 +147,20 @@
 
   // Mouse, pen and touch: one pointer drags, two pinch. A tap on the dark background closes.
   const pts = new Map();
-  let start = null, moved = false, lastTap = 0, onBackground = false;
+  let start = null, moved = false, pinched = false, lastTap = 0, onBackground = false;
   const snapshot = () => {
     const [a, b] = [...pts.values()];
-    start = { x, y, scale, a: { ...a }, mid: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null, dist: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
+    start = { x, y, scale, t: Date.now(), a: { ...a }, mid: b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null, dist: b ? Math.hypot(a.x - b.x, a.y - b.y) : 0 };
   };
+  const canSwipe = e => e.pointerType === 'touch' && !pinched && scale <= 1.001 && list.length > 1;
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     // Pointer capture makes pointerup report the stage even over the picture, so note the real target here.
     if (!pts.size) onBackground = e.target === stage;
     stage.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pts.size === 1) moved = false;
+    if (pts.size === 1) { moved = false; pinched = false; } else pinched = true;
+    if (turning) show(at + turning.dir); // touched again mid-swipe: finish that one first
     snapshot();
   });
   stage.addEventListener('pointermove', e => {
@@ -155,13 +179,23 @@
       const dx = a.x - start.a.x, dy = a.y - start.a.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
       if (scale > 1) { x = start.x + dx; y = start.y + dy; clamp(); apply(false); }
+      else if (canSwipe(e)) { x = Math.abs(dx) > Math.abs(dy) ? dx : 0; apply(false); }
     }
   });
   const up = e => {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
     if (pts.size) { snapshot(); return; }
-    if (moved) return;
+    if (moved) {
+      if (canSwipe(e)) {
+        lastTap = 0;
+        const dx = e.clientX - start.a.x, dy = e.clientY - start.a.y, far = Math.abs(dx);
+        const enough = far > Math.min(80, stage.clientWidth * .2) || (far > 30 && Date.now() - start.t < 250);
+        if (e.type === 'pointerup' && enough && far > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+        else reset(true);
+      }
+      return;
+    }
     const now = Date.now();
     if (now - lastTap < 300) { // double tap / double click: zoom in there, or back to fit
       lastTap = 0;
@@ -171,6 +205,8 @@
       if (onBackground && e.type === 'pointerup') setTimeout(() => { if (lastTap === now && scale <= 1.001) close(); }, 300);
     }
   };
+  // Otherwise the browser takes a quick swipe for a page scroll, and ignores a tap on a button right after it.
+  stage.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
   stage.addEventListener('pointerup', up);
   stage.addEventListener('pointercancel', up);
   window.addEventListener('resize', () => { if (!box.hidden) { clamp(); apply(false); } });
