@@ -1,1 +1,5 @@
-"Calm Night" Edo Kiriko edition.
+This limited-edition model from the OCEANUS Manta line features Gallium Tough Solar technology. It features a sapphire glass bezel with hand-cut lines by Edo Kiriko artisans. The design theme is "CALM NIGHT." The moonlit night sea is expressed through the DLC-treated titanium exterior and Edo Kiriko sapphire glass bezel.
+
+Edo Kiriko, which involves uniformly cutting the width and depth of hard sapphire glass, requires a high level of skill. Each cut is individually handcrafted, resulting in the unique sparkle and sharp beauty of Edo Kiriko. The watch also features a textured metal dial embossed with a motif of the unevenness and shadows of the moon's surface. Equipped with Gallium Tough Solar technology, which dramatically improves power generation efficiency, the unique face design and metal dial enhance the watch's texture.
+
+[Third Generation Hideishi Toru Horiguchi] Born in Tokyo in 1976. With his grandfather being an Edo Kiriko craftsman, he studied Edo Kiriko under the second-generation Hideishi (Suda Tomio, Koto Ward Intangible Cultural Property). In 2008, he founded Horiguchi Kiriko Co., Ltd. as the third-generation Hideishi. He is certified as a Japanese traditional craftsman (Edo Kiriko). He believes in creating innovative and modern products while inheriting traditional methods and styles.
