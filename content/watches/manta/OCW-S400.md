@@ -21,4 +21,6 @@ Lug width: 20 mm
 
 ## Notes
 
-From Oceanus Manta, the line that pursues refined functional beauty, comes a compact three-hand model. With a Zaratsu-polished titanium case and band, and sapphire glass on top of the bezel that shines with beautiful color, it keeps the character of Manta intact, while a simple dial with hour, minute and second hands achieves both beauty and high legibility.
+These compact three-hand models are part of OCEANUS' Manta series, which combines cutting-edge technology with a sporty design under the brand concept of “Elegance, Technology”.
+
+With all the attention to detail you expect from a flagship line, such as a titanium case with Zaratsu polishing, a high-quality band finish, and a sapphire crystal bezel with color vapor deposition, this watch has a simple three-hand design with hour, minute, and second hands, achieving beauty and high visibility.
