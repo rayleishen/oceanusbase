@@ -1,0 +1,3 @@
+Under the brand concept of “Elegance, Technology”, OCEANUS combines advanced technology with sporty design. This limited edition model commemorates the 20th anniversary of the brand. It likens the story of blue that OCEANUS has woven since its birth in 2004 to a voyage of challenge, and is inspired by the scenes of the sea encountered on that long journey.
+
+Part of the OCEANUS Manta series, which pursues refined functional beauty, the OCW-S7000BV takes as its design motif the vast deep blue ocean reflecting a clear sky. A sapphire glass bezel with 20 facets and a vapor-deposited gradation that shifts from blue to black, together with a white mother-of-pearl dial tinted blue, gives the watch a sporty yet elegant finish.
