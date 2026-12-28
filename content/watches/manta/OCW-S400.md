@@ -21,4 +21,4 @@ Lug width: 20 mm
 
 ## Notes
 
-S400 brings Manta finishing + sapphire bezel to a 3-hander.
+From Oceanus Manta, the line that pursues refined functional beauty, comes a compact three-hand model. With a Zaratsu-polished titanium case and band, and sapphire glass on top of the bezel that shines with beautiful color, it keeps the character of Manta intact, while a simple dial with hour, minute and second hands achieves both beauty and high legibility.
