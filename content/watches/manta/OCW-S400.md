@@ -21,4 +21,4 @@ Lug width: 20 mm
 
 ## Notes
 
-S400 (9.2mm) brings Manta finishing + sapphire bezel to a 3-hander.
+S400 brings Manta finishing + sapphire bezel to a 3-hander.
