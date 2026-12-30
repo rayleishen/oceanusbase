@@ -4,4 +4,4 @@ It is a compact three-hand model with a vivid light blue color, from the OCEANUS
 
 It keeps the attention to detail of a flagship line, including a sapphire crystal with anti-reflective coating on both sides, a titanium case with Zaratsu polishing, and a high-quality band finish. The simple three-hand design with hour, minute, and second hands achieves both beauty and high visibility.
 
-Limited to 700 pieces in Japan, it comes in a special box, and the case back is engraved with “20th Anniversary”.
+Limited to 700 pieces, it comes in a special box, and the case back is engraved with “20th Anniversary”.
