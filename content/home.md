@@ -19,7 +19,7 @@ the photo of its newest watch. "anniversary" is the Anniversary Models card.
 - manta: OCW-S1200P-7A
 - cachalot: OCW-P1000-7A
 - gps:
-- three-hands: OCW-S400-3A
+- three-hands: OCW-S400SG-2A
 - ladies: OCW-S340-7A
 - vintage: OC-104D-7A
 - anniversary: OCW-S7000SS-2A
